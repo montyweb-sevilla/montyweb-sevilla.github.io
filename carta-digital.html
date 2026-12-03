@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Carta digital con QR para tu bar · Monty Web</title>
+<meta name="description" content="Tu carta en el móvil de tus clientes: escanean el QR y la leen en su idioma, con los alérgenos de cada plato. Mira una de verdad, la del bar Sabores.">
+<meta property="og:title" content="Carta digital con QR para tu bar · Monty Web">
+<meta property="og:description" content="Escanean el QR y leen tu carta en su idioma, con los alérgenos de cada plato. Mira una de verdad.">
+<meta property="og:image" content="https://montyweb-sevilla.github.io/img/carta-hero.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Monty Web: blanco cal, azul cobalto de azulejo y amarillo albero */
+:root{
+  --cal:#fbfaf6;--blanco:#fff;--tinta:#16213d;--cobalto:#1f47b8;--albero:#e9b44c;--albero-2:#fbf0d8;
+  --gris:#5b6275;--linea:#e6e3da;
+  --display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --texto:"Inter","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--cal);color:var(--tinta);font-family:var(--texto);font-size:16px;line-height:1.6}
+.wrap{max-width:1080px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.08;margin:0;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:3px solid var(--albero);outline-offset:2px;border-radius:6px}
+.eti{font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cobalto)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:13px 20px;font:700 1rem var(--texto);text-decoration:none;border:2px solid transparent;text-align:center}
+.btn-1{background:var(--cobalto);color:#fff}
+.btn-2{border-color:var(--tinta);color:var(--tinta)}
+.btn-3{background:var(--albero);color:var(--tinta)}
+
+.top{border-bottom:1px solid var(--linea);background:var(--blanco)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marca .logo{width:34px;height:34px;border-radius:10px;background:var(--cobalto);display:grid;place-items:center;color:#fff;font:700 1rem var(--display)}
+.marca b{font-family:var(--display);font-size:1.2rem}
+.marca b span{color:var(--cobalto)}
+.top a.vol{font-size:.92rem;font-weight:600;color:var(--gris);text-decoration:none}
+
+.desde{display:none;background:var(--albero-2);border-bottom:1px solid #efdcae;font-size:.95rem}
+.desde.si{display:block}
+.desde .wrap{padding-block:10px}
+
+.hero{padding-block:40px 56px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,6vw,3.9rem);margin:10px 0 0}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 60%,var(--albero) 60%)}
+.hero .sub{font-size:1.12rem;color:var(--gris);margin-top:18px;max-width:42ch}
+.hero .acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero .fila{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;color:var(--gris);font-size:.94rem}
+.hero .fila b{color:var(--tinta)}
+.movil{border-radius:34px;padding:9px;background:#0b1020;box-shadow:0 18px 40px rgba(22,33,61,.18)}
+.movil img{border-radius:26px;width:100%;aspect-ratio:780/1688;object-fit:cover}
+.hero .movil{justify-self:center;width:min(290px,70vw);box-shadow:0 30px 60px rgba(22,33,61,.25),14px 14px 0 var(--albero)}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:34px}.hero{padding-block:26px 40px}}
+
+section{padding-block:56px}
+.cab{margin-bottom:26px;max-width:46em}
+.cab h2{font-size:clamp(1.9rem,4.4vw,2.8rem);margin-top:8px}
+.cab p{color:var(--gris);margin-top:10px}
+
+.pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:p}
+.paso{background:var(--blanco);border:1px solid var(--linea);border-radius:18px;padding:22px}
+.paso::before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--albero);font:700 1.2rem var(--display);margin-bottom:12px}
+.paso h3{font-size:1.25rem;margin-bottom:6px}
+.paso p{color:var(--gris)}
+@media (max-width:860px){.pasos{grid-template-columns:1fr}}
+
+.ejemplo{background:var(--blanco);border-block:1px solid var(--linea)}
+.moviles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+figure{margin:0}
+figcaption{margin-top:12px;text-align:center;font-weight:600;font-size:.95rem}
+.desliza{display:none;margin-top:6px;color:var(--gris);font-size:.88rem;text-align:center}
+@media (max-width:760px){
+  .moviles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:10px;margin-inline:-16px;padding-inline:16px}
+  .moviles figure{flex:0 0 72%;scroll-snap-align:center}
+  .desliza{display:block}
+}
+.prueba{margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:20px 22px;border-radius:18px;background:var(--cal);border:1px solid var(--linea)}
+.prueba p{color:var(--gris);max-width:38em}
+.prueba p b{color:var(--tinta)}
+
+.tiene{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.tiene li{background:var(--blanco);border:1px solid var(--linea);border-radius:14px;padding:14px 16px 14px 46px;position:relative}
+.tiene li::before{content:"✓";position:absolute;left:17px;top:13px;font-weight:700;color:var(--cobalto)}
+.tiene li b{display:block}
+.tiene li span{color:var(--gris);font-size:.94rem}
+@media (max-width:760px){.tiene{grid-template-columns:1fr}}
+
+.faq{display:grid;gap:10px;max-width:820px}
+details{background:var(--blanco);border:1px solid var(--linea);border-radius:14px;padding:16px 18px}
+summary{cursor:pointer;font-weight:700;font-size:1.02rem}
+details p{color:var(--gris);margin-top:8px}
+
+.contacto{padding-top:0}
+.contacto .caja{background:var(--tinta);color:#dfe4f1;border-radius:22px;padding:34px 26px;display:grid;gap:14px}
+.contacto .eti{color:var(--albero)}
+.contacto h2{color:#fff;font-size:clamp(1.8rem,4.2vw,2.5rem)}
+.contacto p{max-width:40em}
+.contacto .acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.contacto .btn-2{border-color:#dfe4f1;color:#fff}
+
+footer{padding-block:6px 110px;color:var(--gris);font-size:.88rem;text-align:center}
+footer b{color:var(--tinta)}
+@media (min-width:861px){footer{padding-bottom:40px}}
+
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;background:#fff;border-top:1px solid var(--linea);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.barra .f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.barra .btn{padding:11px 8px;font-size:.92rem}
+@media (max-width:860px){.barra{display:block}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marca" href="https://montyweb-sevilla.github.io/"><span class="logo" aria-hidden="true">M</span><b>Monty<span> Web</span></b></a>
+    <a class="vol" href="https://montyweb-sevilla.github.io/#muestras">Más trabajos →</a>
+  </div>
+</header>
+
+<div class="desde" id="desde"><div class="wrap"><p>Vienes de la carta del bar Sabores: <b>esa carta la he hecho yo.</b> Así funciona y así puedes tener la tuya.</p></div></div>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eti">Carta digital con QR</p>
+        <h1>Tu carta en el móvil de tus clientes, <em>en su idioma</em></h1>
+        <p class="sub">El cliente escanea el QR con la cámara del móvil y ve tu carta al momento, sin instalar nada: con los precios, los alérgenos de cada plato y en cinco idiomas. Y tú cambias platos y precios desde tu móvil.</p>
+        <div class="acc"><a class="btn btn-1" href="#ejemplo">Ver una de verdad</a><a class="btn btn-2" href="#contacto">Quiero una para mi negocio</a></div>
+        <div class="fila"><span><b>Cinco idiomas</b></span><span><b>Alérgenos de cada plato</b></span><span><b>Sin instalar nada</b></span></div>
+      </div>
+      <div class="movil"><img src="img/sabores-carta-es.jpg" width="780" height="1688" alt="Carta digital del bar Sabores abierta en un móvil: pestañas de tapas, media ración, alérgenos y vinos, con los platos y sus precios"></div>
+    </div>
+  </div>
+
+  <section id="como" style="padding-top:0">
+    <div class="wrap">
+      <div class="cab"><p class="eti">Cómo funciona</p><h2>Tú me pasas la carta y yo me encargo del resto</h2></div>
+      <div class="pasos">
+        <div class="paso"><h3>Me pasas tu carta</h3><p>Una foto de la carta en papel o un PDF. No tienes que escribir nada.</p></div>
+        <div class="paso"><h3>Te la preparo</h3><p>Con tus platos, tus precios y los alérgenos, y traducida para los clientes de fuera.</p></div>
+        <div class="paso"><h3>Pones el QR</h3><p>Te doy el código QR listo para imprimir y ponerlo en las mesas o en la barra.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ejemplo" id="ejemplo">
+    <div class="wrap">
+      <div class="cab"><p class="eti">Un trabajo de verdad</p><h2>La carta del bar Sabores</h2><p>La hice yo y la llevo yo. Estas son capturas de la carta tal y como la ven hoy sus clientes.</p></div>
+      <div class="moviles">
+        <figure>
+          <div class="movil"><img src="img/sabores-carta-es.jpg" width="780" height="1688" alt="Carta de Sabores en el móvil: pestañas de tapas, media ración, alérgenos y vinos, y la sección de entrantes con sus precios" loading="lazy"></div>
+          <figcaption>Tapas, medias y vinos, cada cosa en su pestaña</figcaption>
+        </figure>
+        <figure>
+          <div class="movil"><img src="img/sabores-carta-en.jpg" width="780" height="1688" alt="La misma carta en inglés, con el nombre original de cada plato debajo" loading="lazy"></div>
+          <figcaption>En inglés (y en alemán, portugués y francés)</figcaption>
+        </figure>
+        <figure>
+          <div class="movil"><img src="img/sabores-alergenos.jpg" width="780" height="1688" alt="Pestaña de alérgenos: cada plato con sus alérgenos marcados, como gluten, huevo o crustáceos" loading="lazy"></div>
+          <figcaption>Los alérgenos de cada plato</figcaption>
+        </figure>
+      </div>
+      <p class="desliza">Desliza para ver las tres →</p>
+      <div class="prueba">
+        <p><b>¿Quieres tocarla tú?</b> Abre una carta de muestra, la de la Taberna La Azulejera (un bar inventado), y cambia de idioma o mira los alérgenos.</p>
+        <a class="btn btn-3" href="carta-la-azulejera.html">Probar la carta de muestra</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="tiene">
+    <div class="wrap">
+      <div class="cab"><p class="eti">Qué tiene</p><h2>Lo que un bar necesita de una carta en el móvil</h2></div>
+      <ul class="tiene">
+        <li><b>Cinco idiomas</b><span>Español, inglés, alemán, portugués y francés. Cada cliente elige el suyo.</span></li>
+        <li><b>Alérgenos de cada plato</b><span>Y un filtro para quitar de la carta lo que alguien no puede comer.</span></li>
+        <li><b>Un QR para imprimir</b><span>Para las mesas, la barra o la puerta. El cliente no instala nada.</span></li>
+        <li><b>Cambios al momento</b><span>Platos y precios se cambian desde el móvil, y la carta se actualiza sola.</span></li>
+        <li><b>Fotos y recomendación de la casa</b><span>Si quieres, con fotos de los platos y lo que más recomiendas.</span></li>
+        <li><b>Con tu nombre y tu estilo</b><span>La carta lleva el nombre y los colores de tu bar, no los de una app.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="preguntas" style="padding-top:0">
+    <div class="wrap">
+      <div class="cab"><p class="eti">Preguntas</p><h2>Lo que me suelen preguntar</h2></div>
+      <div class="faq">
+        <details><summary>¿Cuánto cuesta?</summary><p>Depende de lo que necesites. Te lo cuento antes de empezar, y si no te convence, no pasa nada.</p></details>
+        <details><summary>¿Mis clientes tienen que descargar algo?</summary><p>No. Apuntan con la cámara del móvil al QR y la carta se abre en el navegador.</p></details>
+        <details><summary>¿Puedo cambiar los precios yo?</summary><p>Sí. Desde tu móvil cambias platos y precios, y los clientes lo ven al momento. Sin reimprimir nada.</p></details>
+        <details><summary>¿Tengo que saber de ordenadores?</summary><p>No. Me mandas tu carta en una foto y yo hago el resto.</p></details>
+        <details><summary>¿También haces páginas web?</summary><p>Sí. Hago webs para bares y restaurantes, con la carta, el horario y reservas por WhatsApp. <a href="https://montyweb-sevilla.github.io/#muestras">Mira las muestras</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contacto" id="contacto">
+    <div class="wrap">
+      <div class="caja">
+        <p class="eti">¿Quieres una para tu negocio?</p>
+        <h2>Te la preparo con tus platos</h2>
+        <p>Si te ha llegado un correo mío, contéstame ahí mismo con un «sí» y me pongo con ella. Sin compromiso.</p>
+        <!-- CONTACTO: aquí irá el botón directo (WhatsApp o correo) cuando Sergio decida cuál publicar. -->
+        <div class="acc"><a class="btn btn-3" href="#ejemplo">Ver la carta de Sabores</a><a class="btn btn-2" href="https://montyweb-sevilla.github.io/">Ver las webs de Monty Web</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><p><b>Monty Web</b> · Webs y cartas digitales para bares, desde Sevilla. Esta página no usa cookies ni recoge datos.</p></div></footer>
+
+<div class="barra" aria-label="Acciones rápidas"><div class="f">
+  <a class="btn btn-2" href="#ejemplo">Ver ejemplo</a>
+  <a class="btn btn-1" href="#contacto">Quiero una</a>
+</div></div>
+
+<script>
+try{if(new URLSearchParams(location.search).get('desde')==='sabores'){document.getElementById('desde').classList.add('si')}}catch(e){}
+</script>
+</body>
+</html>
