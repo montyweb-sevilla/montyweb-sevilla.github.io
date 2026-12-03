@@ -116,8 +116,10 @@ dialog::backdrop{background:#2b1d1299}
 .burbuja{background:#d9fdd3;border-radius:12px 12px 2px 12px;padding:9px 11px;margin-left:24px;white-space:pre-wrap;font-size:.88rem;line-height:1.4;box-shadow:0 1px 1px #0001}
 .burbuja time{display:block;text-align:right;font-size:.7rem;color:#667}
 .dlg .acciones{margin-top:12px}
-.toast{position:fixed;left:50%;bottom:96px;white-space:nowrap;font-size:.9rem;transform:translate(-50%,20px);background:var(--aceituna);color:#fff;font-weight:600;border-radius:999px;padding:9px 18px;opacity:0;transition:.25s;z-index:30;pointer-events:none}
-.toast.si{opacity:1;transform:translate(-50%,0)}
+/* los avisos («¡Apuntado!») salen dentro de la barra de abajo: así no tapan ningún botón */
+.barra .r .ok{display:block;color:#ffe3a3;font-weight:700;font-size:.9rem;animation:sube .25s ease}
+@keyframes sube{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.barra .r .ok{animation:none}}
 footer{margin:22px 0 10px;font-size:.82rem;color:var(--tinta-2);text-align:center}
 footer a{color:var(--tostado-2);font-weight:600}
 @media (min-width:700px){h1{font-size:2.5rem}.plato svg{width:60%}}
@@ -218,12 +220,11 @@ footer a{color:var(--tostado-2);font-weight:600}
 
 <div class="barra">
   <div class="wrap">
-    <div class="r" id="barra-r">Tu pedido está vacío<b>0,00 €</b></div>
+    <div class="r" id="barra-r" aria-live="polite">Tu pedido está vacío<b>0,00 €</b></div>
     <button class="btn btn-wa" type="button" id="barra-b">Ver mi pedido</button>
   </div>
 </div>
 
-<div class="toast" id="toast" role="status"></div>
 
 <dialog id="dlg">
   <div class="dlg">
@@ -425,7 +426,13 @@ footer a{color:var(--tostado-2);font-weight:600}
     });
     var hay=pedido.length>0;
     $("vacio").hidden=hay; $("total-f").hidden=!hay; $("total").textContent=eur(total());
-    $("barra-r").innerHTML=(hay?(cosas()===1?"1 cosa en tu pedido":cosas()+" cosas en tu pedido"):"Tu pedido está vacío")+"<b>"+eur(total())+"</b>";
+    pintaBarra();
+  }
+  // barra de abajo: cuántas cosas y el total; si hay aviso, sale en su lugar un momento
+  function pintaBarra(m){
+    var hay=pedido.length>0, r=$("barra-r");
+    r.innerHTML=(m?'<span class="ok"></span>':(hay?(cosas()===1?"1 cosa en tu pedido":cosas()+" cosas en tu pedido"):"Tu pedido está vacío"))+"<b>"+eur(total())+"</b>";
+    if(m) r.querySelector(".ok").textContent=m;
   }
   // horas para recoger: lo antes posible y cada media hora hasta el cierre
   (function(){
@@ -471,7 +478,7 @@ footer a{color:var(--tostado-2);font-weight:600}
     $("siempre-b").addEventListener("click",function(){anade({pan:s.pan,rell:s.rell||[],beb:s.beb||"nada"});pintaPedido();$("siempre").hidden=true;aviso("¡Lo de siempre, apuntado!")});
   })();
 
-  var tt; function aviso(t){var e=$("toast");e.textContent=t;e.classList.add("si");clearTimeout(tt);tt=setTimeout(function(){e.classList.remove("si")},2200)}
+  var tt; function aviso(t){pintaBarra(t);clearTimeout(tt);tt=setTimeout(function(){pintaBarra()},2200)}
   pinta(); pintaPedido();
 })();
 </script>
