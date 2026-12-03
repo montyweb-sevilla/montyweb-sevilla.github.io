@@ -54,6 +54,18 @@ p{margin:0}
 .mesa b{display:block;font-family:var(--display);font-size:1.15rem}
 .mesa small{color:var(--gris)}
 @media (max-width:640px){.dueno .g{grid-template-columns:1fr}.mesa{max-width:240px;margin-inline:auto}}
+.resena{margin-top:22px;padding:22px 18px;border-radius:18px;background:var(--blanco);border:1px solid var(--linea);text-align:center}
+.resena .ico{width:44px;height:44px;margin:0 auto 8px;border-radius:50%;background:var(--azul-2);display:grid;place-items:center;color:var(--azul)}
+.resena h2{font-size:1.5rem;margin-bottom:6px}
+.resena p{color:var(--gris);font-size:.93rem;max-width:46ch;margin:0 auto 14px}
+.btn-res{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:999px;background:var(--azul);color:#fff;font-weight:700;text-decoration:none;font-size:1rem}
+.btn-res:hover{background:#1d3c8f}
+dialog.dlg{border:0;border-radius:16px;padding:0;max-width:min(420px,calc(100vw - 32px));color:var(--tinta);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog.dlg::backdrop{background:rgba(20,26,50,.55)}
+dialog.dlg .in{padding:22px;display:grid;gap:10px}
+dialog.dlg h3{font-size:1.5rem;color:var(--azul)}
+dialog.dlg p{font-size:.95rem}
+dialog.dlg button{justify-self:start;font:700 .95rem var(--texto);padding:10px 18px;border-radius:999px;border:0;background:var(--azul);color:#fff;cursor:pointer}
 footer{padding-block:26px 40px;color:var(--gris);font-size:.86rem;text-align:center}
 footer b{color:var(--azul)}
 </style>
@@ -78,6 +90,12 @@ footer b{color:var(--azul)}
   <div id="carta"></div>
   <p class="aviso" id="t-aviso"></p>
   <div class="galeria"><img src="img/carta-plato.jpg" alt="" loading="lazy"><img src="img/carta-costillas.jpg" alt="" loading="lazy"><img src="img/carta-mesa.jpg" alt="" loading="lazy"></div>
+  <section class="resena" aria-labelledby="t-res-h">
+    <div class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14.5h4.5"/></svg></div>
+    <h2 id="t-res-h"></h2>
+    <p id="t-res-p"></p>
+    <a class="btn-res" id="t-res-b" href="#" target="_blank" rel="noopener"></a>
+  </section>
 </main>
 
 <section class="dueno">
@@ -90,11 +108,14 @@ footer b{color:var(--azul)}
         <li>Con los alérgenos de cada plato, como pide la ley.</li>
         <li>¿Cambias un precio o un plato? Me lo dices y está cambiado en el momento, sin reimprimir nada.</li>
         <li>Puede ir en un cartelito, en una pegatina o en una placa en cada mesa.</li>
+        <li>Extra: un botón y un cartelito con QR para que os dejen reseña en Google. Para todos los clientes, sin filtrar a nadie, como pide Google.</li>
       </ul>
     </div>
     <div class="mesa"><b>Escanea y mira la carta</b><div id="qr" aria-label="Código QR de ejemplo"></div><small>Scan · Scannez · Scannen</small></div>
   </div>
 </section>
+
+<dialog id="demo-res" class="dlg"><div class="in"><h3>Así funcionaría</h3><p>En la carta de tu bar, este botón abre directamente la ventana de Google para dejar una reseña en vuestra ficha, con las estrellas listas para elegir.</p><p>Sale igual para todos los clientes, sin preguntar antes si les ha gustado: Google no permite pedir reseñas solo a los contentos.</p><button type="button" id="demo-res-ok">Entendido</button></div></dialog>
 
 <footer>Web de muestra diseñada por <b>Monty Web</b>. Cartas en varios idiomas con QR para bares y restaurantes.</footer>
 
@@ -102,10 +123,10 @@ footer b{color:var(--azul)}
 <script>
 (function(){
   var T={
-    es:{sub:"Tapas y cocina sevillana · Desde la barra hasta tu mesa",aviso:"Si tienes alguna alergia o intolerancia, pregúntanos: te decimos qué platos puedes tomar. Precios con IVA incluido.",cats:["Tapas","Raciones","Postres","Bebidas"],al:{g:"gluten",h:"huevo",l:"lácteos",p:"pescado",c:"crustáceos",m:"moluscos",s:"sulfitos"},tapa:"tapa",pp:"por persona"},
-    en:{sub:"Tapas and Seville cooking · From the bar to your table",aviso:"If you have any allergy or intolerance, just ask us and we'll tell you which dishes you can have. Prices include VAT.",cats:["Tapas","Sharing plates","Desserts","Drinks"],al:{g:"gluten",h:"egg",l:"dairy",p:"fish",c:"crustaceans",m:"molluscs",s:"sulphites"},tapa:"tapa",pp:"per person"},
-    fr:{sub:"Tapas et cuisine sévillane · Du comptoir à votre table",aviso:"Si vous avez une allergie ou une intolérance, demandez-nous : nous vous dirons quels plats vous pouvez prendre. Prix TVA comprise.",cats:["Tapas","À partager","Desserts","Boissons"],al:{g:"gluten",h:"œuf",l:"lait",p:"poisson",c:"crustacés",m:"mollusques",s:"sulfites"},tapa:"tapa",pp:"par personne"},
-    de:{sub:"Tapas und Sevillaner Küche · Von der Theke an Ihren Tisch",aviso:"Wenn Sie eine Allergie oder Unverträglichkeit haben, fragen Sie uns: Wir sagen Ihnen, welche Gerichte Sie essen können. Preise inkl. MwSt.",cats:["Tapas","Zum Teilen","Nachspeisen","Getränke"],al:{g:"Gluten",h:"Ei",l:"Milch",p:"Fisch",c:"Krebstiere",m:"Weichtiere",s:"Sulfite"},tapa:"Tapa",pp:"pro Person"}
+    es:{res:["¿Qué te ha parecido?", "Cuéntalo en Google, sea bueno o malo: leemos todas las reseñas y a otros les ayuda a elegir.", "Déjanos tu reseña en Google"],sub:"Tapas y cocina sevillana · Desde la barra hasta tu mesa",aviso:"Si tienes alguna alergia o intolerancia, pregúntanos: te decimos qué platos puedes tomar. Precios con IVA incluido.",cats:["Tapas","Raciones","Postres","Bebidas"],al:{g:"gluten",h:"huevo",l:"lácteos",p:"pescado",c:"crustáceos",m:"moluscos",s:"sulfitos"},tapa:"tapa",pp:"por persona"},
+    en:{res:["How was everything?", "Tell others on Google, good or bad: we read every review and it helps people choose.", "Leave us a Google review"],sub:"Tapas and Seville cooking · From the bar to your table",aviso:"If you have any allergy or intolerance, just ask us and we'll tell you which dishes you can have. Prices include VAT.",cats:["Tapas","Sharing plates","Desserts","Drinks"],al:{g:"gluten",h:"egg",l:"dairy",p:"fish",c:"crustaceans",m:"molluscs",s:"sulphites"},tapa:"tapa",pp:"per person"},
+    fr:{res:["Qu'en avez-vous pensé ?", "Dites-le sur Google, en bien ou en mal : nous lisons tous les avis et ils aident les autres à choisir.", "Laissez-nous un avis sur Google"],sub:"Tapas et cuisine sévillane · Du comptoir à votre table",aviso:"Si vous avez une allergie ou une intolérance, demandez-nous : nous vous dirons quels plats vous pouvez prendre. Prix TVA comprise.",cats:["Tapas","À partager","Desserts","Boissons"],al:{g:"gluten",h:"œuf",l:"lait",p:"poisson",c:"crustacés",m:"mollusques",s:"sulfites"},tapa:"tapa",pp:"par personne"},
+    de:{res:["Wie war Ihr Besuch?", "Schreiben Sie es auf Google, ob gut oder schlecht: Wir lesen jede Bewertung, und sie hilft anderen bei der Wahl.", "Bewerten Sie uns auf Google"],sub:"Tapas und Sevillaner Küche · Von der Theke an Ihren Tisch",aviso:"Wenn Sie eine Allergie oder Unverträglichkeit haben, fragen Sie uns: Wir sagen Ihnen, welche Gerichte Sie essen können. Preise inkl. MwSt.",cats:["Tapas","Zum Teilen","Nachspeisen","Getränke"],al:{g:"Gluten",h:"Ei",l:"Milch",p:"Fisch",c:"Krebstiere",m:"Weichtiere",s:"Sulfite"},tapa:"Tapa",pp:"pro Person"}
   };
   var CARTA=[
     [0,"3,50 €","t",["g","h"],{es:["Salmorejo cordobés","Crema fría de tomate con jamón ibérico y huevo duro."],en:["Salmorejo","Cold tomato cream with Iberian ham and boiled egg."],fr:["Salmorejo","Crème froide de tomate au jambon ibérique et œuf dur."],de:["Salmorejo","Kalte Tomatencreme mit Iberico-Schinken und Ei."]}],
@@ -120,10 +141,14 @@ footer b{color:var(--azul)}
     [3,"2,50 €","",["s"],{es:["Tinto de verano","Vino tinto con gaseosa de limón y hielo."],en:["Tinto de verano","Red wine with lemon soda and ice."],fr:["Tinto de verano","Vin rouge, limonade au citron et glaçons."],de:["Tinto de verano","Rotwein mit Zitronenlimonade und Eis."]}],
     [3,"2,50 €","",["s"],{es:["Manzanilla de Sanlúcar","Vino seco y fresquito, el de la Feria."],en:["Manzanilla sherry","Dry, chilled sherry from Sanlúcar, the Feria favourite."],fr:["Manzanilla","Xérès sec et frais de Sanlúcar, celui de la Feria."],de:["Manzanilla","Trockener, gekühlter Sherry aus Sanlúcar, der Klassiker der Feria."]}]
   ];
+  // Enlace de la ficha de Google del bar para dejar reseña (https://search.google.com/local/writereview?placeid=...).
+  // Vacío = muestra: el botón enseña un aviso en vez de abrir Google.
+  var RESENA_GOOGLE="";
   var cont=document.getElementById("carta"),nav=document.getElementById("cats");
   function pinta(l){
     var t=T[l];document.documentElement.lang=l;
     document.getElementById("t-sub").textContent=t.sub;document.getElementById("t-aviso").textContent=t.aviso;
+    document.getElementById("t-res-h").textContent=t.res[0];document.getElementById("t-res-p").textContent=t.res[1];document.getElementById("t-res-b").textContent=t.res[2];
     nav.innerHTML="";cont.innerHTML="";
     t.cats.forEach(function(nombre,i){
       var a=document.createElement("a");a.href="#cat"+i;a.textContent=nombre;nav.appendChild(a);
@@ -140,6 +165,9 @@ footer b{color:var(--azul)}
     document.querySelectorAll(".idiomas button").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-l")===l))});
   }
   document.querySelectorAll(".idiomas button").forEach(function(b){b.addEventListener("click",function(){pinta(b.getAttribute("data-l"))})});
+  var bres=document.getElementById("t-res-b"),dres=document.getElementById("demo-res");
+  if(RESENA_GOOGLE){bres.href=RESENA_GOOGLE}else{bres.addEventListener("click",function(e){e.preventDefault();if(dres.showModal)dres.showModal()})}
+  document.getElementById("demo-res-ok").addEventListener("click",function(){dres.close()});
   var nav_l=(navigator.language||"es").slice(0,2).toLowerCase();
   pinta(T[nav_l]?nav_l:"es");
   try{new QRCode(document.getElementById("qr"),{text:location.href.split("#")[0],width:160,height:160,colorDark:"#1c2440",colorLight:"#ffffff"})}catch(e){document.getElementById("qr").textContent="QR"}

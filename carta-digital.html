@@ -96,6 +96,15 @@ figcaption{margin-top:12px;text-align:center;font-weight:600;font-size:.95rem}
 .tiene li{background:var(--blanco);border:1px solid var(--linea);border-radius:14px;padding:14px 16px 14px 46px;position:relative}
 .tiene li::before{content:"✓";position:absolute;left:17px;top:13px;font-weight:700;color:var(--cobalto)}
 .tiene li b{display:block}
+.extra{background:var(--albero-2);border-block:1px solid var(--linea)}
+.extra .dos{display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:center}
+.extra h2{font-size:clamp(1.9rem,4.4vw,2.6rem);margin:8px 0 10px}
+.extra .intro{color:var(--gris);margin-bottom:18px;max-width:38em}
+.tiene.una{grid-template-columns:1fr;margin-bottom:22px}
+.cartel{justify-self:center;width:min(290px,76vw)}
+.cartel img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 18px 40px rgba(22,33,61,.18),10px 10px 0 var(--albero)}
+.cartel figcaption{color:var(--gris);font-weight:500;font-size:.88rem}
+@media (max-width:860px){.extra .dos{grid-template-columns:1fr;gap:30px}}
 .tiene li span{color:var(--gris);font-size:.94rem}
 @media (max-width:760px){.tiene{grid-template-columns:1fr}}
 
@@ -199,13 +208,31 @@ footer b{color:var(--tinta)}
     </div>
   </section>
 
-  <section id="preguntas" style="padding-top:0">
+  <section id="resenas" class="extra">
+    <div class="wrap dos">
+      <div>
+        <p class="eti">Extra</p>
+        <h2>Más reseñas en Google, sin perseguir a nadie</h2>
+        <p class="intro">Cuando alguien busca dónde comer, mira las estrellas y cuántas reseñas tienes. Muchos clientes salen contentos y no escriben nada porque no se acuerdan o les da pereza. Se lo pones fácil con dos cosas:</p>
+        <ul class="tiene una">
+          <li><b>Un botón en la carta</b><span>«¿Qué te ha parecido? Déjanos tu reseña en Google». Abre directamente la ventana para escribirla, en el idioma del cliente.</span></li>
+          <li><b>Un cartelito con QR para la mesa o la barra</b><span>Con tu nombre y tus colores, listo para imprimir: cuatro por folio.</span></li>
+          <li><b>Para todos tus clientes</b><span>Sin filtrar a los contentos y sin regalar nada a cambio: así lo pide Google, y así tus reseñas valen de verdad.</span></li>
+        </ul>
+        <a class="btn btn-3" href="carta-la-azulejera.html#t-res-h">Verlo en la carta de muestra</a>
+      </div>
+      <figure class="cartel"><img src="img/cartel-resenas.jpg" width="600" height="848" loading="lazy" alt="Cartelito de mesa de ejemplo: «¿Qué te ha parecido? Escanea el código y déjanos tu reseña en Google», con un código QR marcado como ejemplo"><figcaption>Cartelito de ejemplo (el QR es de muestra)</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="preguntas">
     <div class="wrap">
       <div class="cab"><p class="eti">Preguntas</p><h2>Lo que me suelen preguntar</h2></div>
       <div class="faq">
         <details><summary>¿Cuánto cuesta?</summary><p>Depende de lo que necesites. Te lo cuento antes de empezar, y si no te convence, no pasa nada.</p></details>
         <details><summary>¿Mis clientes tienen que descargar algo?</summary><p>No. Apuntan con la cámara del móvil al QR y la carta se abre en el navegador.</p></details>
         <details><summary>¿Puedo cambiar los precios yo?</summary><p>Sí. Desde tu móvil cambias platos y precios, y los clientes lo ven al momento. Sin reimprimir nada.</p></details>
+        <details><summary>¿Puedo pedir la reseña solo a los clientes que salen contentos?</summary><p>No. Google no permite filtrar a quién se le pide la reseña ni dar nada a cambio, y puede borrar esas reseñas. El botón y el cartelito son para todos, y responder bien a una reseña mala también da buena imagen.</p></details>
         <details><summary>¿Tengo que saber de ordenadores?</summary><p>No. Me mandas tu carta en una foto y yo hago el resto.</p></details>
         <details><summary>¿También haces páginas web?</summary><p>Sí. Hago webs para bares y restaurantes, con la carta, el horario y reservas por WhatsApp. <a href="https://montyweb-sevilla.github.io/#muestras">Mira las muestras</a>.</p></details>
       </div>
