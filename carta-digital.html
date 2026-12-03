@@ -37,6 +37,9 @@ p{margin:0}
 .btn-1{background:var(--cobalto);color:#fff}
 .btn-2{border-color:var(--tinta);color:var(--tinta)}
 .btn-3{background:var(--albero);color:var(--tinta)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-wa{background:#25d366;color:#0b2e17}
+.btn-mail{background:#fff;color:var(--tinta);border-color:#fff}
 
 .top{border-bottom:1px solid var(--linea);background:var(--blanco)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
@@ -107,7 +110,9 @@ details p{color:var(--gris);margin-top:8px}
 .contacto h2{color:#fff;font-size:clamp(1.8rem,4.2vw,2.5rem)}
 .contacto p{max-width:40em}
 .contacto .acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
-.contacto .btn-2{border-color:#dfe4f1;color:#fff}
+.contacto .acc .btn{flex:1 1 230px;padding:15px 20px;font-size:1.05rem}
+.contacto .datos{font-size:.92rem;color:#b9c1d6}
+.contacto .datos a{color:#fff;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
 
 footer{padding-block:6px 110px;color:var(--gris);font-size:.88rem;text-align:center}
 footer b{color:var(--tinta)}
@@ -212,9 +217,13 @@ footer b{color:var(--tinta)}
       <div class="caja">
         <p class="eti">¿Quieres una para tu negocio?</p>
         <h2>Te la preparo con tus platos</h2>
-        <p>Si te ha llegado un correo mío, contéstame ahí mismo con un «sí» y me pongo con ella. Sin compromiso.</p>
-        <!-- CONTACTO: aquí irá el botón directo (WhatsApp o correo) cuando Sergio decida cuál publicar. -->
-        <div class="acc"><a class="btn btn-3" href="#ejemplo">Ver la carta de Sabores</a><a class="btn btn-2" href="https://montyweb-sevilla.github.io/">Ver las webs de Monty Web</a></div>
+        <p>Escríbeme por WhatsApp o por correo, dime cómo se llama tu negocio y te cuento cómo sería tu carta. Sin compromiso.</p>
+        <div class="acc">
+          <a class="btn btn-wa js-wa" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20carta%20digital%20de%20Monty%20Web%20y%20quiero%20una%20para%20mi%20negocio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.27-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>Escríbeme por WhatsApp</a>
+          <a class="btn btn-mail js-mail" href="mailto:sergiomonterocarmona1@gmail.com?subject=Quiero%20una%20carta%20digital%20para%20mi%20negocio&amp;body=Hola%2C%20he%20visto%20la%20carta%20digital%20de%20Monty%20Web%20y%20quiero%20una%20para%20mi%20negocio.%0A%0AMi%20negocio%3A%20"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Mándame un correo</a>
+        </div>
+        <p class="datos">WhatsApp: <a class="js-wa" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20carta%20digital%20de%20Monty%20Web%20y%20quiero%20una%20para%20mi%20negocio." target="_blank" rel="noopener">+34 655 350 443</a><br>Correo: <a class="js-mail" href="mailto:sergiomonterocarmona1@gmail.com?subject=Quiero%20una%20carta%20digital%20para%20mi%20negocio&amp;body=Hola%2C%20he%20visto%20la%20carta%20digital%20de%20Monty%20Web%20y%20quiero%20una%20para%20mi%20negocio.%0A%0AMi%20negocio%3A%20">sergiomonterocarmona1@gmail.com</a></p>
+        <p class="datos">Si te ha llegado un correo mío, también puedes contestarme ahí.</p>
       </div>
     </div>
   </section>
@@ -222,13 +231,18 @@ footer b{color:var(--tinta)}
 
 <footer><div class="wrap"><p><b>Monty Web</b> · Webs y cartas digitales para bares, desde Sevilla. Esta página no usa cookies ni recoge datos.</p></div></footer>
 
-<div class="barra" aria-label="Acciones rápidas"><div class="f">
-  <a class="btn btn-2" href="#ejemplo">Ver ejemplo</a>
-  <a class="btn btn-1" href="#contacto">Quiero una</a>
+<div class="barra" aria-label="Contacto rápido"><div class="f">
+  <a class="btn btn-wa js-wa" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20carta%20digital%20de%20Monty%20Web%20y%20quiero%20una%20para%20mi%20negocio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.27-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>WhatsApp</a>
+  <a class="btn btn-1 js-mail" href="mailto:sergiomonterocarmona1@gmail.com?subject=Quiero%20una%20carta%20digital%20para%20mi%20negocio&amp;body=Hola%2C%20he%20visto%20la%20carta%20digital%20de%20Monty%20Web%20y%20quiero%20una%20para%20mi%20negocio.%0A%0AMi%20negocio%3A%20"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Correo</a>
 </div></div>
 
 <script>
-try{if(new URLSearchParams(location.search).get('desde')==='sabores'){document.getElementById('desde').classList.add('si')}}catch(e){}
+try{if(new URLSearchParams(location.search).get('desde')==='sabores'){
+  document.getElementById('desde').classList.add('si');
+  var wa='https://wa.me/34655350443?text=Hola%2C%20vengo%20de%20la%20carta%20de%20Sabores%20y%20quiero%20una%20carta%20digital%20para%20mi%20negocio.',ml='mailto:sergiomonterocarmona1@gmail.com?subject=Quiero%20una%20carta%20digital%20para%20mi%20negocio&body=Hola%2C%20vengo%20de%20la%20carta%20de%20Sabores%20y%20quiero%20una%20carta%20digital%20para%20mi%20negocio.%0A%0AMi%20negocio%3A%20';
+  document.querySelectorAll('.js-wa').forEach(function(a){a.href=wa});
+  document.querySelectorAll('.js-mail').forEach(function(a){a.href=ml});
+}}catch(e){}
 </script>
 </body>
 </html>
