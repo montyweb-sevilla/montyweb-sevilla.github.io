@@ -83,6 +83,10 @@ section{padding-block:64px}
 .paso h3{font-size:1.3rem;margin-bottom:6px}
 .paso p{color:var(--gris)}
 @media (max-width:860px){.pasos{grid-template-columns:1fr}}
+.video-s{padding-top:0}
+.video{background:var(--tinta);border-radius:18px;overflow:hidden}
+.video video{display:block;width:100%;aspect-ratio:16/9;background:var(--tinta)}
+.video p{color:#c9cede;font-size:.9rem;padding:12px 18px}
 
 .muestras-s{background:var(--blanco);border-block:1px solid var(--linea)}
 .grupo{margin:8px 0 16px;font-family:var(--display);font-size:1.25rem}
@@ -171,6 +175,16 @@ footer b{color:var(--tinta)}
         <div class="paso"><h3>Te preparo una muestra</h3><p>Con el nombre de tu negocio, tu dirección y tu teléfono. Gratis, en uno o dos días.</p></div>
         <div class="paso"><h3>La miras con calma</h3><p>Te paso el enlace y la ves en tu móvil. Si quieres cambiar algo, me lo dices.</p></div>
         <div class="paso"><h3>La ponemos en marcha</h3><p>Si te gusta, la termino con tus fotos, tu carta o tus servicios, y empieza a traerte clientes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="video-s" id="video">
+    <div class="wrap">
+      <div class="cab"><div><p class="eti">En 30 segundos</p><h2>Así es una web para tu bar</h2></div><p>Te lo cuento yo, con la muestra de un bar inventado.</p></div>
+      <div class="video">
+        <video controls playsinline preload="none" poster="img/video-web-para-tu-bar.jpg"><source src="video/web-para-tu-bar.mp4" type="video/mp4"></video>
+        <p>La voz es la mía, creada con IA. El bar del vídeo es una muestra inventada.</p>
       </div>
     </div>
   </section>
