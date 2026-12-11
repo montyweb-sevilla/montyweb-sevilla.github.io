@@ -166,7 +166,7 @@ dialog .in{padding:24px;display:grid;gap:12px}
 dialog h3{font-size:2rem;color:var(--cerveza)}
 dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;padding:12px 14px;border-radius:6px;margin:0}
 </style>
-<style>#estado,#horario{display:none!important}</style></head>
+</head>
 <body>
 
 
@@ -294,7 +294,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;pa
       </div>
       <div class="lado">
         <div class="caja"><p class="eti">Llámanos</p><div class="tel"><output id="tel">661 43 63 94</output><button class="btn btn-2 btn-sm" type="button" data-copiar="661 43 63 94">Copiar</button></div></div>
-        <div class="caja"><p class="eti" style="margin-bottom:6px">Horario</p><table class="horario" id="horario" aria-label="Horario"><tbody></tbody></table><p class="sin-horario" style="margin:6px 0 0">Aquí saldrá vuestro horario de Google, siempre al día, y si estáis abiertos en ese momento.</p></div>
+        <div class="caja"><p class="eti" style="margin-bottom:6px">Horario</p><table class="horario" id="horario" aria-label="Horario"><tbody></tbody></table></div>
         <div class="caja" id="donde"><p class="eti">Dónde estamos</p><p style="font-weight:600;margin:6px 0 12px">URBANIZACIÓN ALBERCHE S/N · 41005 Sevilla</p><a class="btn btn-2 btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=La+Tradicional+URBANIZACI%C3%93N+ALBERCHE+S%2FN+Nervi%C3%B3n+Sevilla" target="_blank" rel="noopener">¿Por dónde se llega?</a></div>
       </div>
     </div>
@@ -323,7 +323,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;pa
 </script>
 <script>
 (function(){
-  var HORARIO={1:[],2:[],3:[],4:[],5:[],6:[],0:[]};
+  var HORARIO={1:[],2:["13:00-17:00", "20:30-23:30"],3:["13:00-16:30", "20:30-23:30"],4:["13:00-16:30", "20:30-23:30"],5:["13:00-16:30", "20:30-23:30"],6:["13:00-16:30", "20:30-23:30"],0:[]};
   var NOM=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
   var GUISO=Array(7).fill("Plato del día: de ejemplo");
   var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),o={};
