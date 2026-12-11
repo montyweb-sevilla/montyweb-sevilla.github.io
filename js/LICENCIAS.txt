@@ -1,0 +1,2 @@
+qrcode.min.js: QRCode.js 1.0.0 de davidshimjs (licencia MIT, https://github.com/davidshimjs/qrcodejs).
+Copiado de cdnjs el 11/12/2026; su sha512 coincide con el que publica cdnjs.

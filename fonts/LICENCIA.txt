@@ -1,0 +1,7 @@
+Letras de la web de Don Monty y de sus muestras.
+
+Desde el 11/12/2026 se sirven desde esta misma web y ya no desde Google Fonts. Así, quien entra no le pasa su IP a Google.
+Todas son tipografías libres con licencia SIL Open Font License 1.1 (https://openfontlicense.org):
+Space Grotesk, Space Mono, Inter, Barlow, Barlow Condensed, Big Shoulders Display, Caveat, Work Sans, Bodoni Moda, Jost,
+Bricolage Grotesque, Nunito Sans, Cormorant Garamond, Fraunces, Figtree, DM Sans, Gloock, Instrument Serif, Italiana,
+Manrope, Playfair Display y Young Serif.
