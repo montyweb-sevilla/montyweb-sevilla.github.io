@@ -4,20 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Carta digital con QR para tu bar · Monty Web</title>
+<title>Carta digital con QR para tu bar · Don Monty</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/img/marca/icono-192.png">
+<link rel="apple-touch-icon" href="/img/marca/apple-touch-icon.png">
+<meta name="theme-color" content="#0E1B2B">
 <meta name="description" content="Tu carta en el móvil de tus clientes: escanean el QR y la leen en su idioma, con los alérgenos de cada plato. Mira una de verdad, la del bar Sabores.">
-<meta property="og:title" content="Carta digital con QR para tu bar · Monty Web">
+<meta property="og:title" content="Carta digital con QR para tu bar · Don Monty">
 <meta property="og:description" content="Escanean el QR y leen tu carta en su idioma, con los alérgenos de cada plato. Mira una de verdad.">
 <meta property="og:image" content="https://montyweb-sevilla.github.io/img/carta-hero.jpg">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* Monty Web: blanco cal, azul cobalto de azulejo y amarillo albero */
+/* Don Monty: azul noche, verde menta y verde oscuro (guía del logo K, 11/12/2026) */
 :root{
-  --cal:#fbfaf6;--blanco:#fff;--tinta:#16213d;--cobalto:#1f47b8;--albero:#e9b44c;--albero-2:#fbf0d8;
-  --gris:#5b6275;--linea:#e6e3da;
+  --cal:#f6f8f7;--blanco:#fff;--tinta:#0E1B2B;--cobalto:#0F8A5F;--albero:#3DDC97;--albero-2:#e7f9f0;
+  --gris:#566170;--linea:#e1e7e3;
   --display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
   --texto:"Inter","Segoe UI",system-ui,sans-serif;
   color-scheme:light;
@@ -131,13 +135,22 @@ footer b{color:var(--tinta)}
 .barra .f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .barra .btn{padding:11px 8px;font-size:.92rem}
 @media (max-width:860px){.barra{display:block}}
+
+/* Don Monty: el logo en la cabecera, detalles en Space Mono y botón principal en azul noche */
+.logo-dm{display:flex;align-items:center;gap:10px}
+.logo-dm img{height:42px;width:auto;display:block}
+.logo-dm .dm-txt b{display:block;font:700 1.32rem/1 var(--display);color:var(--tinta);letter-spacing:-.02em}
+.logo-dm .dm-txt small{display:block;margin-top:4px;font:700 .6rem/1 "Space Mono",ui-monospace,monospace;letter-spacing:.24em;text-transform:uppercase;color:#0F8A5F}
+.eti{font-family:"Space Mono",ui-monospace,monospace;letter-spacing:.12em}
+.btn-1{background:var(--tinta)!important;color:#fff!important}
+.btn-1:hover{box-shadow:0 0 0 3px var(--albero)}
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="marca" href="https://montyweb-sevilla.github.io/"><span class="logo" aria-hidden="true">M</span><b>Monty<span> Web</span></b></a>
+    <a class="marca" href="https://montyweb-sevilla.github.io/"><span class="logo-dm"><img src="/img/marca/don-monty-cubo.png" width="105" height="120" alt=""><span class="dm-txt"><b>Don Monty</b><small>Páginas web · 3D</small></span></span></a>
     <a class="vol" href="https://montyweb-sevilla.github.io/#muestras">Más trabajos →</a>
   </div>
 </header>
@@ -246,21 +259,21 @@ footer b{color:var(--tinta)}
         <h2>Te la preparo con tus platos</h2>
         <p>Escríbeme por WhatsApp o por correo, dime cómo se llama tu negocio y te cuento cómo sería tu carta. Sin compromiso.</p>
         <div class="acc">
-          <a class="btn btn-wa js-wa" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20carta%20digital%20de%20Monty%20Web%20y%20quiero%20una%20para%20mi%20negocio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.27-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>Escríbeme por WhatsApp</a>
-          <a class="btn btn-mail js-mail" href="mailto:sergiomonterocarmona1@gmail.com?subject=Quiero%20una%20carta%20digital%20para%20mi%20negocio&amp;body=Hola%2C%20he%20visto%20la%20carta%20digital%20de%20Monty%20Web%20y%20quiero%20una%20para%20mi%20negocio.%0A%0AMi%20negocio%3A%20"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Mándame un correo</a>
+          <a class="btn btn-wa js-wa" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20carta%20digital%20de%20Don%20Monty%20y%20quiero%20una%20para%20mi%20negocio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.27-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>Escríbeme por WhatsApp</a>
+          <a class="btn btn-mail js-mail" href="mailto:sergiomonterocarmona1@gmail.com?subject=Quiero%20una%20carta%20digital%20para%20mi%20negocio&amp;body=Hola%2C%20he%20visto%20la%20carta%20digital%20de%20Don%20Monty%20y%20quiero%20una%20para%20mi%20negocio.%0A%0AMi%20negocio%3A%20"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Mándame un correo</a>
         </div>
-        <p class="datos">WhatsApp: <a class="js-wa" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20carta%20digital%20de%20Monty%20Web%20y%20quiero%20una%20para%20mi%20negocio." target="_blank" rel="noopener">+34 655 350 443</a><br>Correo: <a class="js-mail" href="mailto:sergiomonterocarmona1@gmail.com?subject=Quiero%20una%20carta%20digital%20para%20mi%20negocio&amp;body=Hola%2C%20he%20visto%20la%20carta%20digital%20de%20Monty%20Web%20y%20quiero%20una%20para%20mi%20negocio.%0A%0AMi%20negocio%3A%20">sergiomonterocarmona1@gmail.com</a></p>
+        <p class="datos">WhatsApp: <a class="js-wa" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20carta%20digital%20de%20Don%20Monty%20y%20quiero%20una%20para%20mi%20negocio." target="_blank" rel="noopener">+34 655 350 443</a><br>Correo: <a class="js-mail" href="mailto:sergiomonterocarmona1@gmail.com?subject=Quiero%20una%20carta%20digital%20para%20mi%20negocio&amp;body=Hola%2C%20he%20visto%20la%20carta%20digital%20de%20Don%20Monty%20y%20quiero%20una%20para%20mi%20negocio.%0A%0AMi%20negocio%3A%20">sergiomonterocarmona1@gmail.com</a></p>
         <p class="datos">Si te ha llegado un correo mío, también puedes contestarme ahí.</p>
       </div>
     </div>
   </section>
 </main>
 
-<footer><div class="wrap"><p><b>Monty Web</b> · Webs y cartas digitales para bares, desde Sevilla. Esta página no usa cookies ni recoge datos.</p></div></footer>
+<footer><div class="wrap"><p><b>Don Monty</b> · Webs y cartas digitales para bares, desde Sevilla. Esta página no usa cookies ni recoge datos.</p></div></footer>
 
 <div class="barra" aria-label="Contacto rápido"><div class="f">
-  <a class="btn btn-wa js-wa" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20carta%20digital%20de%20Monty%20Web%20y%20quiero%20una%20para%20mi%20negocio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.27-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>WhatsApp</a>
-  <a class="btn btn-1 js-mail" href="mailto:sergiomonterocarmona1@gmail.com?subject=Quiero%20una%20carta%20digital%20para%20mi%20negocio&amp;body=Hola%2C%20he%20visto%20la%20carta%20digital%20de%20Monty%20Web%20y%20quiero%20una%20para%20mi%20negocio.%0A%0AMi%20negocio%3A%20"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Correo</a>
+  <a class="btn btn-wa js-wa" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20carta%20digital%20de%20Don%20Monty%20y%20quiero%20una%20para%20mi%20negocio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.27-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>WhatsApp</a>
+  <a class="btn btn-1 js-mail" href="mailto:sergiomonterocarmona1@gmail.com?subject=Quiero%20una%20carta%20digital%20para%20mi%20negocio&amp;body=Hola%2C%20he%20visto%20la%20carta%20digital%20de%20Don%20Monty%20y%20quiero%20una%20para%20mi%20negocio.%0A%0AMi%20negocio%3A%20"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Correo</a>
 </div></div>
 
 <script>
