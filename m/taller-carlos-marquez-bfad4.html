@@ -1,13 +1,14 @@
 <!doctype html>
 <html lang="es">
 <head>
+<meta name="monty-limpia" content="2026-12-11">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Taller Carlos Márquez · propuesta de web</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Taller mecánico en Jerez de la Frontera: precios a la vista, presupuesto por WhatsApp y aviso de cuándo te toca la ITV.">
+<meta name="description" content="Propuesta de web de Monty Web para Taller Carlos Márquez.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
@@ -182,10 +183,10 @@ dialog .in{padding:24px;display:grid;gap:12px}
 dialog h3{font-size:1.8rem}
 dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;padding:12px 14px;border-radius:8px;margin:0}
 </style>
-</head>
+<style>#estado,#horario{display:none!important}</style></head>
 <body>
 
-<div class="demo"><div class="wrap">Propuesta de web preparada por <b>Monty Web</b> para Taller Carlos Márquez. No es su web oficial: las fotos, los textos, los precios, el horario y las opiniones son de ejemplo.</div></div>
+<div class="demo"><div class="wrap">Propuesta de web preparada por <b>Monty Web</b> para Taller Carlos Márquez. No es su web oficial: las fotos, los servicios, los precios y los textos son de ejemplo; aquí irían los vuestros.</div></div>
 
 <header class="top">
   <div class="wrap">
@@ -202,9 +203,9 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
         <p class="eti">Taller mecánico · Jerez de la Frontera</p>
         <h1>El precio, <span>antes</span> de tocar tu coche</h1>
         <p class="lema">Mecánica de todas las marcas, neumáticos, frenos, aire acondicionado y revisión pre-ITV. Si encontramos algo más, te mandamos una foto por WhatsApp y decides tú.</p>
-        <p class="estado" id="estado"><i></i><span>Abrimos de lunes a sábado</span></p>
+        <p class="estado" id="estado"><i></i><span></span></p>
         <div class="acciones"><a class="btn btn-1" href="#presupuesto">¿Cuánto me sale?</a><a class="btn btn-2" href="#precios">Precios sin sorpresas</a></div>
-        <div class="sello"><span><b>Vuestras opiniones</b> de Google</span><span><b>Todas las marcas</b></span><span><b>Coche de sustitución</b> en reparaciones largas</span></div>
+        <div class="sello"><span><b>Por WhatsApp</b>, con todo escrito</span><span><b>Cómo llegar</b>, con un toque</span></div>
       </div>
       <div class="foto">
         <img src="../img/talleres-biela-1.jpg" alt="Mecánico trabajando en el motor de un coche con el capó abierto" width="1000" height="850">
@@ -293,17 +294,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
     </div>
   </section>
 
-  <section style="padding-top:0">
-    <div class="wrap">
-      <div class="cab"><div><p class="eti">Opiniones en Google</p><h2>Lo que dicen vuestros clientes</h2></div></div>
-      <div class="ops">
-        <article class="op"><div class="est">★★★★★</div><p>Me mandaron foto de las pastillas gastadas antes de cambiarlas. Así da gusto. Precio el que me dijeron.</p><p class="quien">Antonio B. <small>· hace 1 semana</small></p></article>
-        <article class="op"><div class="est">★★★★★</div><p>Pasé la ITV a la primera después de la revisión. Muy serios y rápidos.</p><p class="quien">Marisa C. <small>· hace 2 meses</small></p></article>
-        <article class="op"><div class="est">★★★★★</div><p>Pedí presupuesto por la web un domingo y el lunes a primera hora ya me habían contestado.</p><p class="quien">David L. <small>· hace 3 semanas</small></p></article>
-      </div>
-      <p class="nota" style="margin-top:14px">Opiniones de ejemplo para esta muestra. En la web real se muestran las vuestras de Google.</p>
-    </div>
-  </section>
+  
 
   <section style="padding-top:0">
     <div class="wrap">
@@ -322,9 +313,9 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
       <img src="../img/talleres-biela-6.jpg" alt="Interior del taller con elevadores, herramientas y estanterías" loading="lazy">
       <div>
         <p class="eti">Dónde estamos</p>
-        <h2 style="font-size:clamp(2.3rem,5vw,3.5rem);margin:6px 0 12px">En el polígono, fácil de aparcar</h2>
-        <p style="font-weight:700;font-size:1.15rem">Vuestra dirección · Polígono Industrial · Jerez de la Frontera (Sevilla)</p>
-        <table class="horario" id="horario" aria-label="Horario"><tbody></tbody></table>
+        <h2 style="font-size:clamp(2.3rem,5vw,3.5rem);margin:6px 0 12px">Cómo llegar</h2>
+        <p style="font-weight:700;font-size:1.15rem">Vuestra dirección · Jerez de la Frontera (Cádiz)</p>
+        <table class="horario" id="horario" aria-label="Horario"><tbody></tbody></table><p class="sin-horario" style="margin:6px 0 0">Aquí saldrá vuestro horario de Google, siempre al día, y si estáis abiertos en ese momento.</p>
         <a class="btn btn-1" href="https://www.google.com/maps/search/?api=1&amp;query=Taller+Carlos+M%C3%A1rquez+Jerez+de+la+Frontera" target="_blank" rel="noopener">¿Dónde está el taller?</a>
       </div>
     </div>
@@ -333,7 +324,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
 
 <footer>
   <div class="wrap">
-    <div><b>Taller Carlos Márquez</b> · Vuestra dirección · Jerez de la Frontera (Sevilla) · vuestro teléfono</div>
+    <div><b>Taller Carlos Márquez</b> · Vuestra dirección · Jerez de la Frontera (Cádiz) · vuestro teléfono</div>
     <div class="legal"><span>Aviso legal</span><span>Política de privacidad</span><span>Sin cookies de seguimiento</span></div>
     <div>Web de muestra diseñada por <b>Monty Web</b>. Hacemos webs para talleres, clínicas, academias y comercios.</div>
   </div>
@@ -348,11 +339,11 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
 <dialog id="aviso"><div class="in"><h3>Así funcionaría</h3><p id="aviso-p"></p><pre id="aviso-msg" hidden></pre><button class="btn btn-1" type="button" id="aviso-ok">¡Vale!</button></div></dialog>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"AutoRepair","name":"Taller Carlos Márquez","priceRange":"€€","telephone":"+34 vuestro teléfono","address":{"@type":"PostalAddress","streetAddress":"Vuestra dirección","postalCode":"","addressLocality":"Jerez de la Frontera","addressRegion":"Sevilla","addressCountry":"ES"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"19:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"13:00"}]}
+{"@context":"https://schema.org","@type":"AutoRepair","name":"Taller Carlos Márquez","priceRange":"€€","telephone":"+34 vuestro teléfono","address":{"@type":"PostalAddress","streetAddress":"Vuestra dirección","postalCode":"","addressLocality":"Jerez de la Frontera","addressRegion":"Cádiz","addressCountry":"ES"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"19:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"13:00"}]}
 </script>
 <script>
 (function(){
-  var HORARIO={1:["08:00-14:00","15:30-19:30"],2:["08:00-14:00","15:30-19:30"],3:["08:00-14:00","15:30-19:30"],4:["08:00-14:00","15:30-19:30"],5:["08:00-14:00","15:30-19:30"],6:["09:00-13:00"],0:[]};
+  var HORARIO={1:[],2:[],3:[],4:[],5:[],6:[],0:[]};
   var NOM=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
   var CORTO=["dom","lun","mar","mié","jue","vie","sáb"];
   var MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];

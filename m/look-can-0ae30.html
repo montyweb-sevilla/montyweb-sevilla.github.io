@@ -1,13 +1,14 @@
 <!doctype html>
 <html lang="es">
 <head>
+<meta name="monty-limpia" content="2026-12-11">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Look Can · propuesta de web</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Peluquería y estética en San Juan de Aznalfarache. Consulta precios y pide tu cita en un minuto.">
+<meta name="description" content="Propuesta de web de Monty Web para Look Can.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Manrope:wght@400;500;600;700;800&display=swap">
@@ -167,16 +168,16 @@ dialog .in{padding:24px;display:grid;gap:12px}
 dialog h3{font-size:2rem}
 dialog pre{white-space:pre-wrap;font:inherit;background:#eaf6ef;color:#1f5236;padding:12px 14px;border-radius:10px;margin:0}
 </style>
-</head>
+<style>#estado,#horario{display:none!important}</style></head>
 <body>
 
 
-<div class="demo"><div class="wrap">Propuesta de web preparada por <b>Monty Web</b> para Look Can. No es su web oficial: las fotos, los textos, los precios, el horario y las opiniones son de ejemplo.</div></div>
+<div class="demo"><div class="wrap">Propuesta de web preparada por <b>Monty Web</b> para Look Can. No es su web oficial: las fotos, los servicios, los precios y los textos son de ejemplo; aquí irían los vuestros.</div></div>
 
 <header class="top">
   <div class="wrap">
     <a class="marca" href="#inicio"><b>Look Can</b><span>Peluquería y estética</span></a>
-    <nav class="menu" aria-label="Secciones"><a href="#servicios">Servicios y precios</a><a href="#trabajos">Trabajos</a><a href="#equipo">Equipo</a><a href="#donde">Dónde estamos</a></nav>
+    <nav class="menu" aria-label="Secciones"><a href="#servicios">Servicios y precios</a><a href="#trabajos">Trabajos</a><a href="#donde">Dónde estamos</a></nav>
     <a class="btn btn-1 btn-sm" href="#cita">Búscame hueco</a>
   </div>
 </header>
@@ -188,9 +189,9 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf6ef;color:#1f5236;pa
         <p class="eti">Peluquería y estética · San Juan de Aznalfarache</p>
         <h1>Look Can</h1>
         <p class="lema">Cortes, color y recogidos con calma y sin prisas. Te asesoramos antes de tocar una tijera.</p>
-        <p class="estado" id="estado"><i></i><span>Abrimos de martes a sábado</span></p>
+        <p class="estado" id="estado"><i></i><span></span></p>
         <div class="acciones"><a class="btn btn-1" href="#cita">Búscame un hueco</a><a class="btn btn-2" href="#servicios">¿Cuánto cuesta?</a></div>
-        <div class="sello"><span><b>Vuestras opiniones</b> de Google</span><span><b>Feria y comuniones</b> con prueba</span></div>
+        <div class="sello"><span><b>Por WhatsApp</b>, con todo escrito</span><span><b>Cómo llegar</b>, con un toque</span></div>
       </div>
       <div class="foto">
         <img src="../img/estudio-nacar-1.jpg" alt="Peluquera terminando un recogido a una clienta en el salón" width="900" height="1125">
@@ -249,7 +250,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf6ef;color:#1f5236;pa
       </div>
       <div class="lado">
         <div class="caja"><h3>Antes de venir</h3><ul><li>Si no puedes venir, avísanos con 24 horas: así otra persona aprovecha el hueco.</li><li>Para color, ven con el pelo sin lavar ese día.</li><li>Aceptamos tarjeta y Bizum.</li></ul></div>
-        <div class="caja"><h3>Horario</h3><table class="horario" id="horario" aria-label="Horario"><tbody></tbody></table></div>
+        <div class="caja"><h3>Horario</h3><table class="horario" id="horario" aria-label="Horario"><tbody></tbody></table><p class="sin-horario" style="margin:6px 0 0">Aquí saldrá vuestro horario de Google, siempre al día, y si estáis abiertos en ese momento.</p></div>
       </div>
     </div>
   </section>
@@ -266,28 +267,9 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf6ef;color:#1f5236;pa
     </div>
   </section>
 
-  <section id="equipo">
-    <div class="wrap">
-      <div class="cab"><div><p class="eti">El equipo</p><h2>Quién te va a atender</h2></div></div>
-      <div class="equipo">
-        <div class="persona"><span class="ini">M</span><div><b>Marta</b><p>Directora del salón. Color y balayage, más de 15 años con tijeras.</p></div></div>
-        <div class="persona"><span class="ini">R</span><div><b>Rocío</b><p>Recogidos de Feria, novias e invitadas.</p></div></div>
-        <div class="persona"><span class="ini">E</span><div><b>Elena</b><p>Estética: cejas, manicura y depilación.</p></div></div>
-      </div>
-    </div>
-  </section>
+  
 
-  <section style="padding-top:0">
-    <div class="wrap">
-      <div class="cab"><div><p class="eti">Opiniones en Google</p><h2>Lo que dicen vuestros clientes</h2></div></div>
-      <div class="ops">
-        <article class="op"><div class="est">★★★★★</div><p>Marta me cambió el color por completo y acertó a la primera. Te explica todo antes de empezar.</p><p class="quien">Cristina L. <small>· hace 1 semana</small></p></article>
-        <article class="op"><div class="est">★★★★★</div><p>Me hicieron el recogido para la Feria y me duró toda la noche. Ya tengo cita para el año que viene.</p><p class="quien">Pilar S. <small>· hace 5 meses</small></p></article>
-        <article class="op"><div class="est">★★★★★</div><p>Salón muy limpio y agradable. Pedir cita por la web es comodísimo.</p><p class="quien">Laura M. <small>· hace 3 semanas</small></p></article>
-      </div>
-      <p class="nota" style="margin-top:14px">Opiniones de ejemplo para esta muestra. En la web real se muestran las vuestras de Google.</p>
-    </div>
-  </section>
+  
 
   <section class="donde" id="donde" style="background:var(--blanco)">
     <div class="wrap">
@@ -296,7 +278,6 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf6ef;color:#1f5236;pa
         <p class="eti">Dónde estamos</p>
         <h2 style="font-size:clamp(2.4rem,5vw,3.4rem);margin:8px 0 12px">Ven a vernos</h2>
         <p style="font-weight:700;font-size:1.15rem">Vuestra dirección · San Juan de Aznalfarache (Sevilla)</p>
-        <p style="color:var(--gris);margin:8px 0 22px">Aparcamiento en la misma avenida. Local a pie de calle, sin escalones.</p>
         <a class="btn btn-1" href="https://www.google.com/maps/search/?api=1&amp;query=Look+Can+San+Juan+de+Aznalfarache" target="_blank" rel="noopener">¿Dónde estáis?</a>
       </div>
     </div>
@@ -324,7 +305,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf6ef;color:#1f5236;pa
 </script>
 <script>
 (function(){
-  var HORARIO={1:[],2:["10:00-14:00","17:00-20:30"],3:["10:00-14:00","17:00-20:30"],4:["10:00-14:00","17:00-20:30"],5:["10:00-14:00","17:00-20:30"],6:["09:30-14:30"],0:[]};
+  var HORARIO={1:[],2:[],3:[],4:[],5:[],6:[],0:[]};
   var NOM=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
   var CORTO=["dom","lun","mar","mié","jue","vie","sáb"];
   var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),o={};

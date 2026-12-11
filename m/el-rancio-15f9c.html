@@ -1,13 +1,14 @@
 <!doctype html>
 <html lang="es">
 <head>
+<meta name="monty-limpia" content="2026-12-11">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>El Rancio · propuesta de web</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Moda de mujer en Triana: vestidos de invitada, fiesta y día a día. Pregunta por tu talla por WhatsApp.">
+<meta name="description" content="Propuesta de web de Monty Web para El Rancio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Jost:wght@400;500;600&display=swap">
@@ -150,11 +151,11 @@ dialog .in{padding:26px;display:grid;gap:12px}
 dialog h3{font-size:1.9rem}
 dialog pre{white-space:pre-wrap;font:inherit;background:#eaf6ef;color:#1f5236;padding:12px 14px;margin:0}
 </style>
-</head>
+<style>#estado,#horario{display:none!important}</style></head>
 <body>
 
 
-<div class="demo"><div class="wrap">Propuesta de web preparada por <b>Monty Web</b> para El Rancio. No es su web oficial: las fotos, los textos, los precios, el horario y las opiniones son de ejemplo.</div></div>
+<div class="demo"><div class="wrap">Propuesta de web preparada por <b>Monty Web</b> para El Rancio. No es su web oficial: las fotos, los servicios, los precios y los textos son de ejemplo; aquí irían los vuestros.</div></div>
 
 <header class="top">
   <div class="wrap">
@@ -172,7 +173,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf6ef;color:#1f5236;pa
         <p class="eti">Primavera · Verano</p>
         <h1>Vestidos para <em>invitada</em> y para cada día</h1>
         <p class="lema">Moda de mujer elegida una a una, de la talla 36 a la 48. Ven a probártelo o pregúntanos por WhatsApp.</p>
-        <p class="estado" id="estado"><i></i><span>Abrimos de lunes a sábado</span></p>
+        <p class="estado" id="estado"><i></i><span></span></p>
         <div class="acciones"><a class="btn btn-1" href="#novedades">Enséñame lo nuevo</a><a class="btn" href="#tienda">Ven a probártelo</a></div>
       </div>
     </div>
@@ -253,28 +254,13 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf6ef;color:#1f5236;pa
         <p class="eti">La tienda</p>
         <h2 style="font-size:clamp(2.4rem,5vw,3.6rem);margin:10px 0 14px">Ven a probártelo</h2>
         <p style="font-weight:500;font-size:1.1rem">Vuestra dirección · Triana (Sevilla)</p>
-        <ul>
-          <li>Asesoramiento para bodas, bautizos y comuniones</li>
-          <li>Arreglos de bajos y tirantes en 48 horas</li>
-          <li>Pago con tarjeta y Bizum</li>
-        </ul>
-        <table class="horario" id="horario" aria-label="Horario"><tbody></tbody></table>
+        <table class="horario" id="horario" aria-label="Horario"><tbody></tbody></table><p class="sin-horario" style="margin:6px 0 0">Aquí saldrá vuestro horario de Google, siempre al día, y si estáis abiertos en ese momento.</p>
         <div class="acciones" style="margin-top:22px"><a class="btn btn-1" href="https://www.google.com/maps/search/?api=1&amp;query=El+Rancio+Triana+Sevilla" target="_blank" rel="noopener">Llévame a la tienda</a></div>
       </div>
     </div>
   </section>
 
-  <section style="padding-top:0">
-    <div class="wrap">
-      <div class="cab"><div><p class="eti">Vuestras opiniones de Google</p><h2>Clientas</h2></div></div>
-      <div class="ops">
-        <div class="op"><p>«Fui buscando un vestido para una boda y salí con el vestido y los complementos. Te asesoran de verdad.»</p><small>Carmen R.</small></div>
-        <div class="op"><p>«Ropa bonita y a buen precio, y siempre tienen algo nuevo. Me guardaron la talla hasta el día siguiente.»</p><small>Inma G.</small></div>
-        <div class="op"><p>«Pregunté por WhatsApp un domingo por la noche y el lunes por la mañana ya tenía respuesta.»</p><small>Sonia L.</small></div>
-      </div>
-      <p style="margin-top:18px;font-size:.8rem;color:var(--gris)">Opiniones de ejemplo para esta muestra. En la web real se muestran las vuestras de Google.</p>
-    </div>
-  </section>
+  
 </main>
 
 <footer>
@@ -294,11 +280,11 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf6ef;color:#1f5236;pa
 <dialog id="aviso"><div class="in"><h3>Así funcionaría</h3><p id="aviso-p"></p><pre id="aviso-msg" hidden></pre><button class="btn btn-1" type="button" id="aviso-ok">¡Vale!</button></div></dialog>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ClothingStore","name":"El Rancio","priceRange":"€€","telephone":"+34 vuestro teléfono","address":{"@type":"PostalAddress","streetAddress":"Vuestra dirección","postalCode":"","addressLocality":"Triana","addressRegion":"Sevilla","addressCountry":"ES"}}
+{"@context":"https://schema.org","@type":"ClothingStore","name":"El Rancio","priceRange":"€€","telephone":"+34 vuestro teléfono","address":{"@type":"PostalAddress","streetAddress":"Vuestra dirección","postalCode":"","addressLocality":"Sevilla","addressRegion":"Sevilla","addressCountry":"ES"}}
 </script>
 <script>
 (function(){
-  var HORARIO={1:["10:00-13:30","17:30-20:30"],2:["10:00-13:30","17:30-20:30"],3:["10:00-13:30","17:30-20:30"],4:["10:00-13:30","17:30-20:30"],5:["10:00-13:30","17:30-20:30"],6:["10:00-14:00"],0:[]};
+  var HORARIO={1:[],2:[],3:[],4:[],5:[],6:[],0:[]};
   var NOM=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
   var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),o={};
   p.forEach(function(x){o[x.type]=x.value});

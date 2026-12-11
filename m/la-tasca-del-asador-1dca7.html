@@ -1,13 +1,14 @@
 <!doctype html>
 <html lang="es">
 <head>
+<meta name="monty-limpia" content="2026-12-11">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>La Tasca del Asador · propuesta de web</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Cocina andaluza en Tomares: guisos, pescaíto y arroces. Reserva tu mesa por WhatsApp.">
+<meta name="description" content="La Tasca del Asador, en Tomares. Propuesta de web de Monty Web.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap">
@@ -177,17 +178,17 @@ dialog .in{padding:24px;display:grid;gap:12px}
 dialog h3{font-size:1.5rem;color:var(--azul-osc)}
 dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;padding:12px 14px;border-radius:6px;margin:0}
 </style>
-</head>
+<style>#estado,#horario{display:none!important}</style></head>
 <body>
 
 
-<div class="demo"><div class="wrap">Propuesta de web preparada por <b>Monty Web</b> para La Tasca del Asador. No es su web oficial: las fotos, los textos, los precios, el horario y las opiniones son de ejemplo.</div></div>
+<div class="demo"><div class="wrap">Propuesta de web preparada por <b>Monty Web</b> para La Tasca del Asador. No es su web oficial: las fotos, la carta y los precios son de ejemplo; aquí irían los vuestros.</div></div>
 
 <header class="top">
   <div class="wrap">
     <a class="marca" href="#inicio"><b>La Tasca del Asador</b><span>Tomares · Sevilla</span></a>
     <nav class="menu" aria-label="Secciones">
-      <a href="#carta">La carta</a><a href="#casa">De la casa</a><a href="#opiniones">Opiniones</a><a href="#donde">Dónde estamos</a>
+      <a href="#carta">La carta</a><a href="#donde">Dónde estamos</a>
     </nav>
     <a class="btn btn-1 btn-sm" href="#reservar">Guárdame mesa</a>
   </div>
@@ -197,23 +198,19 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
   <div class="hero">
     <div class="wrap">
       <div>
-        <p class="eyebrow">Cocina andaluza</p>
+        <p class="eyebrow">Tomares</p>
         <h1>La Tasca del Asador</h1>
-        <p class="lema">Guisos de cuchara, pescaíto frito y arroces hechos al momento, en pleno centro de Tomares.</p>
-        <p class="estado" id="estado"><i></i><span>Hoy abrimos de 13:00 a 16:30 y de 20:30 a 23:30</span></p>
+        <p class="lema">Vuestra carta, el horario y las reservas, en el móvil.</p>
+        <p class="estado" id="estado"><i></i><span></span></p>
         <div class="acciones">
           <a class="btn btn-1" href="#reservar">Guárdame una mesa</a>
           <a class="btn btn-2" href="#carta">¿Qué hay de comer?</a>
         </div>
-        <div class="datos">
-          <span><b class="estrellas">★★★★★</b> <b>4,7</b> en Google · 312 opiniones</span>
-          <span><b>Menú del día</b> 12,50 €</span>
-          <span><b>Terraza</b> en verano</span>
-        </div>
+        <div class="datos"><span>La carta en el móvil</span><span>Reservas por WhatsApp</span><span>Cómo llegar</span></div>
       </div>
       <figure class="foto-hero" style="margin:0">
         <img src="../img/meson-la-alcuza-1.jpg" alt="Mesa con paella, tostas, chacinas y tinto de verano" width="1400" height="1190">
-        <figcaption>Viernes de arroz y tapeo</figcaption>
+        <figcaption>Foto de ejemplo</figcaption>
       </figure>
     </div>
   </div>
@@ -224,7 +221,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
     <div class="wrap">
       <div class="cabeza">
         <div><p class="eyebrow">Carta</p><h2>Lo que sale de nuestra cocina</h2></div>
-        <p>Cocinamos con producto del día. Si tienes alguna alergia, dínoslo al reservar y te contamos qué puedes tomar.</p>
+        <p><b>Carta de ejemplo:</b> los platos y los precios los pone el bar; aquí iría la vuestra.</p>
       </div>
       <div class="chips" aria-label="Ir a">
         <a href="#entrantes">Entrantes</a><a href="#pescaito">Pescaíto</a><a href="#carnes">Carnes</a><a href="#arroces">Arroces</a><a href="#postres">Postres</a>
@@ -269,42 +266,13 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
           <div class="plato"><b>Torrijas <span class="tag">Cuaresma</span></b><span class="precio">5,00 €</span><small>De vino dulce y miel, solo en temporada.</small></div>
         </div>
       </div>
-      <div class="menu-dia">
-        <div class="precio-grande">12,50 €</div>
-        <p><b>Menú del día, de lunes a viernes al mediodía.</b><br>Primero, segundo, postre o café, pan y bebida. Cambia cada día: lo publicamos por la mañana en Instagram.</p>
-        <a class="btn btn-2" href="#reservar">Hoy como aquí</a>
-      </div>
+      
     </div>
   </section>
 
-  <section class="casa" id="casa">
-    <div class="wrap">
-      <div class="cabeza">
-        <div><p class="eyebrow">De la casa</p><h2>Los platos por los que vuelve la gente</h2></div>
-        <p>Si es tu primera vez, empieza por aquí.</p>
-      </div>
-      <div class="fotos">
-        <figure><img src="../img/meson-la-alcuza-2.jpg" alt="Paellera grande con arroz de marisco" loading="lazy"><figcaption>Paella de marisco<span>Los domingos, en paellera grande para toda la mesa.</span></figcaption></figure>
-        <figure><img src="../img/meson-la-alcuza-3.jpg" alt="Arroz meloso con gambas y almejas en plato azul" loading="lazy"><figcaption>Arroz marinero<span>Meloso, con gambas y almejas.</span></figcaption></figure>
-        <figure><img src="../img/meson-la-alcuza-4.jpg" alt="Crema fría servida en plato hondo blanco" loading="lazy"><figcaption>Salmorejo de temporada<span>Con tomate de la vega del Guadalquivir.</span></figcaption></figure>
-      </div>
-    </div>
-  </section>
+  
 
-  <section id="opiniones">
-    <div class="wrap">
-      <div class="cabeza">
-        <div><p class="eyebrow">Opiniones en Google</p><h2>Lo que dicen de nosotros</h2></div>
-        <div class="resumen"><span class="nota-g">4,7</span><div><div class="estrellas">★★★★★</div><small>312 opiniones</small></div></div>
-      </div>
-      <div class="opiniones">
-        <article class="op"><div class="quien"><span class="ini">MC</span><div>María C.<br><small>Hace 2 semanas</small></div></div><div class="estrellas">★★★★★</div><p>Las espinacas y la carrillada, de diez. Fuimos un domingo con los niños y nos atendieron fenomenal aunque estaba lleno.</p></article>
-        <article class="op"><div class="quien"><span class="ini">JL</span><div>José Luis R.<br><small>Hace 1 mes</small></div></div><div class="estrellas">★★★★★</div><p>El adobo es el mejor que he probado en mucho tiempo. Precio muy razonable para lo que comes.</p></article>
-        <article class="op"><div class="quien"><span class="ini">AB</span><div>Ana B.<br><small>Hace 2 meses</small></div></div><div class="estrellas">★★★★☆</div><p>Encargamos la paella para ocho y llegó a la mesa perfecta. Repetiremos en la terraza cuando haga bueno.</p></article>
-      </div>
-      <p class="ejemplo" style="margin-top:14px">Opiniones de ejemplo para esta muestra. En la web real se muestran las vuestras de Google.</p>
-    </div>
-  </section>
+  
 
   <div class="cenefa" role="presentation"></div>
 
@@ -318,7 +286,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
           <label for="r-dia">Día<input id="r-dia" type="date" required></label>
           <label for="r-hora">Hora<select id="r-hora"><option>13:30</option><option selected>14:00</option><option>14:30</option><option>15:00</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option></select></label>
           <label for="r-pers">Personas<select id="r-pers"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>Más de 8</option></select></label>
-          <label for="r-zona">Dónde<select id="r-zona"><option>Comedor</option><option>Terraza</option><option>Me da igual</option></select></label>
+          <label for="r-zona">Dónde<select id="r-zona"><option>Comedor</option><option>Me da igual</option></select></label>
           <label class="ancho" for="r-nombre">Nombre<input id="r-nombre" type="text" placeholder="Tu nombre" autocomplete="name"></label>
           <div class="vista" id="vista" aria-live="polite"><b>Así nos llega tu mensaje</b><span id="vista-txt"></span></div>
           <button class="btn btn-1 ancho" type="submit">Pídenos la mesa por WhatsApp</button>
@@ -328,11 +296,11 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
         <div class="tarjeta">
           <p class="eyebrow">¿Prefieres llamar?</p>
           <div class="tel"><output id="tel">954 15 73 90</output><button class="btn btn-2 btn-sm" type="button" data-copiar="954 15 73 90">Copiar</button></div>
-          <p style="color:var(--gris);margin-top:8px;font-size:.95rem">Para grupos de más de 10 personas o celebraciones, mejor por teléfono.</p>
+          
         </div>
         <div class="tarjeta">
           <p class="eyebrow" style="margin-bottom:8px">Horario</p>
-          <table class="horario" id="horario" aria-label="Horario de apertura"><tbody></tbody></table>
+          <table class="horario" id="horario" aria-label="Horario de apertura"><tbody></tbody></table><p class="sin-horario" style="margin:6px 0 0">Aquí saldrá vuestro horario de Google, siempre al día, y si estáis abiertos en ese momento.</p>
         </div>
       </div>
     </div>
@@ -343,13 +311,8 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
       <img src="../img/meson-la-alcuza-5.jpg" alt="Comedor del mesón con mesas de madera y luz cálida" loading="lazy">
       <div>
         <p class="eyebrow">Dónde estamos</p>
-        <h2 style="font-size:clamp(2rem,4vw,2.8rem);color:var(--azul-osc);margin-top:6px">En el centro de Tomares</h2>
+        <h2 style="font-size:clamp(2rem,4vw,2.8rem);color:var(--azul-osc);margin-top:6px">La Tasca del Asador</h2>
         <p class="direccion">avenida de los Olivos 7 · 41940 Tomares (Sevilla)</p>
-        <ul class="lista">
-          <li>A 15 minutos del centro de Sevilla en coche</li>
-          <li>Aparcamiento gratuito a 100 metros</li>
-          <li>Local accesible en silla de ruedas</li>
-        </ul>
         <a class="btn btn-1" href="https://www.google.com/maps/search/?api=1&amp;query=La+Tasca+del+Asador+avenida+de+los+Olivos+7+Tomares" target="_blank" rel="noopener">¿Cómo llego? (Google Maps)</a>
       </div>
     </div>
@@ -383,12 +346,12 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
 </dialog>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Restaurant","name":"La Tasca del Asador","servesCuisine":"Andaluza","priceRange":"€€","telephone":"+34 954 15 73 90","address":{"@type":"PostalAddress","streetAddress":"avenida de los Olivos 7","postalCode":"41940","addressLocality":"Tomares","addressRegion":"Sevilla","addressCountry":"ES"},"acceptsReservations":"True"}
+{"@context":"https://schema.org","@type":"Restaurant","name":"La Tasca del Asador","telephone":"+34 954 15 73 90","address":{"@type":"PostalAddress","streetAddress":"avenida de los Olivos 7","postalCode":"41940","addressLocality":"Tomares","addressRegion":"Sevilla","addressCountry":"ES"},"acceptsReservations":"True"}
 </script>
 <script>
 (function(){
   // Horario: [día de la semana 0=domingo] -> tramos "HH:MM-HH:MM"
-  var HORARIO = {1:[],2:["13:00-16:30","20:30-23:30"],3:["13:00-16:30","20:30-23:30"],4:["13:00-16:30","20:30-23:30"],5:["13:00-16:30","20:30-00:00"],6:["13:00-16:30","20:30-00:00"],0:["13:00-17:00"]};
+  var HORARIO={1:[],2:[],3:[],4:[],5:[],6:[],0:[]};
   var NOMBRES = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
   function ahoraMadrid(){
     var p = new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());

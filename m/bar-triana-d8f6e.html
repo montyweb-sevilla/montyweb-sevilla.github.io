@@ -1,13 +1,14 @@
 <!doctype html>
 <html lang="es">
 <head>
+<meta name="monty-limpia" content="2026-12-11">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bar Triana · propuesta de web</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Bar de tapas en Sevilla: tapas, medias y raciones, cerveza bien fría y terraza. Reservas para grupos por WhatsApp.">
+<meta name="description" content="Cafetería y bar en Villaverde del Río: desayunos desde las 6:00 y comida casera. Grupos por WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Caveat:wght@500;700&family=Work+Sans:wght@400;500;600;700&display=swap">
@@ -165,15 +166,15 @@ dialog .in{padding:24px;display:grid;gap:12px}
 dialog h3{font-size:2rem;color:var(--cerveza)}
 dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;padding:12px 14px;border-radius:6px;margin:0}
 </style>
-</head>
+<style>.tabla-wrap{overflow:visible!important}.precios{width:100%!important;min-width:0!important;table-layout:fixed!important}.precios th,.precios td{padding-left:3px!important;padding-right:3px!important;white-space:normal!important}.precios th:first-child,.precios td:first-child{width:46%!important}.precios td:not(:first-child),.precios th:not(:first-child){text-align:right!important}</style></head>
 <body>
 
 
-<div class="demo"><div class="wrap">Propuesta de web preparada por <b>Monty Web</b> para Bar Triana. No es su web oficial: las fotos, los textos, los precios, el horario y las opiniones son de ejemplo.</div></div>
+<div class="demo"><div class="wrap">Propuesta de web preparada por <b>Monty Web</b> para Bar Triana. No es su web oficial: las fotos y los precios son de ejemplo. El horario, la dirección y los platos son los de su ficha de Google.</div></div>
 
 <header class="top">
   <div class="wrap">
-    <a class="marca" href="#inicio"><b>Bar Triana</b><span>Bodeguita · Sevilla</span></a>
+    <a class="marca" href="#inicio"><b>Bar Triana</b><span>Cafetería · Villaverde del Río</span></a>
     <nav class="menu" aria-label="Secciones"><a href="#hoy">Hoy</a><a href="#carta">Tapas</a><a href="#bar">El bar</a><a href="#grupos">Grupos</a></nav>
     <a class="btn btn-1 btn-sm" href="#carta">¿Qué hay hoy?</a>
   </div>
@@ -183,27 +184,21 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;pa
   <div class="hero">
     <img class="fondo" src="../img/bodeguita-el-compas-1.jpg" alt="Patatas bravas con su salsa y un vermut en la barra">
     <div class="wrap">
-      <p class="eti">Bar de tapas</p>
+      <p class="eti">Cafetería y bar</p>
       <h1>Bar Triana</h1>
-      <p class="lema">Tapas de las de siempre y la cerveza más fría del barrio.</p>
-      <p class="estado" id="estado"><i></i><span>Hoy abrimos de 12:00 a 16:30 y de 20:00 a 00:30</span></p>
-      <div class="acciones"><a class="btn btn-1" href="#carta">Mira qué tapas hay hoy</a><a class="btn btn-2" href="#grupos">Venimos en pandilla</a></div>
-      <div class="datos"><span>Tapas desde 2,50 €</span><span>Terraza con sombra</span><span>Ponemos el fútbol</span></div>
+      <p class="lema">Desayunos desde las 6:00 y comida casera.</p>
+      <p class="estado" id="estado"><i></i><span>Abrimos todos los días a las 6:00</span></p>
+      <div class="acciones"><a class="btn btn-1" href="#carta">Mira la carta</a><a class="btn btn-2" href="#grupos">Venimos en pandilla</a></div>
+      <div class="datos"><span>Abrimos a las 6:00</span><span>Desayunos y comida casera</span><span>Grupos por WhatsApp</span></div>
     </div>
   </div>
 
   <section class="dia" id="hoy">
     <div class="wrap">
       <div class="tablero" aria-label="Pizarra de hoy">
-        <h3>Fuera de carta</h3>
+        <h3>Lo más pedido</h3>
         <p class="fecha" id="fecha">Hoy</p>
-        <ul>
-          <li><span>Carrillada al Pedro Ximénez</span><span>3,50 €</span></li>
-          <li><span>Tortilla de camarones</span><span>2,80 €</span></li>
-          <li><span>Berenjenas con miel de caña</span><span>3,00 €</span></li>
-          <li><span id="guiso">Guiso del día: lentejas</span><span>3,00 €</span></li>
-          <li><span>Tinto de verano + tapa</span><span>4,00 €</span></li>
-        </ul>
+        <ul><li><span>Gambas al ajillo</span><span></span></li><li><span>Carrillada</span><span></span></li><li><span>Croquetas</span><span></span></li><li><span>Crepe de pollo a la carbonara</span><span></span></li><li><span>Albóndigas</span><span></span></li><li><span id="guiso">Guiso del día: lentejas</span><span></span></li></ul>
       </div>
       <div class="foto"><img src="../img/bodeguita-el-compas-2.jpg" alt="Camarero tirando una caña en el grifo" loading="lazy"></div>
     </div>
@@ -211,57 +206,14 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;pa
 
   <section class="carta" id="carta">
     <div class="wrap">
-      <div class="cab"><div><p class="eti">La carta</p><h2>Tapa, media o ración</h2></div><p>Pide una tapa para probar, una media para compartir o la ración entera. Lo que tenga un guion no se sirve en ese tamaño.</p></div>
-      <div class="chips"><a href="#frias">Frías</a><a href="#calientes">Calientes</a><a href="#fritos">Fritos</a><a href="#montaditos">Montaditos</a><a href="#bebida">Para beber</a></div>
-      <div class="tabla-wrap">
-        <table class="precios" id="frias"><caption>Frías</caption>
-          <thead><tr><th scope="col">Tapa</th><th scope="col">Tapa</th><th scope="col">Media</th><th scope="col">Ración</th></tr></thead>
-          <tbody>
-            <tr><td>Ensaladilla de la casa<small>Con gambas y picos</small></td><td>2,50 €</td><td>6,00 €</td><td>9,00 €</td></tr>
-            <tr><td>Salmorejo<small>Con jamón y huevo duro</small></td><td>2,50 €</td><td class="no">–</td><td>7,00 €</td></tr>
-            <tr><td>Queso viejo de oveja</td><td>3,00 €</td><td>7,00 €</td><td>12,00 €</td></tr>
-            <tr><td>Chicharrones de Cádiz<small>Con limón y comino</small></td><td>3,00 €</td><td class="no">–</td><td>9,00 €</td></tr>
-          </tbody>
-        </table>
-        <table class="precios" id="calientes"><caption>Calientes</caption>
-          <thead><tr><th scope="col">Tapa</th><th scope="col">Tapa</th><th scope="col">Media</th><th scope="col">Ración</th></tr></thead>
-          <tbody>
-            <tr><td>Espinacas con garbanzos</td><td>2,80 €</td><td>6,50 €</td><td class="no">–</td></tr>
-            <tr><td>Solomillo al whisky<small>Con patatas fritas caseras</small></td><td>3,50 €</td><td>8,00 €</td><td>13,00 €</td></tr>
-            <tr><td>Albóndigas en salsa de tomate</td><td>3,00 €</td><td>7,00 €</td><td>11,00 €</td></tr>
-            <tr><td>Patatas bravas</td><td>2,50 €</td><td>5,00 €</td><td>8,00 €</td></tr>
-          </tbody>
-        </table>
-        <table class="precios" id="fritos"><caption>Fritos</caption>
-          <thead><tr><th scope="col">Tapa</th><th scope="col">Tapa</th><th scope="col">Media</th><th scope="col">Ración</th></tr></thead>
-          <tbody>
-            <tr><td>Croquetas de puchero<small>La tapa son dos</small></td><td>2,50 €</td><td>6,00 €</td><td>10,00 €</td></tr>
-            <tr><td>Adobo de cazón</td><td>3,00 €</td><td>7,50 €</td><td>12,00 €</td></tr>
-            <tr><td>Pavía de bacalao</td><td>3,00 €</td><td class="no">–</td><td class="no">–</td></tr>
-            <tr><td>Boquerones en vinagre fritos</td><td>2,80 €</td><td>6,50 €</td><td>10,00 €</td></tr>
-          </tbody>
-        </table>
-        <table class="precios" id="montaditos"><caption>Montaditos y bocatas</caption>
-          <thead><tr><th scope="col">Tapa</th><th scope="col">Montadito</th><th scope="col">Bocata</th><th scope="col">&nbsp;</th></tr></thead>
-          <tbody>
-            <tr><td>Pringá de la casa</td><td>2,50 €</td><td>5,50 €</td><td class="no"></td></tr>
-            <tr><td>Serranito<small>Lomo, jamón y pimiento frito</small></td><td>3,00 €</td><td>6,00 €</td><td class="no"></td></tr>
-            <tr><td>Lomo con roquefort</td><td>2,80 €</td><td>5,50 €</td><td class="no"></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="bebidas" id="bebida">
-        <div class="bebida"><b>1,50 €</b>Caña bien tirada</div>
-        <div class="bebida"><b>2,20 €</b>Copa de cerveza</div>
-        <div class="bebida"><b>2,50 €</b>Tinto de verano</div>
-        <div class="bebida"><b>2,20 €</b>Vino de la casa</div>
-      </div>
+      <div class="cab"><div><p class="eti">La carta</p><h2>Tapa, media o ración</h2></div><p><b>Precios y alérgenos de ejemplo:</b> los pone el bar. Los platos son los que destaca Google de vuestra casa.</p></div>
+      <div class="chips"><a href="#frias">Para empezar</a><a href="#calientes">Calientes</a></div><div class="tabla-wrap"><table class="precios" id="frias"><caption>Para empezar</caption><thead><tr><th scope="col">Plato</th><th scope="col">Tapa</th><th scope="col">Media</th><th scope="col">Ración</th></tr></thead><tbody><tr><td>Ensaladilla<br><span style="display:inline-block;font-size:.7em;border:1px solid currentColor;border-radius:99px;padding:0 6px;margin:3px 3px 0 0;opacity:.75;font-weight:600">Huevo</span><span style="display:inline-block;font-size:.7em;border:1px solid currentColor;border-radius:99px;padding:0 6px;margin:3px 3px 0 0;opacity:.75;font-weight:600">Pescado</span></td><td>2,50 €</td><td>6,00 €</td><td>9,00 €</td></tr><tr><td>Croquetas<br><span style="display:inline-block;font-size:.7em;border:1px solid currentColor;border-radius:99px;padding:0 6px;margin:3px 3px 0 0;opacity:.75;font-weight:600">Gluten</span><span style="display:inline-block;font-size:.7em;border:1px solid currentColor;border-radius:99px;padding:0 6px;margin:3px 3px 0 0;opacity:.75;font-weight:600">Leche</span><span style="display:inline-block;font-size:.7em;border:1px solid currentColor;border-radius:99px;padding:0 6px;margin:3px 3px 0 0;opacity:.75;font-weight:600">Huevo</span></td><td>2,50 €</td><td>6,00 €</td><td>10,00 €</td></tr></tbody></table><table class="precios" id="calientes"><caption>Calientes</caption><thead><tr><th scope="col">Plato</th><th scope="col">Tapa</th><th scope="col">Media</th><th scope="col">Ración</th></tr></thead><tbody><tr><td>Gambas al ajillo<br><span style="display:inline-block;font-size:.7em;border:1px solid currentColor;border-radius:99px;padding:0 6px;margin:3px 3px 0 0;opacity:.75;font-weight:600">Crustáceos</span></td><td>3,50 €</td><td>8,00 €</td><td>13,00 €</td></tr><tr><td>Carrillada<br><span style="display:inline-block;font-size:.7em;border:1px solid currentColor;border-radius:99px;padding:0 6px;margin:3px 3px 0 0;opacity:.75;font-weight:600">Sulfitos</span></td><td>3,50 €</td><td>8,00 €</td><td>12,00 €</td></tr><tr><td>Albóndigas<br><span style="display:inline-block;font-size:.7em;border:1px solid currentColor;border-radius:99px;padding:0 6px;margin:3px 3px 0 0;opacity:.75;font-weight:600">Gluten</span><span style="display:inline-block;font-size:.7em;border:1px solid currentColor;border-radius:99px;padding:0 6px;margin:3px 3px 0 0;opacity:.75;font-weight:600">Huevo</span></td><td>3,00 €</td><td>7,00 €</td><td>11,00 €</td></tr><tr><td>Crepe de pollo a la carbonara<br><span style="display:inline-block;font-size:.7em;border:1px solid currentColor;border-radius:99px;padding:0 6px;margin:3px 3px 0 0;opacity:.75;font-weight:600">Gluten</span><span style="display:inline-block;font-size:.7em;border:1px solid currentColor;border-radius:99px;padding:0 6px;margin:3px 3px 0 0;opacity:.75;font-weight:600">Leche</span><span style="display:inline-block;font-size:.7em;border:1px solid currentColor;border-radius:99px;padding:0 6px;margin:3px 3px 0 0;opacity:.75;font-weight:600">Huevo</span></td><td>3,50 €</td><td class="no">—</td><td class="no">—</td></tr></tbody></table></div>
     </div>
   </section>
 
   <section id="bar">
     <div class="wrap">
-      <div class="cab"><div><p class="eti">El bar</p><h2>Para venir con quien quieras</h2></div><p>Barra para el tapeo rápido, mesas dentro y terraza con sombra todo el año.</p></div>
+      <div class="cab"><div><p class="eti">El bar</p><h2>Para venir con quien quieras</h2></div><p>Las fotos de esta parte son de ejemplo: aquí irían las vuestras.</p></div>
       <div class="galeria">
         <img src="../img/bodeguita-el-compas-3.jpg" alt="Montaditos con chorizo y pimiento en la barra" loading="lazy">
         <img src="../img/bodeguita-el-compas-4.jpg" alt="Dos copas de cerveza recién tiradas" loading="lazy">
@@ -269,26 +221,11 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;pa
         <img src="../img/bodeguita-el-compas-6.jpg" alt="Albóndigas en salsa de tomate" loading="lazy">
         <img src="../img/bodeguita-el-compas-7.jpg" alt="Tostas con anchoas y pimientos" loading="lazy">
       </div>
-      <div class="ventajas">
-        <div class="ventaja"><h3>Terraza</h3><p>Con toldo en verano y estufas en invierno.</p></div>
-        <div class="ventaja"><h3>Fútbol</h3><p>Betis, Sevilla, Champions y la Selección en pantalla grande.</p></div>
-        <div class="ventaja"><h3>Grupos</h3><p>Cumpleaños, despedidas y comidas de empresa hasta 30 personas.</p></div>
-        <div class="ventaja"><h3>Para llevar</h3><p>Raciones y montaditos para recoger. Encárgalos por WhatsApp.</p></div>
-      </div>
+      <div class="ventajas"><div class="ventaja"><h3>Desayunos</h3><p>Abrimos a las 6:00 todos los días.</p></div><div class="ventaja"><h3>Comida casera</h3><p>Gambas al ajillo, carrillada, croquetas y albóndigas.</p></div><div class="ventaja"><h3>Grupos</h3><p>Dinos cuántos sois y os guardamos la mesa.</p></div><div class="ventaja"><h3>Cómo llegar</h3><p>Calle Jorge Guillén 74, Villaverde del Río.</p></div></div>
     </div>
   </section>
 
-  <section style="padding-top:0">
-    <div class="wrap">
-      <div class="cab"><div><p class="eti">Google · 4,6 de 5 · 540 opiniones</p><h2>Lo que dice el barrio</h2></div></div>
-      <div class="ops">
-        <article class="op"><div class="est">★★★★★</div><p>Las croquetas de puchero y la ensaladilla, lo mejor. Y la cerveza siempre fría, que no es poco.</p><p class="quien">Rafa M. <small>· hace 3 semanas</small></p></article>
-        <article class="op"><div class="est">★★★★★</div><p>Fuimos 14 para un cumpleaños, nos prepararon la mesa en la terraza y salimos encantados.</p><p class="quien">Lucía G. <small>· hace 1 mes</small></p></article>
-        <article class="op"><div class="est">★★★★☆</div><p>Bar de los de toda la vida, de tapa barata y buen trato. Los fines de semana hay que esperar un poco.</p><p class="quien">Antonio P. <small>· hace 2 meses</small></p></article>
-      </div>
-      <p class="nota-ej">Opiniones de ejemplo para esta muestra. En la web real se muestran las vuestras de Google.</p>
-    </div>
-  </section>
+  
 
   <section class="grupos" id="grupos" style="background:var(--pizarra-2)">
     <div class="wrap">
@@ -300,7 +237,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;pa
           <label for="r-dia">Día<input id="r-dia" type="date"></label>
           <label for="r-hora">Hora<select id="r-hora"><option>13:30</option><option selected>14:00</option><option>14:30</option><option>21:00</option><option>21:30</option><option>22:00</option></select></label>
           <label for="r-pers">Personas<select id="r-pers"><option>4</option><option>6</option><option selected>8</option><option>10</option><option>12</option><option>15</option><option>20</option><option>Más de 20</option></select></label>
-          <label for="r-motivo">Motivo<select id="r-motivo"><option>Cumpleaños</option><option>Comida de empresa</option><option>Ver el fútbol</option><option>Despedida</option><option>Otro</option></select></label>
+          <label for="r-motivo">Motivo<select id="r-motivo"><option>Cumpleaños</option><option>Comida de empresa</option><option>Despedida</option><option>Otro</option></select></label>
           <label class="ancho" for="r-nombre">Nombre<input id="r-nombre" type="text" placeholder="Tu nombre" autocomplete="name"></label>
           <div class="vista"><b>Así nos llega tu mensaje</b><span id="vista-txt"></span></div>
           <button class="btn btn-1 ancho" type="submit">Mándanoslo por WhatsApp</button>
@@ -309,7 +246,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;pa
       <div class="lado">
         <div class="caja"><p class="eti">Llámanos</p><div class="tel"><output id="tel">651 96 90 27</output><button class="btn btn-2 btn-sm" type="button" data-copiar="651 96 90 27">Copiar</button></div></div>
         <div class="caja"><p class="eti" style="margin-bottom:6px">Horario</p><table class="horario" id="horario" aria-label="Horario"><tbody></tbody></table></div>
-        <div class="caja" id="donde"><p class="eti">Dónde estamos</p><p style="font-weight:600;margin:6px 0 12px">Calle Jorge Guillén 74 · 41318 Sevilla</p><a class="btn btn-2 btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=Bar+Villaverde del Río+Calle+Jorge+Guill%C3%A9n+74+Villaverde+del+R%C3%ADo" target="_blank" rel="noopener">¿Por dónde se llega?</a></div>
+        <div class="caja" id="donde"><p class="eti">Dónde estamos</p><p style="font-weight:600;margin:6px 0 12px">Calle Jorge Guillén 74 · 41318 Villaverde del Río</p><a class="btn btn-2 btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=Bar+Villaverde del Río+Calle+Jorge+Guill%C3%A9n+74+Villaverde+del+R%C3%ADo" target="_blank" rel="noopener">¿Por dónde se llega?</a></div>
       </div>
     </div>
   </section>
@@ -317,7 +254,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;pa
 
 <footer>
   <div class="wrap">
-    <div><b>Bar Triana</b> · Calle Jorge Guillén 74 · Sevilla · 651 96 90 27</div>
+    <div><b>Bar Triana</b> · Calle Jorge Guillén 74 · Villaverde del Río · 651 96 90 27</div>
     <div class="legal"><span>Aviso legal</span><span>Política de privacidad</span><span>Sin cookies de seguimiento</span></div>
     <div class="firma">Web de muestra diseñada por <b>Monty Web</b>. Hacemos webs para bares, restaurantes y tiendas de Sevilla.</div>
     <div class="firma">Vuestra web irá lista para Google y para los asistentes de IA (ChatGPT, Gemini, Meta AI), que ya buscan bar y reservan por la gente: leerán vuestra carta, el horario y cómo reservar.</div>
@@ -333,13 +270,13 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;pa
 <dialog id="aviso"><div class="in"><h3 id="aviso-t">Así funcionaría</h3><p id="aviso-p"></p><pre id="aviso-msg" hidden></pre><button class="btn btn-1" type="button" id="aviso-ok">¡Vale!</button></div></dialog>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BarOrPub","name":"Bar Triana","servesCuisine":"Tapas","priceRange":"€","telephone":"+34 651 96 90 27","address":{"@type":"PostalAddress","streetAddress":"Calle Jorge Guillén 74","postalCode":"41318","addressLocality":"Sevilla","addressCountry":"ES"}}
+{"@context":"https://schema.org","@type":"BarOrPub","name":"Bar Triana","servesCuisine":"Tapas","priceRange":"€","telephone":"+34 651 96 90 27","address":{"@type":"PostalAddress","streetAddress":"Calle Jorge Guillén 74","postalCode":"41318","addressLocality":"Villaverde del Río","addressCountry":"ES"}}
 </script>
 <script>
 (function(){
-  var HORARIO={1:[],2:["12:00-16:30","20:00-00:30"],3:["12:00-16:30","20:00-00:30"],4:["12:00-16:30","20:00-00:30"],5:["12:00-16:30","20:00-01:30"],6:["12:00-17:00","20:00-01:30"],0:["12:00-17:00"]};
+  var HORARIO={1:["06:00-19:00"],2:["06:00-19:00"],3:["06:00-12:00"],4:["06:00-19:00"],5:["06:00-24:00"],6:["06:00-24:00"],0:["06:00-17:30"]};
   var NOM=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
-  var GUISO=["Guiso del día: menudo","Hoy descansamos","Guiso del día: lentejas","Guiso del día: garbanzos con bacalao","Guiso del día: menudo","Guiso del día: papas con choco","Guiso del día: callos"];
+  var GUISO=Array(7).fill("Menú del día: pregunta en la barra");
   var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),o={};
   p.forEach(function(x){o[x.type]=x.value});
   var D={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[o.weekday], M=(+o.hour%24)*60+(+o.minute);

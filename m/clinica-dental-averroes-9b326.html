@@ -1,13 +1,14 @@
 <!doctype html>
 <html lang="es">
 <head>
+<meta name="monty-limpia" content="2026-12-11">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Clínica Dental Averroes · propuesta de web</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Clínica de fisioterapia en Bormujos. Dinos qué te duele, mira precios y pide cita en un minuto.">
+<meta name="description" content="Propuesta de web de Monty Web para Clínica Dental Averroes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Figtree:wght@400;500;600;700;800&display=swap">
@@ -203,15 +204,15 @@ dialog .in{padding:24px;display:grid;gap:12px}
 dialog h3{font-size:1.7rem}
 dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;padding:12px 14px;border-radius:10px;margin:0}
 </style>
-</head>
+<style>#estado,#horario{display:none!important}</style></head>
 <body>
 
-<div class="demo"><div class="wrap">Propuesta de web preparada por <b>Monty Web</b> para Clínica Dental Averroes. No es su web oficial: las fotos, los textos, los precios, el horario y las opiniones son de ejemplo.</div></div>
+<div class="demo"><div class="wrap">Propuesta de web preparada por <b>Monty Web</b> para Clínica Dental Averroes. No es su web oficial: las fotos, los servicios, los precios y los textos son de ejemplo; aquí irían los vuestros.</div></div>
 
 <header class="top">
   <div class="wrap">
     <a class="marca" href="#inicio"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9" fill="#2f7d6d"/><path d="M9 9l16 16M25 9L9 25M17 6v22M6 17h22" stroke="#e3f0ec" stroke-width="1.6"/></svg><span><b>Clínica Dental Averroes</b><small>Fisioterapia</small></span></a>
-    <nav class="menu" aria-label="Secciones"><a href="#duele">¿Qué te duele?</a><a href="#tratamientos">Tratamientos</a><a href="#visita">Primera visita</a><a href="#equipo">Equipo</a><a href="#donde">Dónde estamos</a></nav>
+    <nav class="menu" aria-label="Secciones"><a href="#duele">¿Qué te duele?</a><a href="#tratamientos">Tratamientos</a><a href="#visita">Primera visita</a><a href="#donde">Dónde estamos</a></nav>
     <a class="btn btn-1 btn-sm" href="#cita">Pide tu cita</a>
   </div>
 </header>
@@ -223,9 +224,9 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
         <p class="eti">Fisioterapia · Bormujos</p>
         <h1>Que el dolor no decida por ti</h1>
         <p class="lema">Te valoramos, te tratamos y te enseñamos los ejercicios para que no vuelva. Sesiones de 45 minutos, siempre con el mismo fisioterapeuta.</p>
-        <p class="estado" id="estado"><i></i><span>Abrimos de lunes a sábado</span></p>
+        <p class="estado" id="estado"><i></i><span></span></p>
         <div class="acciones"><a class="btn btn-1" href="#cita">Te buscamos un hueco</a><a class="btn btn-2" href="#duele">¿Qué te duele?</a></div>
-        <div class="sello"><span><b>Vuestras opiniones</b> de Google</span><span><b>Fisios colegiados</b></span><span><b>Mutuas y seguros</b>, pregúntanos</span></div>
+        <div class="sello"><span><b>Por WhatsApp</b>, con todo escrito</span><span><b>Cómo llegar</b>, con un toque</span></div>
       </div>
       <div class="foto">
         <img src="../img/celosia-fisioterapia-1.jpg" alt="Fisioterapeuta movilizando el hombro de una paciente tumbada en la camilla" width="1000" height="800">
@@ -303,7 +304,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
         </div>
       </div>
       <div class="lado">
-        <div class="caja"><h3>Horario</h3><table class="horario" id="horario" aria-label="Horario"><tbody></tbody></table></div>
+        <div class="caja"><h3>Horario</h3><table class="horario" id="horario" aria-label="Horario"><tbody></tbody></table><p class="sin-horario" style="margin:6px 0 0">Aquí saldrá vuestro horario de Google, siempre al día, y si estáis abiertos en ese momento.</p></div>
         <div class="caja"><h3>Mutuas y seguros</h3><p>Trabajamos con varias mutuas y seguros de salud. Dinos cuál tienes al pedir cita y te confirmamos si te lo cubre.</p></div>
         <div class="caja"><h3>Bueno saber</h3><ul><li>Si no puedes venir, avísanos con 24 horas.</li><li>Pagas con tarjeta, Bizum o en efectivo.</li><li>Te damos factura para el seguro o la declaración.</li></ul></div>
       </div>
@@ -322,28 +323,9 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
     </div>
   </section>
 
-  <section id="equipo">
-    <div class="wrap">
-      <div class="cab"><div><p class="eti">El equipo</p><h2>Quién te va a tratar</h2></div></div>
-      <div class="equipo">
-        <div class="persona"><span class="ini">L</span><div><b>Laura</b><small>Fisioterapeuta colegiada</small><p>Suelo pélvico, embarazo y posparto. Directora de la clínica.</p></div></div>
-        <div class="persona"><span class="ini">J</span><div><b>Javier</b><small>Fisioterapeuta colegiado</small><p>Deportiva y punción seca. Lleva a varios equipos de fútbol base.</p></div></div>
-        <div class="persona"><span class="ini">A</span><div><b>Ana</b><small>Fisioterapeuta colegiada</small><p>Personas mayores, rehabilitación tras operaciones y domicilios.</p></div></div>
-      </div>
-    </div>
-  </section>
+  
 
-  <section style="padding-top:0">
-    <div class="wrap">
-      <div class="cab"><div><p class="eti">Opiniones en Google</p><h2>Lo que dicen vuestros clientes</h2></div></div>
-      <div class="ops">
-        <article class="op"><div class="est">★★★★★</div><p>Llegué sin poder girar el cuello y a la tercera sesión estaba como nueva. Javier te explica todo lo que hace.</p><p class="quien">Rocío G. <small>· hace 2 semanas</small></p></article>
-        <article class="op"><div class="est">★★★★★</div><p>Después de la operación de rodilla vinieron a casa las primeras semanas. Un trato de diez.</p><p class="quien">Manuel P. <small>· hace 3 meses</small></p></article>
-        <article class="op"><div class="est">★★★★★</div><p>Pedir cita por la web es comodísimo y siempre me atiende la misma persona. Muy recomendable.</p><p class="quien">Inés R. <small>· hace 1 mes</small></p></article>
-      </div>
-      <p class="nota" style="margin-top:14px">Opiniones de ejemplo para esta muestra. En la web real se muestran las vuestras de Google.</p>
-    </div>
-  </section>
+  
 
   <section style="padding-top:0">
     <div class="wrap">
@@ -364,7 +346,6 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
         <p class="eti">Dónde estamos</p>
         <h2 style="font-size:clamp(2rem,4.4vw,3rem);margin:8px 0 12px">Ven a vernos</h2>
         <p style="font-weight:700;font-size:1.15rem">Vuestra dirección · Bormujos (Sevilla)</p>
-        <p style="color:var(--gris);margin:8px 0 22px">Local a pie de calle, sin escalones y con aparcamiento en la puerta. Parada de autobús a 100 metros.</p>
         <a class="btn btn-1" href="https://www.google.com/maps/search/?api=1&amp;query=Cl%C3%ADnica+Dental+Averroes+Bormujos" target="_blank" rel="noopener">¿Cómo llego?</a>
       </div>
     </div>
@@ -392,7 +373,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
 </script>
 <script>
 (function(){
-  var HORARIO={1:["09:00-14:00","16:00-21:00"],2:["09:00-14:00","16:00-21:00"],3:["09:00-14:00","16:00-21:00"],4:["09:00-14:00","16:00-21:00"],5:["09:00-14:00","16:00-20:00"],6:["09:30-13:30"],0:[]};
+  var HORARIO={1:[],2:[],3:[],4:[],5:[],6:[],0:[]};
   var NOM=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
   var CORTO=["dom","lun","mar","mié","jue","vie","sáb"];
   var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),o={};
