@@ -120,6 +120,13 @@ section{padding-block:64px}
 .e h3{color:#fff;font-size:1.2rem;margin-bottom:6px}
 .e p{color:#b9c1d6;font-size:.94rem}
 @media (max-width:860px){.ex{grid-template-columns:1fr}}
+.caja-qr{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;padding:22px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.caja-qr img{width:100%;height:auto;border-radius:14px;display:block}
+.caja-qr h3{color:#fff;font-size:1.4rem;margin:4px 0 8px}
+.caja-qr p{color:#b9c1d6;font-size:.96rem}
+.caja-qr .precio{margin:12px 0 16px;color:#dfe4f1}
+.caja-qr .precio b{font-family:var(--display);font-size:1.7rem;color:var(--albero);margin-right:6px}
+@media (max-width:860px){.caja-qr{grid-template-columns:1fr}}
 
 .faq{display:grid;gap:10px;max-width:820px}
 details{background:var(--blanco);border:1px solid var(--linea);border-radius:14px;padding:16px 18px}
@@ -252,6 +259,16 @@ footer b{color:var(--tinta)}
         <div class="e"><h3>Tu ficha de Google</h3><p>Fotos, horario, publicaciones y respuestas a tus reseñas, para salir bien en Google Maps.</p></div>
         <div class="e"><h3>Carta en varios idiomas con QR</h3><p>Tu carta en inglés, francés o alemán, en un QR en la mesa. Ideal si te llegan turistas. <a href="carta-digital.html" style="color:#fff;font-weight:700">Mira una de verdad →</a></p></div>
         <div class="e"><h3>Más reseñas en Google</h3><p>Un botón en tu carta y un cartelito con QR para la mesa o la barra: el cliente escanea y te deja la reseña en un momento. Para todos tus clientes, como pide Google. <a href="carta-digital.html#resenas" style="color:#fff;font-weight:700">Míralo →</a></p></div>
+      </div>
+      <div class="caja-qr" id="cajita">
+        <img src="img/cajita-tarjetas.svg" width="440" height="300" alt="Dibujo de la cajita negra con el logo del bar y dos tarjetas: una con el logo y otra con el código QR" loading="lazy">
+        <div>
+          <p class="eti">Para la barra</p>
+          <h3>Cajita con 40 tarjetas con QR</h3>
+          <p>Una caja negra impresa en 3D con el logo de tu bar, y dentro 40 tarjetas pequeñas: por delante, tu logo; por detrás, el QR de tu carta o de tu web, el que te preparo yo. La dejas en la barra y quien quiera se lleva una para volver a encontrarte.</p>
+          <p class="precio"><b>50 €</b>IVA incluido</p>
+          <a class="btn btn-3" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20me%20interesa%20la%20cajita%20con%2040%20tarjetas%20con%20QR.">La quiero</a>
+        </div>
       </div>
     </div>
   </section>
