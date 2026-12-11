@@ -2,12 +2,12 @@
 
 > Webs para bares, restaurantes y otros negocios de Sevilla y alrededores. Las hace Sergio, de La Algaba (Sevilla). Antes de que el negocio decida nada, le prepara gratis una muestra con su nombre.
 
-Todas las webs van hechas para el móvil. Llevan el horario al día (dicen si el local está abierto ahora) y reciben por WhatsApp las reservas, citas y pedidos. Además incluyen datos ordenados (schema.org), para que Google y los asistentes de IA lean la carta, el horario, la dirección y cómo reservar.
+Todas las webs van hechas para el móvil. Llevan el horario al día (dicen si el local está abierto ahora) y botones para llamar, escribir por WhatsApp y ver cómo llegar. Para bares hay también carta digital con QR (en 5 idiomas y con alérgenos), la ficha de Google puesta a punto y tarjetas con el QR de la carta. Todas incluyen datos ordenados (schema.org), para que Google y los asistentes de IA lean la carta, el horario, la dirección y cómo contactar.
 
 ## Muestras de webs (negocios inventados)
 
-- [Mesón La Alcuza](https://montyweb-sevilla.github.io/meson-la-alcuza.html): restaurante con la carta, el horario de hoy y reservas por WhatsApp.
-- [Bodeguita El Compás](https://montyweb-sevilla.github.io/bodeguita-el-compas.html): bar de tapas con la pizarra del día, precios de tapa, media y ración, y reservas de grupos.
+- [Mesón La Alcuza](https://montyweb-sevilla.github.io/meson-la-alcuza.html): restaurante con la carta y el horario de hoy.
+- [Bodeguita El Compás](https://montyweb-sevilla.github.io/bodeguita-el-compas.html): bar de tapas con la pizarra del día y precios de tapa, media y ración.
 - [Estudio Nácar](https://montyweb-sevilla.github.io/estudio-nacar.html): peluquería y estética con precios y cita en cuatro pasos.
 - [Boutique Albero](https://montyweb-sevilla.github.io/boutique-albero.html): tienda de ropa con novedades, tallas y «preguntar por WhatsApp».
 - [Obrador La Espiga](https://montyweb-sevilla.github.io/obrador-la-espiga.html): panadería con hornadas del día y encargos de tartas.
