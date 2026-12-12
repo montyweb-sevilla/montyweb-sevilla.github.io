@@ -40,5 +40,46 @@
       }, { threshold: 0.2 });
       o.observe(zona);
     }
+    /* Correo: si el móvil no tiene una aplicación de correo, o la web se abre dentro de WhatsApp o Instagram,
+       tocar un enlace «mailto:» no hace nada. Por eso, al tocarlo, también copiamos la dirección y la enseñamos debajo.
+       La dirección no sale de tu aparato: solo va a tu portapapeles. */
+    var copiaVieja = function (txt) {
+      var ok = false, ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok;
+    };
+    Array.prototype.forEach.call(document.querySelectorAll('a[href^="mailto:"]'), function (a) {
+      var dir = '';
+      try { dir = decodeURIComponent(a.getAttribute('href').slice(7).split('?')[0]); } catch (e) { return; }
+      if (!dir) return;
+      var nota = document.createElement('p');
+      nota.className = 'correo-nota';
+      nota.setAttribute('aria-live', 'polite');
+      /* Debajo del botón, o debajo del párrafo donde está el enlace */
+      var sitio = a.closest('.cbtn');
+      if (sitio) { sitio.appendChild(nota); }
+      else {
+        var p = a.closest('p') || a;
+        p.parentNode.insertBefore(nota, p.nextSibling);
+      }
+      var avisa = function (copiada) {
+        nota.textContent = '¿No se abre tu correo? Escríbeme a ' + dir + (copiada ? ' (ya la tienes copiada)' : '');
+      };
+      a.addEventListener('click', function () {
+        if (window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(dir).then(function () { avisa(true); }, function () { avisa(copiaVieja(dir)); });
+        } else {
+          avisa(copiaVieja(dir));
+        }
+      });
+    });
   });
 })();
