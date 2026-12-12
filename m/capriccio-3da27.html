@@ -164,7 +164,7 @@ dialog .in{padding:24px;display:grid;gap:12px}
 dialog h3{font-size:2rem;color:var(--cerveza)}
 dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;padding:12px 14px;border-radius:6px;margin:0}
 </style>
-<style>#estado,#horario{display:none!important}</style></head>
+</head>
 <body>
 
 
@@ -284,8 +284,8 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;pa
       </div>
       <div class="lado">
         <div class="caja"><p class="eti">Llámanos</p><div class="tel"><output id="tel">675 81 21 16</output><button class="btn btn-2 btn-sm" type="button" data-copiar="675 81 21 16">Copiar</button></div></div>
-        <div class="caja"><p class="eti" style="margin-bottom:6px">Horario</p><table class="horario" id="horario" aria-label="Horario"><tbody></tbody></table><p class="sin-horario" style="margin:6px 0 0">Aquí saldrá vuestro horario de Google, siempre al día, y si estáis abiertos en ese momento.</p></div>
-        <div class="caja" id="donde"><p class="eti">Dónde estamos</p><p style="font-weight:600;margin:6px 0 12px">Avenida de los pirralos nº11 local 7 · 41701 Dos Hermanas</p><a class="btn btn-2 btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=Capriccio+Avenida+de+los+pirralos+n%C2%BA11+local+7+Dos+Hermanas" target="_blank" rel="noopener">¿Por dónde se llega?</a></div>
+        <div class="caja"><p class="eti" style="margin-bottom:6px">Horario</p><table class="horario" id="horario" aria-label="Horario"><tbody></tbody></table></div>
+        <div class="caja" id="donde"><p class="eti">Dónde estamos</p><p style="font-weight:600;margin:6px 0 12px">Av. los Pirralos, 43 · 41701 Dos Hermanas</p><a class="btn btn-2 btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=Capriccio+Av.+los+Pirralos+43+Dos+Hermanas" target="_blank" rel="noopener">¿Por dónde se llega?</a></div>
       </div>
     </div>
   </section>
@@ -293,7 +293,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;pa
 
 <footer>
   <div class="wrap">
-    <div><b>Capriccio</b> · Avenida de los pirralos nº11 local 7 · Dos Hermanas · 675 81 21 16</div>
+    <div><b>Capriccio</b> · Av. los Pirralos, 43 · Dos Hermanas · 675 81 21 16</div>
     <div class="legal"><span>Aviso legal</span><span>Política de privacidad</span><span>Sin cookies de seguimiento</span></div>
     <div class="firma">Web de muestra diseñada por <b>Don Monty</b>. Hacemos webs para bares, restaurantes y tiendas de Sevilla.</div>
     <div class="firma">Vuestra web irá lista para Google y para los asistentes de IA (ChatGPT, Gemini, Meta AI), que ya buscan bar por la gente: leerán vuestra carta, el horario y cómo llegar.</div>
@@ -309,11 +309,11 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;pa
 <dialog id="aviso"><div class="in"><h3 id="aviso-t">Así funcionaría</h3><p id="aviso-p"></p><pre id="aviso-msg" hidden></pre><button class="btn btn-1" type="button" id="aviso-ok">¡Vale!</button></div></dialog>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BarOrPub","name":"Capriccio","telephone":"+34 675 81 21 16","address":{"@type":"PostalAddress","streetAddress":"Avenida de los pirralos nº11 local 7","postalCode":"41701","addressLocality":"Dos Hermanas","addressCountry":"ES"}}
+{"@context":"https://schema.org","@type":"BarOrPub","name":"Capriccio","telephone":"+34 675 81 21 16","address":{"@type":"PostalAddress","streetAddress":"Av. los Pirralos, 43","postalCode":"41701","addressLocality":"Dos Hermanas","addressCountry":"ES"}}
 </script>
 <script>
 (function(){
-  var HORARIO={1:[],2:[],3:[],4:[],5:[],6:[],0:[]};
+  var HORARIO={1:["07:00-22:00"],2:["07:00-22:00"],3:["07:00-22:00"],4:["07:00-22:00"],5:["07:00-22:00"],6:["08:00-22:00"],0:["08:00-22:00"]};
   var NOM=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
   var GUISO=Array(7).fill("Plato del día: de ejemplo");
   var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),o={};

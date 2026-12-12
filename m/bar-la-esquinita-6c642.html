@@ -164,7 +164,7 @@ dialog .in{padding:24px;display:grid;gap:12px}
 dialog h3{font-size:2rem;color:var(--cerveza)}
 dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;padding:12px 14px;border-radius:6px;margin:0}
 </style>
-<style>#estado,#horario{display:none!important}</style></head>
+</head>
 <body>
 
 
@@ -284,8 +284,8 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;pa
       </div>
       <div class="lado">
         <div class="caja"><p class="eti">Llámanos</p><div class="tel"><output id="tel">648 23 03 95</output><button class="btn btn-2 btn-sm" type="button" data-copiar="648 23 03 95">Copiar</button></div></div>
-        <div class="caja"><p class="eti" style="margin-bottom:6px">Horario</p><table class="horario" id="horario" aria-label="Horario"><tbody></tbody></table><p class="sin-horario" style="margin:6px 0 0">Aquí saldrá vuestro horario de Google, siempre al día, y si estáis abiertos en ese momento.</p></div>
-        <div class="caja" id="donde"><p class="eti">Dónde estamos</p><p style="font-weight:600;margin:6px 0 12px">Av. de Lepanto 25 · 41510 Mairena del Alcor</p><a class="btn btn-2 btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=Bar+La+Esquinita+Av.+de+Lepanto+25+Mairena+del+Alcor" target="_blank" rel="noopener">¿Por dónde se llega?</a></div>
+        <div class="caja"><p class="eti" style="margin-bottom:6px">Horario</p><table class="horario" id="horario" aria-label="Horario"><tbody></tbody></table></div>
+        <div class="caja" id="donde"><p class="eti">Dónde estamos</p><p style="font-weight:600;margin:6px 0 12px">C. Tomares · 41510 Mairena del Alcor</p><a class="btn btn-2 btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=Bar+La+Esquinita+C.+Tomares+Mairena+del+Alcor" target="_blank" rel="noopener">¿Por dónde se llega?</a></div>
       </div>
     </div>
   </section>
@@ -293,7 +293,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;pa
 
 <footer>
   <div class="wrap">
-    <div><b>Bar La Esquinita</b> · Av. de Lepanto 25 · Mairena del Alcor · 648 23 03 95</div>
+    <div><b>Bar La Esquinita</b> · C. Tomares · Mairena del Alcor · 648 23 03 95</div>
     <div class="legal"><span>Aviso legal</span><span>Política de privacidad</span><span>Sin cookies de seguimiento</span></div>
     <div class="firma">Web de muestra diseñada por <b>Don Monty</b>. Hacemos webs para bares, restaurantes y tiendas de Sevilla.</div>
     <div class="firma">Vuestra web irá lista para Google y para los asistentes de IA (ChatGPT, Gemini, Meta AI), que ya buscan bar por la gente: leerán vuestra carta, el horario y cómo llegar.</div>
@@ -309,11 +309,11 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;pa
 <dialog id="aviso"><div class="in"><h3 id="aviso-t">Así funcionaría</h3><p id="aviso-p"></p><pre id="aviso-msg" hidden></pre><button class="btn btn-1" type="button" id="aviso-ok">¡Vale!</button></div></dialog>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BarOrPub","name":"Bar La Esquinita","telephone":"+34 648 23 03 95","address":{"@type":"PostalAddress","streetAddress":"Av. de Lepanto 25","postalCode":"41510","addressLocality":"Mairena del Alcor","addressCountry":"ES"}}
+{"@context":"https://schema.org","@type":"BarOrPub","name":"Bar La Esquinita","telephone":"+34 648 23 03 95","address":{"@type":"PostalAddress","streetAddress":"C. Tomares","postalCode":"41510","addressLocality":"Mairena del Alcor","addressCountry":"ES"}}
 </script>
 <script>
 (function(){
-  var HORARIO={1:[],2:[],3:[],4:[],5:[],6:[],0:[]};
+  var HORARIO={1:[],2:[],3:[],4:[],5:["13:00-20:00"],6:["13:00-20:00"],0:["13:00-20:00"]};
   var NOM=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
   var GUISO=Array(7).fill("Plato del día: de ejemplo");
   var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),o={};
