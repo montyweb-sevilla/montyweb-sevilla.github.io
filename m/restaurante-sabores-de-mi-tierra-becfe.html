@@ -127,8 +127,8 @@ section{padding-block:64px}
 .ejemplo{font-size:.8rem;color:var(--gris)}
 @media (max-width:860px){.opiniones{grid-template-columns:1fr}}
 
-/* reservas */
-.reservas .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px}
+/* visita */
+.visita .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px}
 form.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:26px;border:1px solid var(--linea);border-radius:6px}
 form.res label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.92rem}
 form.res input,form.res select{font:inherit;font-weight:400;padding:11px 12px;border:1px solid #c9d2e0;border-radius:6px;background:#fff;color:var(--tinta);min-width:0}
@@ -143,7 +143,7 @@ form.res .ancho{grid-column:1/-1}
 .horario td{padding:8px 0;border-bottom:1px solid var(--linea)}
 .horario td:last-child{text-align:right}
 .horario tr.hoy td{font-weight:700;color:var(--azul)}
-@media (max-width:860px){.reservas .wrap{grid-template-columns:1fr}form.res{grid-template-columns:1fr}}
+@media (max-width:860px){.visita .wrap{grid-template-columns:1fr}form.res{grid-template-columns:1fr}}
 
 /* dónde */
 .donde .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
@@ -188,7 +188,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
     <nav class="menu" aria-label="Secciones">
       <a href="#carta">La carta</a><a href="#donde">Dónde estamos</a>
     </nav>
-    <a class="btn btn-1 btn-sm" href="#reservar">Guárdame mesa</a>
+    <button class="btn btn-1 btn-sm" type="button" data-demo="llamar">Llámanos</button>
   </div>
 </header>
 
@@ -198,13 +198,13 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
       <div>
         <p class="eyebrow">Algeciras</p>
         <h1>Restaurante Sabores de Mi Tierra</h1>
-        <p class="lema">Vuestra carta, el horario y las reservas, en el móvil.</p>
+        <p class="lema">Vuestra carta, el horario y cómo llegar, en el móvil.</p>
         <p class="estado" id="estado"><i></i><span></span></p>
         <div class="acciones">
-          <a class="btn btn-1" href="#reservar">Guárdame una mesa</a>
+          <button class="btn btn-1" type="button" data-demo="llamar">Llámanos</button>
           <a class="btn btn-2" href="#carta">¿Qué hay de comer?</a>
         </div>
-        <div class="datos"><span>La carta en el móvil</span><span>Reservas por WhatsApp</span><span>Cómo llegar</span></div>
+        <div class="datos"><span>La carta en el móvil</span><span>Llamar con un toque</span><span>Cómo llegar</span></div>
       </div>
       <figure class="foto-hero" style="margin:0">
         <img src="../img/meson-la-alcuza-1.jpg" alt="Mesa con paella, tostas, chacinas y tinto de verano" width="1400" height="1190">
@@ -274,21 +274,12 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
 
   <div class="cenefa" role="presentation"></div>
 
-  <section class="reservas" id="reservar">
+  <section class="visita" id="visita">
     <div class="wrap">
       <div>
-        <p class="eyebrow">Reservas</p>
-        <h2 style="font-size:clamp(2rem,4vw,2.8rem);color:var(--azul-osc);margin:6px 0 10px">Reserva tu mesa en un minuto</h2>
-        <p style="color:var(--gris);margin-bottom:22px">Rellena esto y nos llega por WhatsApp con todo escrito. Te confirmamos enseguida.</p>
-        <form class="res" id="form-res" novalidate>
-          <label for="r-dia">Día<input id="r-dia" type="date" required></label>
-          <label for="r-hora">Hora<select id="r-hora"><option>13:30</option><option selected>14:00</option><option>14:30</option><option>15:00</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option></select></label>
-          <label for="r-pers">Personas<select id="r-pers"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>Más de 8</option></select></label>
-          <label for="r-zona">Dónde<select id="r-zona"><option>Comedor</option><option>Me da igual</option></select></label>
-          <label class="ancho" for="r-nombre">Nombre<input id="r-nombre" type="text" placeholder="Tu nombre" autocomplete="name"></label>
-          <div class="vista" id="vista" aria-live="polite"><b>Así nos llega tu mensaje</b><span id="vista-txt"></span></div>
-          <button class="btn btn-1 ancho" type="submit">Pídenos la mesa por WhatsApp</button>
-        </form>
+        <p class="eyebrow">Ven a vernos</p>
+        <h2 style="font-size:clamp(2rem,4vw,2.8rem);color:var(--azul-osc);margin:6px 0 10px">Llámanos o pásate cuando quieras</h2>
+        <p style="color:var(--gris);margin-bottom:22px">Aquí tienes el teléfono, el horario y cómo llegar.</p>
       </div>
       <div class="lado">
         <div class="tarjeta">
@@ -322,14 +313,14 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
     <div><b>Restaurante Sabores de Mi Tierra</b> · C. Ruiz Zorrilla, 11201 Algeciras, Cádiz, Spagna · Algeciras (Cádiz) · 651 12 33 74</div>
     <div class="legal"><a href="#inicio">Aviso legal</a><a href="#inicio">Política de privacidad</a><span>Esta web no usa cookies de seguimiento.</span></div>
     <div class="firma">Web de muestra diseñada por <b>Don Monty</b>. Hacemos webs para bares, restaurantes y tiendas de Sevilla.</div>
-    <div class="firma">Vuestra web irá lista para Google y para los asistentes de IA (ChatGPT, Gemini, Meta AI), que ya buscan bar y reservan por la gente: leerán vuestra carta, el horario y cómo reservar.</div>
+    <div class="firma">Vuestra web irá lista para Google y para los asistentes de IA (ChatGPT, Gemini, Meta AI), que ya buscan bar por la gente: leerán vuestra carta, el horario y cómo llegar.</div>
   </div>
 </footer>
 
 <div class="barra" aria-label="Acciones rápidas">
   <div class="fila">
     <button class="btn btn-2" type="button" data-demo="llamar">Llámanos</button>
-    <a class="btn btn-1" href="#reservar">Una mesa</a>
+    <a class="btn btn-1" href="#carta">La carta</a>
     <a class="btn btn-2" href="#donde">Vente</a>
   </div>
 </div>
@@ -344,7 +335,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
 </dialog>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Restaurant","name":"Restaurante Sabores de Mi Tierra","telephone":"+34 651 12 33 74","address":{"@type":"PostalAddress","streetAddress":"C. Ruiz Zorrilla, 11201 Algeciras, Cádiz, Spagna","postalCode":"11203","addressLocality":"Algeciras","addressRegion":"Cádiz","addressCountry":"ES"},"acceptsReservations":"True"}
+{"@context":"https://schema.org","@type":"Restaurant","name":"Restaurante Sabores de Mi Tierra","telephone":"+34 651 12 33 74","address":{"@type":"PostalAddress","streetAddress":"C. Ruiz Zorrilla, 11201 Algeciras, Cádiz, Spagna","postalCode":"11203","addressLocality":"Algeciras","addressRegion":"Cádiz","addressCountry":"ES"}}
 </script>
 <script>
 (function(){
@@ -378,16 +369,6 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
     tramos.forEach(function(r){var a=r.split("-");if(!prox&&ahora.min<aMin(a[0]))prox=a[0]});
     txt.textContent = prox ? "Cerrado ahora · abrimos hoy a las "+prox : (tramos.length? "Ya hemos cerrado por hoy · mañana te esperamos" : "Hoy descansamos · te esperamos mañana");
   }
-  // reserva
-  var f=document.getElementById("form-res"), dia=document.getElementById("r-dia");
-  var hoy=new Date(); dia.value=hoy.toISOString().slice(0,10); dia.min=dia.value;
-  function msg(){
-    var d=dia.value?new Date(dia.value+"T12:00:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}):"(elige día)";
-    var n=document.getElementById("r-nombre").value.trim()||"(tu nombre)";
-    return "Hola, soy "+n+". Quería reservar mesa para "+document.getElementById("r-pers").value+" el "+d+" a las "+document.getElementById("r-hora").value+" ("+document.getElementById("r-zona").value.toLowerCase()+"). ¡Gracias!";
-  }
-  function pinta(){document.getElementById("vista-txt").textContent=msg()}
-  f.addEventListener("input",pinta); f.addEventListener("change",pinta); pinta();
   var dlg=document.getElementById("aviso");
   function aviso(t,p,m){
     document.getElementById("aviso-t").textContent=t; document.getElementById("aviso-p").textContent=p;
@@ -395,7 +376,6 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
     if(dlg.showModal) dlg.showModal();
   }
   document.getElementById("aviso-ok").addEventListener("click",function(){dlg.close()});
-  f.addEventListener("submit",function(e){e.preventDefault();aviso("Así funcionaría","En la web real, este botón abre WhatsApp con este mensaje ya escrito, listo para enviar al mesón:",msg())});
   document.querySelectorAll("[data-demo=llamar]").forEach(function(b){b.addEventListener("click",function(){aviso("Así funcionaría","En la web real, este botón llama directamente al restaurante con un toque.")})});
   document.querySelectorAll("[data-copiar]").forEach(function(b){b.addEventListener("click",function(){
     var v=b.getAttribute("data-copiar");

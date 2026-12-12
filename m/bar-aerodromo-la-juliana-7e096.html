@@ -184,10 +184,10 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;pa
     <div class="wrap">
       <p class="eti">Villamanrique de la Condesa</p>
       <h1>Bar Aeródromo La Juliana</h1>
-      <p class="lema">Vuestra carta, el horario y las reservas, en el móvil.</p>
+      <p class="lema">Vuestra carta, el horario y cómo llegar, en el móvil.</p>
       <p class="estado" id="estado"><i></i><span></span></p>
       <div class="acciones"><a class="btn btn-1" href="#carta">Mira la carta</a><a class="btn btn-2" href="#grupos">Venimos en pandilla</a></div>
-      <div class="datos"><span>La carta en el móvil</span><span>Reservas por WhatsApp</span><span>Cómo llegar</span></div>
+      <div class="datos"><span>La carta en el móvil</span><span>Llamar con un toque</span><span>Cómo llegar</span></div>
     </div>
   </div>
 
@@ -268,7 +268,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;pa
         <img src="../img/bodeguita-el-compas-6.jpg" alt="Albóndigas en salsa de tomate" loading="lazy">
         <img src="../img/bodeguita-el-compas-7.jpg" alt="Tostas con anchoas y pimientos" loading="lazy">
       </div>
-      <div class="ventajas"><div class="ventaja"><h3>La carta</h3><p>En el móvil, con precios y alérgenos.</p></div><div class="ventaja"><h3>Reservas</h3><p>Os llegan por WhatsApp, con todo escrito.</p></div><div class="ventaja"><h3>Horario</h3><p>Siempre al día, y si estáis abiertos ahora.</p></div><div class="ventaja"><h3>Cómo llegar</h3><p>Con un toque, en Google Maps.</p></div></div>
+      <div class="ventajas"><div class="ventaja"><h3>La carta</h3><p>En el móvil, con precios y alérgenos.</p></div><div class="ventaja"><h3>Llamar</h3><p>Un toque y os llaman, sin buscar el número.</p></div><div class="ventaja"><h3>Horario</h3><p>Siempre al día, y si estáis abiertos ahora.</p></div><div class="ventaja"><h3>Cómo llegar</h3><p>Con un toque, en Google Maps.</p></div></div>
     </div>
   </section>
 
@@ -279,16 +279,8 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;pa
       <div>
         <p class="eti">Grupos y celebraciones</p>
         <h2 style="font-size:clamp(2.4rem,6vw,3.6rem);margin:6px 0 10px">¿Venís muchos?</h2>
-        <p style="color:var(--tiza-2);margin-bottom:20px">Dinos cuántos sois y os guardamos la mesa.</p>
-        <form class="res" id="form-res" novalidate style="background:var(--pizarra)">
-          <label for="r-dia">Día<input id="r-dia" type="date"></label>
-          <label for="r-hora">Hora<select id="r-hora"><option>13:30</option><option selected>14:00</option><option>14:30</option><option>21:00</option><option>21:30</option><option>22:00</option></select></label>
-          <label for="r-pers">Personas<select id="r-pers"><option>4</option><option>6</option><option selected>8</option><option>10</option><option>12</option><option>15</option><option>20</option><option>Más de 20</option></select></label>
-          <label for="r-motivo">Motivo<select id="r-motivo"><option>Cumpleaños</option><option>Comida de empresa</option><option>Despedida</option><option>Otro</option></select></label>
-          <label class="ancho" for="r-nombre">Nombre<input id="r-nombre" type="text" placeholder="Tu nombre" autocomplete="name"></label>
-          <div class="vista"><b>Así nos llega tu mensaje</b><span id="vista-txt"></span></div>
-          <button class="btn btn-1 ancho" type="submit">Mándanoslo por WhatsApp</button>
-        </form>
+        <p style="color:var(--tiza-2);margin-bottom:20px">Llamadnos y os lo preparamos.</p>
+        <button class="btn btn-1" type="button" data-demo="llamar">Llámanos</button>
       </div>
       <div class="lado">
         <div class="caja"><p class="eti">Llámanos</p><div class="tel"><output id="tel">vuestro teléfono</output><button class="btn btn-2 btn-sm" type="button" data-copiar="vuestro teléfono">Copiar</button></div></div>
@@ -304,7 +296,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;pa
     <div><b>Bar Aeródromo La Juliana</b> · Camino Vereda Real de Sevilla · Villamanrique de la Condesa · vuestro teléfono</div>
     <div class="legal"><span>Aviso legal</span><span>Política de privacidad</span><span>Sin cookies de seguimiento</span></div>
     <div class="firma">Web de muestra diseñada por <b>Don Monty</b>. Hacemos webs para bares, restaurantes y tiendas de Sevilla.</div>
-    <div class="firma">Vuestra web irá lista para Google y para los asistentes de IA (ChatGPT, Gemini, Meta AI), que ya buscan bar y reservan por la gente: leerán vuestra carta, el horario y cómo reservar.</div>
+    <div class="firma">Vuestra web irá lista para Google y para los asistentes de IA (ChatGPT, Gemini, Meta AI), que ya buscan bar por la gente: leerán vuestra carta, el horario y cómo llegar.</div>
   </div>
 </footer>
 
@@ -335,15 +327,9 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;pa
   var est=document.getElementById("estado"),txt=est.querySelector("span"),t=HORARIO[D],cierra=null,prox=null;
   t.forEach(function(r){var a=r.split("-");if(M>=aMin(a[0])&&M<aMin(a[1],true))cierra=a[1];if(!prox&&M<aMin(a[0]))prox=a[0]});
   if(cierra){txt.textContent="Abierto ahora · cerramos a las "+cierra}else{est.classList.add("cerrado");txt.textContent=prox?"Cerrado ahora · abrimos hoy a las "+prox:(t.length?"Ya hemos cerrado · mañana más":"Hoy lunes descansamos")}
-  var dia=document.getElementById("r-dia");dia.value=new Date().toISOString().slice(0,10);dia.min=dia.value;
-  function v(id){return document.getElementById(id).value}
-  function msg(){var d=dia.value?new Date(dia.value+"T12:00:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}):"(elige día)";var n=v("r-nombre").trim()||"(tu nombre)";return "Hola, soy "+n+". Queremos mesa para "+v("r-pers")+" el "+d+" a las "+v("r-hora")+" ("+v("r-motivo").toLowerCase()+"). ¿Tenéis hueco?"}
-  var f=document.getElementById("form-res");function pinta(){document.getElementById("vista-txt").textContent=msg()}
-  f.addEventListener("input",pinta);f.addEventListener("change",pinta);pinta();
   var dlg=document.getElementById("aviso");
   function aviso(p,m){document.getElementById("aviso-p").textContent=p;var pre=document.getElementById("aviso-msg");pre.hidden=!m;pre.textContent=m||"";if(dlg.showModal)dlg.showModal()}
   document.getElementById("aviso-ok").addEventListener("click",function(){dlg.close()});
-  f.addEventListener("submit",function(e){e.preventDefault();aviso("En la web real, este botón abre WhatsApp con este mensaje ya escrito para el bar:",msg())});
   document.querySelectorAll("[data-demo=llamar]").forEach(function(b){b.addEventListener("click",function(){aviso("En la web real, este botón llama directamente al bar con un toque.")})});
   document.querySelectorAll("[data-copiar]").forEach(function(b){b.addEventListener("click",function(){var val=b.getAttribute("data-copiar");function ok(){b.textContent="Copiado";setTimeout(function(){b.textContent="Copiar"},1600)}function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById("tel"));var s=getSelection();s.removeAllRanges();s.addRange(r)}if(navigator.clipboard){navigator.clipboard.writeText(val).then(ok,sel)}else sel()})});
 })();
