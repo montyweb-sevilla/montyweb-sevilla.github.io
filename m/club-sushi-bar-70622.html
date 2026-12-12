@@ -176,7 +176,7 @@ dialog .in{padding:24px;display:grid;gap:12px}
 dialog h3{font-size:1.5rem;color:var(--azul-osc)}
 dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;padding:12px 14px;border-radius:6px;margin:0}
 </style>
-<style>#estado,#horario{display:none!important}</style></head>
+</head>
 <body>
 
 
@@ -298,7 +298,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
         </div>
         <div class="tarjeta">
           <p class="eyebrow" style="margin-bottom:8px">Horario</p>
-          <table class="horario" id="horario" aria-label="Horario de apertura"><tbody></tbody></table><p class="sin-horario" style="margin:6px 0 0">Aquí saldrá vuestro horario de Google, siempre al día, y si estáis abiertos en ese momento.</p>
+          <table class="horario" id="horario" aria-label="Horario de apertura"><tbody></tbody></table>
         </div>
       </div>
     </div>
@@ -349,7 +349,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
 <script>
 (function(){
   // Horario: [día de la semana 0=domingo] -> tramos "HH:MM-HH:MM"
-  var HORARIO={1:[],2:[],3:[],4:[],5:[],6:[],0:[]};
+  var HORARIO={1:["12:00-16:30", "19:30-24:00"],2:[],3:["12:00-16:30", "19:30-24:00"],4:["12:00-16:30", "19:30-24:00"],5:["12:00-16:30", "19:30-24:00"],6:["12:00-16:30", "19:30-24:00"],0:["12:00-16:30", "19:30-24:00"]};
   var NOMBRES = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
   function ahoraMadrid(){
     var p = new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
