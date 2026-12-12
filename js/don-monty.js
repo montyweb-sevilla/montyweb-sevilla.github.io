@@ -1,4 +1,4 @@
-/* Don Monty: modo día / noche y la cuenta que se imprime.
+/* Monty: modo día / noche y la cuenta que se imprime.
    Lo que eliges (día o noche) se guarda solo en tu navegador, nunca sale de él. No hay cookies. */
 (function () {
   var d = document.documentElement, t = null;

@@ -1,4 +1,4 @@
-Letras de la web de Don Monty y de sus muestras.
+Letras de la web de Monty y de sus muestras.
 
 Desde el 11/12/2026 se sirven desde esta misma web y ya no desde Google Fonts. Así, quien entra no le pasa su IP a Google.
 Todas son tipografías libres con licencia SIL Open Font License 1.1 (https://openfontlicense.org):
