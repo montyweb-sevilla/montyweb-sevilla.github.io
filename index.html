@@ -3,43 +3,43 @@
 <head>
 <script>if(location.hostname.endsWith('github.io'))location.replace('https://donmonty.es'+location.pathname+location.search+location.hash)</script>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'none'; frame-src https://cartabarsabores.vercel.app; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Monty · Web, carta con QR y ficha de Google para tu bar</title>
-<meta name="description" content="Soy Sergio, de La Algaba (Sevilla). Hago la web, la carta digital con QR y la ficha de Google de tu bar. Precios claros: un pago al empezar y luego una cuota pequeña, sin permanencia. Primero te enseño una muestra gratis.">
+<title>Don Monty · Páginas web, cartas digitales y Google para tu negocio</title>
+<meta name="description" content="Soy Sergio, de La Algaba (Sevilla). Hago páginas web, cartas digitales con QR y fichas de Google para negocios. Un solo pago, sin cuotas. Antes te enseño una muestra gratis con el nombre de tu negocio.">
 <link rel="canonical" href="https://donmonty.es/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/img/marca/icono-192.png">
 <link rel="apple-touch-icon" href="/img/marca/apple-touch-icon.png">
 <meta name="theme-color" content="#0E1B2B">
-<meta property="og:title" content="Monty · Web, carta con QR y ficha de Google para tu bar">
-<meta property="og:description" content="Precios claros y una muestra gratis con el nombre de tu bar antes de decidir nada.">
+<meta property="og:title" content="Don Monty · Páginas web, cartas digitales y Google para tu negocio">
+<meta property="og:description" content="Un solo pago, sin cuotas, y una muestra gratis con el nombre de tu negocio antes de decidir nada.">
 <meta property="og:image" content="https://donmonty.es/img/marca/don-monty-compartir.jpg">
 <meta property="og:url" content="https://donmonty.es/">
 <meta property="og:type" content="website">
 <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/js/don-monty.js"></script>
 <style>
-/* Monty: azul noche, menta y verde (guía del logo K), con un toque de albero. Modo día y modo noche. */
+/* Don Monty: azul noche, menta y verde (guía del logo K). Space Grotesk y Space Mono. Modo día y modo noche.
+   El detalle propio: los nodos del cubo del logo (cuadraditos unidos por una línea) marcan lo que hacemos. */
 @font-face{font-family:"Space Grotesk";src:url(/fonts/space-grotesk.woff2) format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:"Space Mono";src:url(/fonts/space-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Space Mono";src:url(/fonts/space-mono-700.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"Instrument Serif";src:url(/fonts/instrument-serif.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:"Instrument Serif";src:url(/fonts/instrument-serif-italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap}
 :root{
-  --fondo:#FAF3E4;--fondo-2:#F0E5CF;--superficie:#FFFAF0;--linea:rgba(14,27,43,.17);
-  --texto:#0E1B2B;--apagado:#4B5665;--acento:#0B6E4B;--albero:#98590A;
-  --noche:#0E1B2B;--menta:#3DDC97;--verde:#0F8A5F;--crema:#F4ECDC;
-  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --fondo:#F2F6F4;--fondo-2:#E4ECE8;--superficie:#FFFFFF;--linea:rgba(14,27,43,.15);
+  --texto:#0E1B2B;--apagado:#475566;--acento:#0B6E4B;--nodo:#0F8A5F;
+  --noche:#0E1B2B;--menta:#3DDC97;--verde:#0F8A5F;
   --g:"Space Grotesk","Segoe UI",system-ui,sans-serif;
   --mono:"Space Mono",ui-monospace,Consolas,monospace;
   color-scheme:light;
 }
-[data-tema="noche"]{--fondo:#0E1B2B;--fondo-2:#15283E;--superficie:#1C3450;--linea:rgba(244,236,220,.16);--texto:#F4ECDC;--apagado:#C9C3B6;--acento:#3DDC97;--albero:#E9B35F;color-scheme:dark}
-@media (prefers-color-scheme:dark){:root:not([data-tema]){--fondo:#0E1B2B;--fondo-2:#15283E;--superficie:#1C3450;--linea:rgba(244,236,220,.16);--texto:#F4ECDC;--apagado:#C9C3B6;--acento:#3DDC97;--albero:#E9B35F;color-scheme:dark}}
+[data-tema="noche"]{--fondo:#0E1B2B;--fondo-2:#13243A;--superficie:#1A2F48;--linea:rgba(234,242,238,.15);--texto:#EEF3F0;--apagado:#AAB8C4;--acento:#3DDC97;--nodo:#3DDC97;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-tema]){--fondo:#0E1B2B;--fondo-2:#13243A;--superficie:#1A2F48;--linea:rgba(234,242,238,.15);--texto:#EEF3F0;--apagado:#AAB8C4;--acento:#3DDC97;--nodo:#3DDC97;color-scheme:dark}}
 /* Las bandas van siempre en azul noche, también de día */
-.banda{--fondo:#0E1B2B;--fondo-2:#15283E;--superficie:#1C3450;--linea:rgba(244,236,220,.16);--texto:#F4ECDC;--apagado:#C9C3B6;--acento:#3DDC97;--albero:#E9B35F;color-scheme:dark}
-[data-tema="noche"] .banda{--fondo:#0A1522;--fondo-2:#101F33}
+.banda{--fondo:#0E1B2B;--fondo-2:#13243A;--superficie:#1A2F48;--linea:rgba(234,242,238,.15);--texto:#EEF3F0;--apagado:#AAB8C4;--acento:#3DDC97;--nodo:#3DDC97;color-scheme:dark}
+[data-tema="noche"] .banda{--fondo:#09141F;--fondo-2:#0F1E30}
+@media (prefers-color-scheme:dark){:root:not([data-tema]) .banda{--fondo:#09141F;--fondo-2:#0F1E30}}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
@@ -47,183 +47,200 @@ html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100
 body{margin:0;background:var(--fondo);color:var(--texto);font:400 1.0625rem/1.6 var(--g);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
-h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.03;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:var(--g);font-weight:700;line-height:1.04;letter-spacing:-.035em;margin:0;text-wrap:balance}
 p,ul,ol,figure,dl{margin:0}
 .wrap{width:min(1140px,100% - 40px);margin-inline:auto}
-:focus-visible{outline:3px solid var(--albero);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:3px solid var(--menta);outline-offset:3px;border-radius:6px}
 .salta{position:absolute;left:12px;top:-60px;z-index:50;background:var(--menta);color:var(--noche);padding:10px 14px;border-radius:10px;font-weight:700}
 .salta:focus{top:12px}
-h2{font-size:clamp(2.3rem,6vw,3.6rem);margin-bottom:14px}
-h3{font-size:1.9rem}
-.lead{color:var(--apagado);max-width:52ch}
+h2{font-size:clamp(2.1rem,6.4vw,3.4rem);margin-bottom:14px}
+h3{font-size:1.55rem;letter-spacing:-.025em}
+.lead{color:var(--apagado);max-width:54ch;font-size:1.1rem}
 .sec{padding-block:clamp(60px,9vw,104px);background:var(--fondo);color:var(--texto)}
 .sec.alt{background:var(--fondo-2)}
-.mono{font:400 .82rem/1.45 var(--mono);color:var(--apagado)}
 
-/* Botón principal: uno solo */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--menta);color:#06251A;font:700 1.12rem/1.2 var(--g);padding:18px 28px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px -10px rgba(61,220,151,.55);transition:transform .15s,background .15s}
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--menta);color:#06251A;font:700 1.1rem/1.2 var(--g);padding:18px 28px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px -12px rgba(61,220,151,.6);transition:transform .15s,background .15s}
 .btn:hover{transform:translateY(-2px);background:#5CE9AB}
 .btn svg{width:22px;height:22px;flex:none}
-.riesgo{font:400 .86rem/1.4 var(--mono);color:var(--apagado);margin-top:12px}
-.papel-foto{margin-top:10px;color:var(--apagado);font-size:.96rem}
-.enl{color:var(--acento);font-weight:600;text-underline-offset:4px}
-.enl-s{color:var(--apagado);font-size:.95rem;text-underline-offset:4px}
+.btn-2{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 22px;border-radius:999px;border:2px solid var(--acento);color:var(--texto);font:700 1rem/1.2 var(--g);text-decoration:none}
+.btn-2:hover{background:color-mix(in srgb,var(--acento) 14%,transparent)}
+.btn-2 svg{width:20px;height:20px;flex:none}
+.riesgo{font:400 .86rem/1.45 var(--mono);color:var(--apagado);margin-top:12px}
+.papel-foto{margin-top:8px;color:var(--apagado);font-size:.96rem}
+.enl{color:var(--acento);font-weight:700;text-underline-offset:4px}
+.enl-s{color:var(--apagado);font-size:.96rem;text-underline-offset:4px}
 
 /* Cabecera */
-.top{position:sticky;top:0;z-index:30;background:rgba(14,27,43,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(244,236,220,.12);color:#F4ECDC}
+.top{position:sticky;top:0;z-index:30;background:rgba(14,27,43,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(234,242,238,.12);color:#EEF3F0}
 .top .wrap{display:flex;align-items:center;gap:14px;min-height:64px}
-.top .marca{margin-right:auto;display:block}
-.top .marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
-.top .marca img{height:40px;width:auto}
-.marca-txt{display:flex;flex-direction:column;line-height:1}
-.marca-txt b{font:700 25px/1 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.01em}
-.marca-txt small{margin-top:5px;font:400 9.5px/1 "Space Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:#3DDC97}
+.top .marca{margin-right:auto;display:block;line-height:0}
+.top .marca img{height:38px;width:auto}
 .menu{display:flex;gap:2px}
-.menu a{text-decoration:none;color:#C9C3B6;font-size:.95rem;padding:8px 10px;border-radius:8px}
-.menu a:hover{color:#fff;background:rgba(244,236,220,.08)}
-.tema{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;justify-content:center;padding:0 12px;border-radius:12px;border:1px solid rgba(244,236,220,.22);background:transparent;color:#F4ECDC;font:600 .9rem var(--g);cursor:pointer}
-.tema:hover{border-color:#E9B35F}
+.menu a{text-decoration:none;color:#C3CFD8;font-size:.95rem;padding:8px 10px;border-radius:8px}
+.menu a:hover{color:#fff;background:rgba(234,242,238,.08)}
+.tema{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;justify-content:center;padding:0 12px;border-radius:12px;border:1px solid rgba(234,242,238,.24);background:transparent;color:#EEF3F0;font:600 .9rem var(--g);cursor:pointer}
+.tema:hover{border-color:var(--menta)}
 .tema svg{width:19px;height:19px}
 .tema .sol{display:none}
 [data-tema="noche"] .tema .luna{display:none}
 [data-tema="noche"] .tema .sol{display:block}
-@media (max-width:760px){.menu{display:none}.tema .tema-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.tema{padding:0}}
+@media (max-width:900px){.menu{display:none}.tema .tema-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.tema{padding:0}}
 
-/* ARRIBA */
-.hero{padding:clamp(28px,5vw,56px) 0 clamp(56px,8vw,96px);position:relative;overflow:hidden;background:radial-gradient(520px 420px at 80% 36%,rgba(233,179,95,.20),transparent 70%),radial-gradient(700px 500px at 8% 0,rgba(15,138,95,.20),transparent 70%),var(--fondo)}
-.hero .wrap{display:grid;gap:40px}
-.hero h1{font-size:clamp(2.7rem,11.2vw,5.2rem);text-wrap:balance}
-.hero h1 em{display:block;margin-top:.16em;color:var(--albero)}
-.hero .sub{margin-top:20px;color:var(--apagado);max-width:44ch;font-size:1.12rem}
-.cta{margin-top:28px}
-.sergio{display:flex;align-items:center;gap:16px;margin-top:34px;max-width:430px;padding-top:22px;border-top:1px solid var(--linea)}
-.sergio img{flex:none;width:54px;height:auto}
+/* ARRIBA: lo que hacemos */
+.hero{padding:clamp(34px,6vw,72px) 0 clamp(56px,8vw,96px);background:var(--fondo);color:var(--texto)}
+.hero .wrap{display:grid;gap:34px}
+.hero h1{font-size:clamp(2.3rem,9.4vw,4.4rem);max-width:15ch}
+.hero .sub{color:var(--apagado);max-width:42ch;font-size:1.12rem}
+.cta{margin-top:24px}
+.sergio{display:flex;align-items:center;gap:14px;margin-top:30px;max-width:430px;padding-top:20px;border-top:1px solid var(--linea)}
+.sergio img{flex:none;width:44px;height:auto}
 .sergio p{font-size:1rem;color:var(--apagado)}
 .sergio b{color:var(--texto);font-weight:600}
-.vis{display:grid;justify-items:center}
-.movil{width:300px;padding:10px;border-radius:44px;background:#05101c;border:1px solid #2c4560;box-shadow:0 40px 70px -30px rgba(0,0,0,.8),0 0 0 6px rgba(233,179,95,.10)}
-.pantalla{position:relative;width:280px;height:572px;border-radius:34px;overflow:hidden;background:#0a1a30 url(/img/sabores-carta-es.webp) center top/cover}
-.pantalla iframe{position:absolute;left:0;top:0;width:390px;height:797px;border:0;transform:scale(.7179);transform-origin:0 0;background:transparent}
-.prueba{display:flex;align-items:center;gap:16px;margin-top:22px;max-width:352px}
-.prueba img{flex:none;width:92px;height:92px;border-radius:10px;background:#fff;padding:5px}
-.prueba p{font-size:.92rem;line-height:1.4;color:var(--apagado)}
-.prueba b{color:var(--texto);font-weight:600}
-.prueba a{color:var(--menta);font-weight:600;text-underline-offset:4px}
 
-/* VÍDEO */
-.video-s{padding-block:clamp(48px,7vw,84px)}
-.video{display:grid;gap:26px;align-items:center}
-.video h2{margin-bottom:10px}
-.video video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;background:#050D17;border:1px solid var(--linea)}
+/* Los nodos del cubo: cada servicio cuelga de la misma línea */
+.rail{list-style:none;padding:0;margin:0;display:grid}
+.rail li{position:relative;padding:0 0 26px 36px}
+.rail li:last-child{padding-bottom:0}
+.rail li::before{content:"";position:absolute;left:6px;top:20px;bottom:-2px;width:2px;background:color-mix(in srgb,var(--nodo) 55%,transparent)}
+.rail li:last-child::before{display:none}
+.rail li::after{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;background:var(--fondo);border:2px solid var(--nodo);border-radius:2px}
+.rail a{display:block;text-decoration:none;color:inherit}
+.rail b{display:block;font:700 1.45rem/1.1 var(--g);letter-spacing:-.025em}
+.rail span{display:block;margin-top:6px;color:var(--apagado);font-size:1rem;max-width:40ch}
+.rail a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.rail .principal b{font-size:clamp(1.9rem,7vw,2.5rem)}
+.rail .principal::after{width:20px;height:20px;left:-3px;top:8px;background:var(--nodo)}
+.rail .principal::before{top:28px}
+.rail .ver{margin-top:8px;font:400 .82rem/1.3 var(--mono);color:var(--acento)}
 
-/* LO QUE TE HAGO */
-.trio{display:grid;gap:44px;margin-top:40px}
-.item{display:grid;gap:14px;align-content:start}
-.item .foto{aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--fondo-2);border:1px solid var(--linea)}
-.item .foto img{width:100%;height:100%;object-fit:cover;object-position:top}
-.item .foto.qr{display:grid;place-items:center;background:var(--crema);padding:10px}
-.item .foto.qr img{height:100%;width:auto;object-fit:contain}
-.item p{color:var(--apagado)}
-.item ul{list-style:none;padding:0;display:grid;gap:6px;color:var(--apagado);font-size:.97rem}
-.item li{display:flex;gap:10px}
-.item li::before{content:"";flex:none;width:8px;height:8px;margin-top:.55em;border-radius:50%;background:var(--verde)}
-.ficha{border-radius:14px;overflow:hidden;background:#fff;color:#1d2530;border:1px solid var(--linea)}
-.ficha img{height:100px;width:100%;object-fit:cover}
-.ficha div{padding:10px 14px 12px;font-size:.88rem;line-height:1.35}
-.ficha b{font-size:1.06rem}
+/* SERVICIOS */
+.serv{display:grid;gap:30px;margin-top:44px;padding-top:40px;border-top:1px solid var(--linea)}
+.serv:first-of-type{margin-top:36px}
+.serv .txt p{color:var(--apagado);margin-top:10px;max-width:52ch}
+.serv h3{font-size:clamp(1.8rem,5.6vw,2.4rem)}
+.serv ul{list-style:none;padding:0;display:grid;gap:8px;margin-top:18px;color:var(--apagado);font-size:1rem;max-width:52ch}
+.serv li{display:flex;gap:12px}
+.serv li::before{content:"";flex:none;width:9px;height:9px;margin-top:.55em;border:2px solid var(--nodo);border-radius:2px}
+.serv .mas{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px}
+.principal-s h3{font-size:clamp(2.1rem,7vw,3rem)}
+
+/* La web: ordenador y móvil */
+.compo{position:relative;padding:0 0 34px}
+.compo .pc{border-radius:12px;overflow:hidden;border:1px solid var(--linea);box-shadow:0 30px 60px -34px rgba(14,27,43,.55)}
+.compo .tlf{position:absolute;right:3%;bottom:0;width:25%;border-radius:14px;border:4px solid #05101C;box-shadow:0 24px 40px -20px rgba(0,0,0,.6);background:#05101C}
+
+/* La carta: un móvil dibujado con la carta de Sabores */
+.ejemplo{display:grid;gap:24px;justify-items:center}
+.movil{display:block;width:min(240px,72vw);padding:9px;border-radius:40px;background:#05101C;border:1px solid #2C4560;box-shadow:0 36px 60px -34px rgba(0,0,0,.75);text-decoration:none}
+.movil img{width:100%;aspect-ratio:9/17;object-fit:cover;object-position:top;border-radius:31px}
+.que{justify-self:stretch;padding:22px;border-radius:16px;background:var(--superficie);border:1px solid var(--linea)}
+.que b{display:block;font:700 1.25rem/1.2 var(--g);letter-spacing:-.02em}
+.que p{margin-top:8px;color:var(--apagado);font-size:1rem}
+.que .abrir{width:100%;margin-top:18px;padding:16px 20px;font-size:1.06rem}
+.que .mas{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px}
+.qr-sab{display:none}
+
+/* Google: dibujo de una ficha */
+.ficha{border-radius:14px;overflow:hidden;background:#fff;color:#1d2530;border:1px solid var(--linea);max-width:440px;box-shadow:0 30px 60px -36px rgba(14,27,43,.5)}
+.ficha img{height:120px;width:100%;object-fit:cover}
+.ficha div{padding:12px 16px 14px;font-size:.9rem;line-height:1.4}
+.ficha b{font-size:1.1rem}
 .ficha .ab{color:#188038;font-weight:700}
-.ficha .bt{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.ficha .bt span{border:1px solid #c7ccd3;border-radius:99px;padding:3px 10px;font-size:.78rem;color:#1a5fb4}
-.ficha small{display:block;color:#6b7480;font-size:.7rem;margin-top:6px}
-.solo{margin-top:52px;padding:26px 26px 22px;border:1px dashed var(--linea);border-radius:14px}
-.solo h3{font-size:1.6rem;margin-bottom:6px}
-.solo dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 24px;margin-top:16px}
-.solo dt{font-weight:600}
-.solo dd{font:400 .95rem/1.4 var(--mono);color:var(--apagado);margin:2px 0 0}
-.solo p{color:var(--apagado)}
-.solo .pie-solo{margin-top:16px;font-size:.95rem}
+.ficha .bt{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.ficha .bt span{border:1px solid #c7ccd3;border-radius:99px;padding:3px 10px;font-size:.8rem;color:#1a5fb4}
+.ficha small{display:block;color:#6b7480;font-size:.72rem;margin-top:8px}
 
-/* SABORES */
-.sab .wrap{display:grid;gap:40px}
-.sab .tel{display:flex;gap:16px;justify-content:center}
-.sab .tel img{width:min(44%,230px);border-radius:22px;border:1px solid #2c4560;box-shadow:0 30px 50px -28px rgba(0,0,0,.7)}
-.sab .tel img+img{margin-top:36px}
-.sab .enlaces{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:22px}
-.cita{margin-top:28px;padding:22px 24px;border-left:3px solid var(--albero);font:italic 400 1.6rem/1.25 var(--serif);color:var(--albero)}
-.cita small{display:block;margin-top:8px;font:400 .85rem var(--mono);color:var(--apagado);font-style:normal}
-
-/* PRECIO */
-.precio{background:var(--fondo-2);border-block:1px solid var(--linea)}
-.precio .wrap{display:grid;gap:48px}
-.precio .wrap>div{min-width:0}
-.pack{background:var(--crema);color:#14202f;border-radius:6px;padding:30px 26px 26px;position:relative;box-shadow:0 30px 60px -30px #000;margin-top:34px}
-.pack::before,.pack::after{content:"";position:absolute;left:0;right:0;height:10px;background:radial-gradient(circle at 8px 0,var(--fondo-2) 6px,transparent 7px) 0 0/16px 10px repeat-x}
+/* BARES */
+.bares .wrap{display:grid;gap:40px}
+.bares .wrap>div{min-width:0}
+.incluye{list-style:none;padding:0;margin-top:22px;display:grid}
+.incluye li{position:relative;padding:0 0 16px 30px;color:var(--apagado)}
+.incluye li b{color:var(--texto);font-weight:700}
+.incluye li::before{content:"";position:absolute;left:5px;top:16px;bottom:-2px;width:2px;background:color-mix(in srgb,var(--nodo) 55%,transparent)}
+.incluye li:last-child::before{display:none}
+.incluye li::after{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;background:var(--fondo);border:2px solid var(--nodo);border-radius:2px}
+.pack{background:#F7FAF8;color:#14202F;border-radius:6px;padding:30px 24px 24px;position:relative;box-shadow:0 30px 60px -30px #000;margin-top:10px}
+.pack::before,.pack::after{content:"";position:absolute;left:0;right:0;height:10px;background:radial-gradient(circle at 8px 0,var(--fondo) 6px,transparent 7px) 0 0/16px 10px repeat-x}
 .pack::before{top:-1px}
 .pack::after{bottom:-1px;transform:scaleY(-1)}
-.pack .nombre{font:700 .8rem/1.4 var(--mono);color:#5b5545}
-.pack .tachado{font:400 2.1rem/1 var(--serif);color:#8a2f1f;text-decoration:line-through;text-decoration-thickness:2px;margin-top:14px}
-.pack .cifra{font:400 clamp(5.4rem,24vw,8rem)/.9 var(--serif);letter-spacing:-.03em}
-.pack .cifra sup{font-size:.4em;vertical-align:top;position:relative;top:.12em;margin-left:4px}
-.pack .mes{margin-top:14px;font:700 1.18rem/1.3 var(--g);color:#0B6E4B}
-.pack .mes small{display:block;font:400 .82rem/1.4 var(--mono);color:#5b5545;margin-top:4px}
-.pack ul{list-style:none;padding:0;margin-top:20px;border-top:1px dashed #9b9380}
-.pack li{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed #9b9380;font-size:1rem}
-.pack li::before{content:"";flex:none;width:9px;height:9px;margin-top:.5em;border-radius:50%;background:#0F8A5F}
-.pack .lanz{margin-top:16px;font-size:.88rem;color:#4b4638}
-.dos{margin-top:22px;color:var(--apagado)}
-.pack .garantia{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 6px}
-.pack .garantia span{font-size:13px;font-weight:600;line-height:1.2;padding:6px 11px;border-radius:999px;border:1px solid rgba(61,220,151,.55);background:rgba(61,220,151,.10)}
-.dos b{color:var(--texto)}
-.precio h3{margin-bottom:10px}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:6px}
-th,td{padding:11px 6px;text-align:left;vertical-align:top;border-bottom:1px solid var(--linea);font-size:.86rem;overflow-wrap:anywhere}
-th{font:400 .78rem/1.3 var(--mono);color:var(--apagado)}
-th:first-child,td:first-child{width:24%}
+.pack .nombre{font:700 .86rem/1.45 var(--mono);color:#4B5665}
+.pack .tachado{font:400 1.7rem/1 var(--mono);color:#8A2F1F;text-decoration:line-through;text-decoration-thickness:2px;margin-top:16px}
+.pack .cifra{font:700 clamp(4.6rem,22vw,6.6rem)/.95 var(--mono);letter-spacing:-.06em;margin-top:6px}
+.pack .cifra sup{font-size:.38em;vertical-align:top;position:relative;top:.16em;margin-left:6px;letter-spacing:0}
+.pack .mes{margin-top:14px;font:700 1.25rem/1.3 var(--g);color:#0B6E4B;letter-spacing:-.01em}
+.pack .mes small{display:block;font:400 .86rem/1.45 var(--mono);color:#4B5665;margin-top:4px;letter-spacing:0}
+.pack ul{list-style:none;padding:0;margin-top:18px;border-top:1px dashed #9AA5A0}
+.pack li{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed #9AA5A0;font-size:1rem}
+.pack li::before{content:"";flex:none;width:9px;height:9px;margin-top:.5em;border:2px solid #0F8A5F;border-radius:2px}
+.pack .garantia{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px}
+.pack .garantia span{font-size:13px;font-weight:600;line-height:1.2;padding:6px 11px;border-radius:999px;border:1px solid rgba(15,138,95,.45);background:rgba(61,220,151,.14)}
+.pack .lanz{margin-top:16px;font-size:.9rem;color:#3F4A57}
+.bares .pedir{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.cajita{display:grid;gap:18px;margin-top:40px;padding-top:30px;border-top:1px solid var(--linea)}
+.cajita img{width:100%;max-width:300px;border-radius:14px}
+.cajita h3{font-size:1.5rem}
+.cajita p{color:var(--apagado);margin-top:8px;max-width:50ch}
+.cajita .cuanto{font:700 1.1rem var(--mono);color:var(--texto);margin-top:10px}
+.muestras-bar{margin-top:30px;color:var(--apagado);font-size:.98rem}
+.muestras-bar a{color:var(--texto);text-underline-offset:4px}
+
+/* PRECIOS */
+.precios .wrap{display:grid;gap:52px}
+.precios .wrap>div{min-width:0}
+.tarifa{list-style:none;padding:0;margin-top:28px;border-top:2px solid var(--texto)}
+.tarifa li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:15px 0;border-bottom:1px solid var(--linea)}
+.tarifa span{font-weight:600}
+.tarifa small{display:block;font-weight:400;color:var(--apagado);font-size:.9rem;margin-top:2px}
+.tarifa b{flex:none;font:700 1.15rem/1 var(--mono);white-space:nowrap}
+.precios .dominio{margin-top:18px;color:var(--apagado);font-size:.98rem}
+.precios .a-bares{margin-top:12px;font-size:.98rem}
+.solo-pago{font:700 clamp(1.5rem,5vw,1.9rem)/1.15 var(--g);letter-spacing:-.03em;color:var(--acento);margin:-2px 0 10px}
+.precios h3{margin-bottom:6px}
+.precios .comp p{color:var(--apagado)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:16px}
+th,td{padding:12px 6px;text-align:left;vertical-align:top;border-bottom:1px solid var(--linea);font-size:.88rem;line-height:1.35;overflow-wrap:break-word;hyphens:auto}
+th{font:700 .8rem/1.3 var(--g);color:var(--texto)}
+th:first-child,td:first-child{width:25%;padding-left:0}
 td{color:var(--apagado)}
-td:first-child{padding-left:0}
-th:last-child,td:last-child{background:rgba(61,220,151,.10);color:var(--texto);font-weight:600}
-th:last-child{color:var(--menta);font-weight:700}
-.tabla-nota{font:400 .76rem/1.5 var(--mono);color:var(--apagado);margin-top:14px}
-.conds{list-style:none;padding:0;display:grid;gap:12px;margin-top:26px;color:var(--apagado);font-size:.97rem}
-.conds b{color:var(--texto);font-weight:600}
+td:first-child{color:var(--texto);font-weight:600}
+th:last-child,td:last-child{background:color-mix(in srgb,var(--menta) 16%,transparent);color:var(--texto);font-weight:700;padding-left:8px}
+.tabla-nota{font-size:.92rem;color:var(--apagado);margin-top:14px}
 
 /* MUESTRAS */
-.grid{display:grid;gap:16px;margin-top:34px;grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (max-width:560px){.grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:2px 20px 10px;scroll-padding-inline:20px;-webkit-overflow-scrolling:touch}.grid .m{flex:0 0 80%;scroll-snap-align:start}}
-.m{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--superficie);border:1px solid var(--linea);text-decoration:none}
+.grid{display:grid;gap:14px;margin-top:34px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.m{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:var(--superficie);border:1px solid var(--linea);text-decoration:none;min-width:0}
 .m:hover{border-color:var(--acento)}
 .m img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.m img.arriba{object-position:top}
-.m .c{display:flex;flex-direction:column;gap:6px;flex:1;padding:14px 16px 18px}
-.m .tipo{font:400 .78rem var(--mono);color:var(--acento)}
-.m h3{font-size:1.5rem}
-.m p{color:var(--apagado);font-size:.93rem;line-height:1.5}
-.m .ver{margin-top:auto;padding-top:8px;font-weight:700;color:var(--acento);font-size:.94rem;text-decoration:underline;text-underline-offset:4px}
-.nota{margin-top:20px;font-size:.86rem;color:var(--apagado)}
-.otros{margin-top:14px;font-size:.95rem}
+.m .c{display:flex;flex-direction:column;gap:4px;flex:1;padding:12px 12px 14px}
+.m .tipo{font:400 .74rem/1.3 var(--mono);color:var(--acento)}
+.m h3{font-size:1.1rem;letter-spacing:-.02em}
+.m p{color:var(--apagado);font-size:.86rem;line-height:1.45}
+.nota{margin-top:20px;font-size:.88rem;color:var(--apagado)}
+.otros{margin-top:12px;font-size:.98rem}
 
 /* CÓMO FUNCIONA */
-.pasos{list-style:none;padding:0;display:grid;gap:6px;margin-top:34px}
-.pasos li{padding:22px 0 18px;border-top:2px solid var(--texto)}
-.pasos h3{font-size:1.7rem;margin-bottom:6px}
+.pasos{list-style:none;padding:0;display:grid;gap:6px;margin-top:34px;counter-reset:paso}
+.pasos li{padding:22px 0 18px;border-top:2px solid var(--texto);counter-increment:paso}
+.pasos li::before{content:counter(paso);display:block;font:700 .9rem var(--mono);color:var(--acento);margin-bottom:8px}
+.pasos h3{font-size:1.45rem;margin-bottom:6px}
 .pasos p{color:var(--apagado)}
 
 /* PREGUNTAS */
 .faq{max-width:780px;margin-top:28px}
 details{border-bottom:1px solid var(--linea)}
-summary{cursor:pointer;list-style:none;padding:18px 40px 18px 0;font:400 1.55rem/1.15 var(--serif);position:relative}
+summary{cursor:pointer;list-style:none;padding:18px 40px 18px 0;font:600 1.22rem/1.3 var(--g);letter-spacing:-.015em;position:relative}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:4px;top:14px;font:400 1.8rem var(--mono);color:var(--albero);transition:transform .2s}
+summary::after{content:"+";position:absolute;right:4px;top:13px;font:400 1.7rem var(--mono);color:var(--acento);transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
 details p{padding:0 0 20px;color:var(--apagado);max-width:62ch}
 
 /* FINAL */
-.final{text-align:center;background:radial-gradient(600px 300px at 50% 100%,rgba(233,179,95,.18),transparent 70%),var(--fondo)}
-.final h2{font-size:clamp(2.5rem,8vw,4.6rem);max-width:16ch;margin-inline:auto}
-.final .btn{margin-top:22px}
-.final .riesgo,.final .papel-foto{text-align:center}
-.final .otras{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;font-size:.95rem}
+.final{text-align:center}
+.final h2{font-size:clamp(2.2rem,7vw,4rem);max-width:17ch;margin-inline:auto}
+.final .lead{margin-inline:auto}
+.final .btn{margin-top:24px}
+.final .otras{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;font-size:.96rem}
 .final .otras a{color:var(--apagado);text-underline-offset:4px}
 .final .correo-nota{margin-top:10px;color:var(--texto);font-size:.95rem;overflow-wrap:anywhere}
 .final .correo-nota:empty{display:none}
@@ -231,220 +248,234 @@ details p{padding:0 0 20px;color:var(--apagado);max-width:62ch}
 footer{background:var(--fondo);color:var(--apagado);padding-block:36px 110px;font-size:.92rem;border-top:1px solid var(--linea)}
 footer .wrap{display:grid;gap:8px}
 footer b{color:var(--texto)}
-@media (min-width:861px){footer{padding-bottom:40px}footer .wrap{display:flex;justify-content:space-between;gap:28px}}
+@media (min-width:901px){footer{padding-bottom:40px}footer .wrap{display:flex;justify-content:space-between;gap:28px}}
 
 /* Barra fija del móvil */
-.barra{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;background:rgba(14,27,43,.97);border-top:1px solid rgba(244,236,220,.14);padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;background:rgba(14,27,43,.97);border-top:1px solid rgba(234,242,238,.14);padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
 .barra .btn{width:100%;padding:14px 16px;font-size:1.02rem;box-shadow:none}
-@media (max-width:860px){.barra{display:block}}
+@media (max-width:900px){.barra{display:block}}
 
 /* ORDENADOR */
-@media (min-width:860px){
+@media (min-width:901px){
   body{font-size:1.125rem}
-  .hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center;gap:56px}
-  .movil{width:352px;border-radius:50px}
-  .pantalla{width:332px;height:680px;border-radius:40px}
-  .pantalla iframe{height:944px;transform:scale(.8513)}
-  .trio{grid-template-columns:repeat(3,1fr);gap:36px}
-  .sab .wrap{grid-template-columns:.9fr 1.1fr;align-items:center;gap:72px}
-  .precio .wrap{grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
-  .video{grid-template-columns:.8fr 1.2fr;gap:56px}
-  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hero .wrap{grid-template-columns:1.05fr .95fr;grid-template-areas:"t r" "x r";column-gap:64px;row-gap:26px}
+  .hero h1{grid-area:t;align-self:end}
+  .hero .resto{grid-area:x}
+  .hero .rail{grid-area:r;align-self:center;padding:34px 0 34px 34px;border-left:1px solid var(--linea)}
+  .serv{grid-template-columns:1fr 1fr;align-items:center;gap:56px}
+  .qr-sab{display:flex;align-items:center;gap:14px;margin-top:18px}
+  .qr-sab img{width:84px;height:84px;border-radius:8px;background:#fff;padding:5px;flex:none}
+  .qr-sab p{font-size:.9rem;margin:0}
+  .bares .wrap{grid-template-columns:1fr .9fr;gap:64px;align-items:start}
+  .cajita{grid-template-columns:220px 1fr;align-items:center}
+  .precios .wrap{grid-template-columns:.9fr 1.1fr;gap:72px;align-items:start}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .m .c{padding:14px 16px 18px}
+  .m h3{font-size:1.3rem}
+  .m p{font-size:.93rem}
   .pasos{grid-template-columns:repeat(3,1fr);gap:28px}
   .pasos li{padding-right:18px}
 }
 </style>
 </head>
 <body>
-<a class="salta" href="#que-hago">Saltar al contenido</a>
+<a class="salta" href="#servicios">Saltar al contenido</a>
 
 <header class="top">
   <div class="wrap">
-    <a class="marca" href="#inicio" aria-label="Monty, inicio"><img src="/img/marca/don-monty-cubo-oscuro.png" width="35" height="40" alt=""><span class="marca-txt"><b>Monty</b><small>Páginas web · 3D</small></span></a>
-    <nav class="menu" aria-label="Secciones"><a href="#que-hago">Qué hago</a><a href="#sabores">Sabores</a><a href="#precios">Precio</a><a href="#muestras">Muestras</a><a href="#preguntas">Preguntas</a></nav>
+    <a class="marca" href="#inicio" aria-label="Don Monty, inicio"><img src="/img/marca/don-monty-horizontal-oscuro-sin-lema.png" width="654" height="160" alt="Don Monty"></a>
+    <nav class="menu" aria-label="Secciones"><a href="#servicios">Servicios</a><a href="#carta">Carta digital</a><a href="#bares">Bares</a><a href="#precios">Precios</a><a href="#muestras">Muestras</a><a href="#preguntas">Preguntas</a></nav>
     <button class="tema" type="button" aria-pressed="false"><svg class="luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg><span class="tema-txt">Modo noche</span></button>
   </div>
 </header>
 
 <main id="inicio">
 
-<section class="banda hero">
+<section class="hero">
   <div class="wrap">
-    <div>
-      <h1>La web, la carta con QR y la ficha de Google de tu bar. <em>Te la enseño antes, gratis.</em></h1>
-      <p class="sub">Hago una muestra con el nombre de tu bar. La miras en tu móvil y solo pagas si te gusta.</p>
+    <h1>Páginas web, cartas digitales y Google para tu negocio.</h1>
+    <ul class="rail" aria-label="Lo que hago">
+      <li class="principal"><a href="#web"><b>Páginas web</b><span>Tu web, con tu propio dominio y hecha para el móvil.</span></a></li>
+      <li><a href="#carta"><b>Cartas digitales con QR</b><span>El QR de la mesa abre tu carta, y los precios los cambias tú desde el móvil.</span></a></li>
+      <li><a href="#google"><b>Google</b><span>Tu ficha de Google completa y bien puesta, para salir cuando te buscan cerca.</span></a></li>
+    </ul>
+    <div class="resto">
+      <p class="sub">Antes de pagar nada, te enseño una muestra con el nombre de tu negocio. La miras en el móvil y decides.</p>
       <div class="cta">
-        <a class="btn" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Monty%20y%20quiero%20una%20muestra%20para%20mi%20bar." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.27-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>Quiero ver mi muestra gratis</a>
-        <p class="riesgo">Gratis · sin compromiso · pagas solo si te gusta</p>
-        <p class="papel-foto">¿Tienes la carta en papel? Mándame una foto y la paso yo.</p>
+        <a class="btn" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20quiero%20una%20muestra%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.27-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>Quiero ver mi muestra gratis</a>
+        <p class="riesgo">Gratis y sin compromiso. Pagas solo si te gusta.</p>
       </div>
       <div class="sergio">
         <img src="/img/marca/don-monty-cubo-oscuro.png" width="105" height="120" alt="">
-        <p><b>Soy Sergio, de La Algaba (Sevilla), y trabajo en un bar.</b></p>
-      </div>
-    </div>
-    <div class="vis">
-      <div class="movil">
-        <div class="pantalla"><iframe src="https://cartabarsabores.vercel.app/menu/tapas" title="La carta real del bar Sabores, funcionando" loading="eager"></iframe></div>
-      </div>
-      <div class="prueba">
-        <img src="/img/qr-carta-sabores.svg" width="92" height="92" alt="Código QR que abre la carta del bar Sabores">
-        <p><b>Es la carta de un bar de verdad, el bar Sabores.</b> Desplázala, o escanea el QR con tu móvil. <a href="https://cartabarsabores.vercel.app/menu/tapas" target="_blank" rel="noopener noreferrer">Ábrela en tu móvil</a></p>
+        <p><b>Soy Sergio, de La Algaba (Sevilla), y trabajo en un bar.</b> Hago webs para negocios de cualquier tipo.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec video-s" id="video">
-  <div class="wrap video">
-    <div>
-      <h2>En 30 segundos</h2>
-      <p class="lead">Te lo cuento yo, con la muestra de un bar inventado. La voz es la mía, creada con IA.</p>
-    </div>
-    <video controls playsinline preload="none" poster="img/video-web-para-tu-bar.webp"><source src="video/web-para-tu-bar.mp4" type="video/mp4"></video>
-  </div>
-</section>
-
-<section class="sec alt" id="que-hago">
+<section class="sec alt" id="servicios">
   <div class="wrap">
-    <h2>Lo que te hago</h2>
-    <p class="lead">Tres cosas para que te encuentren, te lean la carta y vengan. Todo a nombre de tu bar.</p>
-    <div class="trio">
-      <article class="item">
-        <div class="foto"><img src="img/web-ordenador.webp" width="1100" height="693" alt="Muestra de la web de un restaurante en el ordenador" loading="lazy"></div>
-        <h3>Tu web</h3>
-        <p>Con tu propio dominio, como <b>tubar.es</b>.</p>
-        <ul><li>Dice si estás abierto ahora, con tu horario de verdad.</li><li>Botones para llamarte, escribirte o ir hasta el bar.</li><li>Tus fotos, tu carta y tus reseñas de Google a la vista.</li><li>Rápida en el móvil, aunque haya poca cobertura.</li></ul>
-      </article>
-      <article class="item">
-        <div class="foto qr"><img src="img/qr-mesa.svg" width="160" height="200" alt="Cartelito de mesa con el QR de la carta" loading="lazy"></div>
-        <h3>Tu carta con QR</h3>
-        <p>El QR de la mesa abre tu carta en el móvil.</p>
-        <ul><li>Cambias precios y quitas lo que se acaba desde tu móvil.</li><li>En 5 idiomas y con los alérgenos de cada plato.</li><li>Si cambias la carta, el QR sigue valiendo: no se vuelve a imprimir.</li><li>Otro QR para que te dejen reseñas en Google.</li></ul>
-      </article>
-      <article class="item">
-        <div class="ficha" role="img" aria-label="Dibujo de ejemplo de una ficha de Google completa"><img src="img/ficha-foto.webp" width="720" height="360" alt="" loading="lazy"><div><b>Tu bar</b><br>Bar de tapas · <span class="ab">Abierto</span> hasta las 0:00<span class="bt"><span>Cómo llegar</span><span>Llamar</span><span>Sitio web</span><span>Carta</span></span><small>Ejemplo: tu ficha lleva tus datos de verdad.</small></div></div>
-        <h3>Tu ficha de Google</h3>
-        <p>Completa y bien puesta, para salir en Google Maps cuando te busquen cerca.</p>
-        <ul><li>Horario, fotos, carta, web y categorías.</li><li>Sigue siendo tuya: solo me añades como administrador.</li></ul>
-      </article>
-    </div>
-    <div class="solo">
-      <h3>¿Solo una cosa?</h3>
-      <p>Se puede. Cada una por separado, con IVA, al empezar:</p>
-      <dl>
-        <div><dt>Web</dt><dd>299 €</dd></div>
-        <div><dt>Carta con QR</dt><dd>149 €</dd></div>
-        <div><dt>Ficha de Google</dt><dd>49 €</dd></div>
-        <div><dt>Cajita con 40 tarjetas con QR</dt><dd>50 €</dd></div>
-      </dl>
-      <p class="pie-solo">La web y la carta llevan después la misma cuota de 19 € al mes, desde el mes siguiente. La ficha de Google y la cajita, no.</p>
-      <p class="pie-solo">La cajita es una caja negra impresa en 3D con el logo de tu bar. Dentro, 40 tarjetas: por delante tu logo y por detrás el QR de tu carta. La dejas en la barra y quien quiera se lleva una. <a class="enl-s" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Monty%20y%20me%20interesa%20la%20cajita%20con%2040%20tarjetas%20con%20QR." target="_blank" rel="noopener noreferrer">Quiero la cajita</a></p>
-    </div>
-  </div>
-</section>
+    <h2>Servicios</h2>
+    <p class="lead">Lo puedes coger todo junto o solo lo que te haga falta. Todo va a nombre de tu negocio.</p>
 
-<section class="sec sab" id="sabores">
-  <div class="wrap">
-    <div class="tel">
-      <img src="img/sabores-carta-en.webp" width="780" height="1688" alt="La carta del bar Sabores en inglés" loading="lazy">
-      <img src="img/sabores-alergenos.webp" width="780" height="1688" alt="La pantalla de alérgenos de la carta del bar Sabores" loading="lazy">
-    </div>
-    <div>
-      <h2>Un bar de verdad: Sabores</h2>
-      <p class="lead">Es un trabajo real, hecho por mí. Su carta está en cinco idiomas, lleva los alérgenos de cada plato y se abre con un QR en el bar. Entra y míralo tú mismo.</p>
-      <div class="enlaces">
-        <a class="enl" href="https://cartabarsabores.vercel.app/menu/tapas" target="_blank" rel="noopener noreferrer">Ver su carta funcionando</a>
-        <a class="enl-s" href="carta-sabores.html">Ver el trabajo de Sabores</a>
+    <article class="serv principal-s" id="web">
+      <div class="media compo">
+        <img class="pc" src="img/web-ordenador.webp" width="1100" height="693" alt="Muestra de la web de un restaurante en el ordenador" loading="lazy">
+        <img class="tlf" src="img/web-movil.webp" width="780" height="1688" alt="La misma web en el móvil" loading="lazy">
       </div>
-      <!-- Frase del dueño de Sabores: se muestra solo cuando la dé. Hasta entonces, no se pone ninguna.
-      <blockquote class="cita" hidden>«…»<small>Nombre del dueño, bar Sabores</small></blockquote>
-      -->
-    </div>
+      <div class="txt">
+        <h3>Páginas web</h3>
+        <p>Tu web, con tu propio dominio, como <b>tunegocio.es</b>. Se ve bien en el móvil, que es donde te van a buscar.</p>
+        <ul><li>Dice si estás abierto ahora, con tu horario de verdad.</li><li>Botones para llamarte, escribirte por WhatsApp o llegar hasta ti.</li><li>Tus fotos, tus precios o tu carta, y tus reseñas de Google a la vista.</li><li>Rápida aunque haya poca cobertura.</li></ul>
+        <p class="mas"><a class="enl" href="#muestras">Ver muestras de webs</a></p>
+      </div>
+    </article>
+
+    <article class="serv" id="carta">
+      <div class="txt">
+        <h3>Cartas digitales con QR</h3>
+        <p>El cliente escanea el QR de la mesa y lee tu carta en su móvil, en su idioma.</p>
+        <ul><li>Cambias precios y quitas lo que se acaba desde tu móvil.</li><li>En 5 idiomas y con los alérgenos de cada plato.</li><li>Si cambias la carta, el QR sigue valiendo: no hay que volver a imprimirlo.</li><li>Otro QR para que te dejen reseñas en Google.</li></ul>
+      </div>
+      <div class="media ejemplo">
+        <a class="movil" href="https://cartabarsabores.vercel.app/menu/tapas" target="_blank" rel="noopener noreferrer" aria-label="Abrir la carta del bar Sabores"><img src="img/sabores-carta-es.webp" width="780" height="1688" alt="La carta digital del bar Sabores en un móvil" loading="lazy"></a>
+        <div class="que">
+          <b>Un ejemplo real: el bar Sabores</b>
+          <p>Es un trabajo real, hecho por mí. En el bar se abre con un QR. Ábrela y pruébala.</p>
+          <a class="btn abrir" href="https://cartabarsabores.vercel.app/menu/tapas" target="_blank" rel="noopener noreferrer">Abrir la carta de Sabores</a>
+          <div class="qr-sab"><img src="img/qr-carta-sabores.svg" width="84" height="84" alt="Código QR que abre la carta del bar Sabores"><p>O escanea el QR con tu móvil.</p></div>
+          <p class="mas"><a class="enl-s" href="carta-sabores.html">Cómo se hizo</a><a class="enl-s" href="carta-digital.html">Cómo funciona la carta</a></p>
+        </div>
+      </div>
+    </article>
+
+    <article class="serv" id="google">
+      <div class="media">
+        <div class="ficha" role="img" aria-label="Dibujo de ejemplo de una ficha de Google completa"><img src="img/ficha-foto.webp" width="720" height="360" alt="" loading="lazy"><div><b>Tu negocio</b><br>Bar de tapas · <span class="ab">Abierto</span> hasta las 0:00<span class="bt"><span>Cómo llegar</span><span>Llamar</span><span>Sitio web</span><span>Carta</span></span><small>Ejemplo: tu ficha lleva tus datos de verdad.</small></div></div>
+      </div>
+      <div class="txt">
+        <h3>Google: tu ficha y salir en Google</h3>
+        <p>Cuando alguien busca cerca lo que tú vendes, lo primero que ve es la ficha de Google. Te la dejo completa y bien puesta.</p>
+        <ul><li>Horario, fotos, web y categorías al día.</li><li>Sigue siendo tuya: solo me añades como administrador.</li><li>La web va preparada para Google y para asistentes como ChatGPT o Gemini.</li></ul>
+      </div>
+    </article>
   </div>
 </section>
 
-<section class="sec banda precio" id="precios">
+<section class="sec banda bares" id="bares">
   <div class="wrap">
     <div>
-      <h2>Un precio, una vez</h2>
-      <p class="lead">El Pack Bar junta las tres cosas. Un pago al empezar, con IVA incluido, y desde el mes siguiente una cuota pequeña con todo incluido.</p>
+      <h2>Bares</h2>
+      <p class="lead">Un bar suele necesitar las tres cosas a la vez. Por eso hay un pack solo para bares.</p>
+      <ul class="incluye">
+        <li><b>Tu web</b>, con la carta, el horario de hoy y cómo llegar.</li>
+        <li><b>Tu carta con QR</b>, en 5 idiomas y con alérgenos.</li>
+        <li><b>Tu ficha de Google</b>, completa y al día.</li>
+      </ul>
+      <div class="pedir">
+        <a class="btn-2" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20me%20interesa%20el%20Pack%20Bar." target="_blank" rel="noopener noreferrer">Quiero el Pack Bar</a>
+      </div>
+      <p class="muestras-bar">Muestras de bares: <a href="bodeguita-el-compas.html">Bodeguita El Compás</a>, <a href="meson-la-alcuza.html">Mesón La Alcuza</a> y <a href="carta-la-azulejera.html">Taberna La Azulejera</a>.</p>
+    </div>
+    <div>
       <div class="pack">
-        <p class="nombre">PACK BAR · WEB + CARTA CON QR + FICHA DE GOOGLE</p>
-        <p class="tachado">449 €</p>
+        <p class="nombre">Pack Bar: web, carta con QR y ficha de Google</p>
+        <p class="tachado"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Antes, </span>449 €</p>
         <p class="cifra">349<sup>€</sup></p>
-        <p class="mes">Y después, 19 € al mes<small>Los 349 € incluyen el primer mes. La cuota empieza el mes siguiente, el mismo día: si pagas el 11 de enero, la primera es el 11 de febrero. Sin permanencia.</small></p>
-        <p class="garantia"><span>Verla es gratis</span><span>Solo pagas si te gusta</span><span>Sin permanencia</span><span>El dominio es tuyo</span></p>
+        <p class="mes">Un solo pago. Sin cuotas.<small>Incluye hasta 5 cambios al año.</small></p>
+        <p class="garantia"><span>Verla es gratis</span><span>Solo pagas si te gusta</span><span>El dominio es tuyo</span></p>
         <ul>
           <li>Tu web, tu carta con QR y tu ficha de Google</li>
-          <li>Cada mes, incluido: dominio, alojamiento, cambios y la ficha al día</li>
-          <li>Se paga al entregarla, cuando la ves terminada</li>
+          <li>Hasta 5 cambios al año, incluidos</li>
+          <li>Se paga al entregarlo, cuando lo ves terminado</li>
         </ul>
         <p class="lanz">Precio de lanzamiento para los 3 primeros bares que me dejen enseñar su web como ejemplo.</p>
       </div>
-      <p class="dos"><b>En un solo pago.</b> Los 349 € se pagan de una vez, al entregarla, con el primer mes incluido. Desde el segundo mes, 19 € al mes.</p>
-    </div>
-    <div>
-      <h3>Lo que cuesta cada camino</h3>
-      <div class="scroll">
-      <table>
-        <thead><tr><th></th><th>Carta en papel</th><th>Carta QR con cuota</th><th>Monty</th></tr></thead>
-        <tbody>
-          <tr><td>Al empezar</td><td>Lo que cueste imprimir</td><td>De 0 a 190 € de alta</td><td>349 €, con el primer mes</td></tr>
-          <tr><td>Cada mes</td><td>Imprimir otra vez si cambia algo</td><td>15 a 45 €</td><td>19 €, con web y ficha</td></tr>
-          <tr><td>Cambiar un precio</td><td>Reimprimir la carta</td><td>Desde el móvil</td><td>Desde el móvil</td></tr>
-          <tr><td>Web y ficha de Google</td><td>No</td><td>Depende del proveedor</td><td>Incluidas</td></tr>
-        </tbody>
-      </table>
+      <div class="cajita">
+        <img src="img/cajita-tarjetas.svg" width="440" height="300" alt="Dibujo de la cajita negra con el logo del bar y sus tarjetas con QR" loading="lazy">
+        <div>
+          <h3>Para la barra, la cajita</h3>
+          <p>Una caja negra con el logo de tu bar y 40 tarjetas dentro: por delante tu logo y por detrás el QR de tu carta. La dejas en la barra y quien quiera se lleva una.</p>
+          <p class="cuanto">50 €</p>
+          <p style="margin-top:8px"><a class="enl" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20me%20interesa%20la%20cajita%20con%2040%20tarjetas%20con%20QR." target="_blank" rel="noopener noreferrer">Quiero la cajita</a></p>
+        </div>
       </div>
-      <p class="tabla-nota">Las cuotas son el rango de las cartas QR por suscripción que miré en diciembre de 2026. Monty incluye además la web y la ficha.</p>
-      <ul class="conds">
-        <li><span><b>Sin permanencia.</b> Si un día lo dejas, el dominio sigue a tu nombre y te paso la web para que la lleves donde quieras.</span></li>
-        <li><span><b>¿Tu negocio no es un bar?</b> Web y ficha de Google juntas, 319 € (por separado, 348 €). <a class="enl-s" href="otros-negocios.html">Mira muestras de otros negocios</a>.</span></li>
-      </ul>
     </div>
   </div>
 </section>
 
-<section class="sec" id="muestras">
+<section class="sec precios" id="precios">
+  <div class="wrap">
+    <div>
+      <h2>Lo que cuesta</h2>
+      <p class="solo-pago">Un solo pago. Sin cuotas.</p>
+      <p class="lead">Lo pagas una vez, cuando te lo entrego terminado, e incluye hasta 5 cambios al año.</p>
+      <ul class="tarifa">
+        <li><span>Página web</span><b>299 €</b></li>
+        <li><span>Carta digital con QR</span><b>149 €</b></li>
+        <li><span>Ficha de Google puesta a punto</span><b>49 €</b></li>
+        <li><span>Web y ficha de Google juntas<small>Para negocios que no son bares. Por separado, 348 €.</small></span><b>319 €</b></li>
+        <li><span>Cajita con 40 tarjetas con QR</span><b>50 €</b></li>
+      </ul>
+      <p class="dominio">El dominio va a tu nombre y se renueva cada año.</p>
+      <p class="a-bares"><a class="enl" href="#bares">¿Tienes un bar? Mira el apartado de bares.</a></p>
+    </div>
+    <div class="comp">
+      <h3>Lo que cuesta cada camino</h3>
+      <p>Para la carta de tu bar o tu restaurante hay tres caminos.</p>
+      <table>
+        <thead><tr><th scope="col"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Qué</span></th><th scope="col">Carta en papel</th><th scope="col">App de carta con QR</th><th scope="col">Don Monty</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" style="font-weight:600">Al empezar</th><td>Lo que cueste imprimirla</td><td>Según la app</td><td>149 €, una vez</td></tr>
+          <tr><th scope="row" style="font-weight:600">Cada mes</th><td>Nada, hasta que cambia algo</td><td>Una cuota, mientras la uses</td><td>Nada</td></tr>
+          <tr><th scope="row" style="font-weight:600">Cambiar un precio</th><td>Volver a imprimir</td><td>Desde el móvil</td><td>Desde el móvil</td></tr>
+        </tbody>
+      </table>
+      <p class="tabla-nota">Muchas apps de carta con QR cobran cada mes mientras las usas. Con Don Monty pagas una vez.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="muestras">
   <div class="wrap">
     <h2>Así podría ser la tuya</h2>
     <p class="lead">Ábrelas en el móvil, que es donde las van a ver tus clientes.</p>
     <div class="grid">
-      <a class="m" href="carta-sabores.html"><img class="arriba" src="img/sabores-carta-es.webp" alt="Carta digital del bar Sabores abierta en un móvil" loading="lazy"><div class="c"><p class="tipo">Trabajo real · Carta con QR</p><h3>Bar Sabores</h3><p>Su carta en cinco idiomas, con los alérgenos de cada plato y un QR para todo el bar.</p><span class="ver">Ver cómo es</span></div></a>
-      <a class="m" href="meson-la-alcuza.html"><img src="img/meson-la-alcuza-1.webp" alt="Mesa de restaurante con platos de cocina andaluza" loading="lazy"><div class="c"><p class="tipo">Restaurante</p><h3>Mesón La Alcuza</h3><p>La carta en la web, el horario de hoy y cómo llegar.</p><span class="ver">Ver la muestra</span></div></a>
-      <a class="m" href="bodeguita-el-compas.html"><img src="img/bodeguita-el-compas-1.webp" alt="Patatas bravas en una barra de bar" loading="lazy"><div class="c"><p class="tipo">Bar de tapas</p><h3>Bodeguita El Compás</h3><p>Pizarra del día, precios de tapa y ración, y grupos.</p><span class="ver">Ver la muestra</span></div></a>
-      <a class="m" href="carta-la-azulejera.html"><img src="img/carta-hero.webp" alt="Paella servida en la mesa" loading="lazy"><div class="c"><p class="tipo">Carta con QR</p><h3>Taberna La Azulejera</h3><p>La carta en cuatro idiomas, con alérgenos y un QR en cada mesa.</p><span class="ver">Ver la muestra</span></div></a>
-      <a class="m" href="monta-tu-pedido.html"><img src="img/pedido-hero.webp" alt="Bocadillo dibujado que se va montando con lo que eliges, junto a un café" loading="lazy"><div class="c"><p class="tipo">Demostración</p><h3>La Telera</h3><p>«Monta tu desayuno»: eliges pan, relleno y bebida, y el precio se suma solo.</p><span class="ver">Probarla</span></div></a>
+      <a class="m" href="meson-la-alcuza.html"><img src="img/meson-la-alcuza-1.webp" alt="Mesa de restaurante con platos de cocina andaluza" loading="lazy"><div class="c"><p class="tipo">Restaurante</p><h3>Mesón La Alcuza</h3><p>La carta, el horario de hoy y cómo llegar.</p></div></a>
+      <a class="m" href="estudio-nacar.html"><img src="img/estudio-nacar-1.webp" alt="Peluquera haciendo un recogido" loading="lazy"><div class="c"><p class="tipo">Peluquería</p><h3>Estudio Nácar</h3><p>Servicios con precio y cita en cuatro pasos.</p></div></a>
+      <a class="m" href="bodeguita-el-compas.html"><img src="img/bodeguita-el-compas-1.webp" alt="Patatas bravas en una barra de bar" loading="lazy"><div class="c"><p class="tipo">Bar de tapas</p><h3>Bodeguita El Compás</h3><p>Pizarra del día y precios de tapa y ración.</p></div></a>
+      <a class="m" href="boutique-albero.html"><img src="img/boutique-albero-1.webp" alt="Perchero con ropa en una tienda" loading="lazy"><div class="c"><p class="tipo">Tienda de ropa</p><h3>Boutique Albero</h3><p>Novedades con tallas y «pregunta por WhatsApp».</p></div></a>
+      <a class="m" href="talleres-biela.html"><img src="img/talleres-biela-1.webp" alt="Mecánico trabajando en un coche" loading="lazy"><div class="c"><p class="tipo">Taller</p><h3>Talleres Biela</h3><p>Precios «desde» y presupuesto por WhatsApp.</p></div></a>
+      <a class="m" href="monta-tu-pedido.html"><img src="img/pedido-hero.webp" alt="Bocadillo dibujado que se va montando con lo que eliges, junto a un café" loading="lazy"><div class="c"><p class="tipo">Demostración</p><h3>La Telera</h3><p>Eliges pan, relleno y bebida, y el precio se suma solo.</p></div></a>
     </div>
-    <p class="nota">Los negocios de las muestras son inventados, salvo el bar Sabores, que es un trabajo real. Fotos de Unsplash.</p>
-    <p class="otros"><a class="enl-s" href="otros-negocios.html">¿Tu negocio no es un bar? Mira muestras de peluquerías, tiendas, talleres y más.</a></p>
+    <p class="nota">Los negocios de las muestras son inventados. Fotos de Unsplash.</p>
+    <p class="otros"><a class="enl" href="otros-negocios.html">Más muestras: clínicas, academias, panaderías y más</a></p>
   </div>
 </section>
 
-<section class="sec alt" id="como">
+<section class="sec" id="como">
   <div class="wrap">
     <h2>Cómo funciona</h2>
     <p class="lead">No tienes que saber nada de ordenadores. Yo me encargo de todo.</p>
     <ol class="pasos">
-      <li><h3>Te preparo una muestra</h3><p>Con el nombre de tu bar, tu dirección y tu teléfono. Gratis, en uno o dos días.</p></li>
+      <li><h3>Te preparo una muestra</h3><p>Con el nombre de tu negocio, tu dirección y tu teléfono. Gratis, en uno o dos días.</p></li>
       <li><h3>La miras con calma</h3><p>Te paso el enlace y la ves en tu móvil. Si quieres cambiar algo, me lo dices.</p></li>
-      <li><h3>La ponemos en marcha</h3><p>Si te gusta, la termino con tus fotos y tu carta, y la pagas al entregártela.</p></li>
+      <li><h3>La ponemos en marcha</h3><p>Si te gusta, la termino con tus fotos y tus datos, y la pagas al entregártela, en un solo pago.</p></li>
     </ol>
   </div>
 </section>
 
-<section class="sec" id="preguntas">
+<section class="sec alt" id="preguntas">
   <div class="wrap">
     <h2>Lo que me suelen preguntar</h2>
     <div class="faq">
-      <details><summary>¿Tengo que pagar algo antes?</summary><p>No. Primero te enseño la muestra con el nombre de tu bar. Si sigues adelante, se paga al entregarla, cuando la ves terminada.</p></details>
-      <details><summary>¿Hay cuotas al mes?</summary><p>Sí, una pequeña: 19 € al mes, con IVA incluido. Los 349 € del principio incluyen el primer mes, y la cuota empieza el mes siguiente, el mismo día. Incluye el dominio, el alojamiento, los cambios que necesites en la web y en la carta, y la ficha de Google al día. Sin permanencia: si lo dejas, el dominio sigue a tu nombre y te paso la web.</p></details>
-      <details><summary>¿A nombre de quién va todo?</summary><p>Del bar. El dominio va a tu nombre y la ficha de Google sigue siendo tuya; a mí solo me añades como administrador.</p></details>
-      <details><summary>¿Tengo que saber de ordenadores?</summary><p>No. Yo lo hago todo. Tú solo me mandas tus fotos y tu carta por WhatsApp o por correo. Si la tienes en papel, una foto basta.</p></details>
+      <details><summary>¿Tengo que pagar algo antes?</summary><p>No. Primero te enseño la muestra con el nombre de tu negocio. Si sigues adelante, se paga al entregarla, cuando la ves terminada.</p></details>
+      <details><summary>¿Hay cuotas al mes?</summary><p>No. Es un solo pago, al entregarlo, e incluye hasta 5 cambios al año. El dominio va a tu nombre y se renueva cada año.</p></details>
+      <details><summary>¿A nombre de quién va todo?</summary><p>De tu negocio. El dominio va a tu nombre y la ficha de Google sigue siendo tuya; a mí solo me añades como administrador.</p></details>
+      <details><summary>¿Tengo que saber de ordenadores?</summary><p>No. Yo lo hago todo. Tú solo me mandas tus fotos y tus datos por WhatsApp o por correo. Si tienes la carta en papel, con una foto basta.</p></details>
       <details><summary>¿Cuánto tarda?</summary><p>La muestra, uno o dos días. La web terminada, en cuanto tenga tus fotos y tus datos.</p></details>
-      <details><summary>Ya tengo una web gratuita, ¿me sirve de algo esto?</summary><p>Sí. Las webs gratuitas (eatbu, Wix, Canva…) llevan su marca y cuesta que salgan en Google. Con una web propia, el protagonista es tu bar.</p></details>
-      <details><summary>¿Salgo en Google?</summary><p>La web va preparada para Google y también para que asistentes como ChatGPT o Gemini lean tu carta, tu horario y tu dirección. Además, la ficha de Google te ayuda a salir en Maps.</p></details>
+      <details><summary>Ya tengo una web gratuita, ¿me sirve de algo esto?</summary><p>Sí. Las webs gratuitas (eatbu, Wix, Canva…) llevan su marca y cuesta que salgan en Google. Con una web propia, el protagonista es tu negocio.</p></details>
+      <details><summary>¿Salgo en Google?</summary><p>La web va preparada para Google y también para que asistentes como ChatGPT o Gemini lean tu horario, tu dirección y lo que ofreces. Además, la ficha de Google te ayuda a salir en Maps.</p></details>
       <details><summary>¿Dónde trabajas?</summary><p>En Sevilla y alrededores. Como todo se hace por internet, puedo hacer tu web estés donde estés.</p></details>
     </div>
   </div>
@@ -452,16 +483,15 @@ footer b{color:var(--texto)}
 
 <section class="sec banda final" id="contacto">
   <div class="wrap">
-    <h2>Dime cómo se llama tu bar y te lo enseño.</h2>
-    <p class="lead" style="margin-inline:auto">Uno o dos días y tienes la muestra en el móvil.</p>
-    <a class="btn" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Monty%20y%20quiero%20una%20muestra%20para%20mi%20bar." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.27-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>Quiero ver mi muestra gratis</a>
-    <p class="riesgo">Gratis · sin compromiso · pagas solo si te gusta</p>
-    <p class="papel-foto">¿Tienes la carta en papel? Mándame una foto y la paso yo.</p>
-    <p class="riesgo" style="margin-top:22px">WhatsApp <a href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Monty%20y%20quiero%20una%20muestra%20para%20mi%20bar." target="_blank" rel="noopener noreferrer">+34 655 350 443</a></p>
+    <h2>Dime cómo se llama tu negocio y te lo enseño.</h2>
+    <p class="lead">Uno o dos días y tienes la muestra en el móvil.</p>
+    <a class="btn" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20quiero%20una%20muestra%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.27-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>Quiero ver mi muestra gratis</a>
+    <p class="riesgo">Gratis y sin compromiso. Pagas solo si te gusta.</p>
+    <p class="papel-foto">¿Tienes la carta o los precios en papel? Mándame una foto y lo paso yo.</p>
+    <p class="riesgo" style="margin-top:22px">WhatsApp <a href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20quiero%20una%20muestra%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer">+34 655 350 443</a></p>
     <p class="otras">
-      <a href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Monty%20y%20tengo%20una%20pregunta." target="_blank" rel="noopener noreferrer">Tengo una pregunta</a>
-      <a href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Monty%20y%20me%20interesa%20el%20Pack%20Bar." target="_blank" rel="noopener noreferrer">Quiero el Pack Bar</a>
-      <a href="mailto:sergiomonterocarmona1@gmail.com?subject=Quiero%20una%20muestra%20para%20mi%20bar&amp;body=Hola%2C%20he%20visto%20la%20web%20de%20Monty%20y%20quiero%20una%20muestra%20para%20mi%20bar.%0A%0AMi%20bar%3A%20">Mándame un correo</a>
+      <a href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20tengo%20una%20pregunta." target="_blank" rel="noopener noreferrer">Tengo una pregunta</a>
+      <a href="mailto:sergiomonterocarmona1@gmail.com?subject=Quiero%20una%20muestra%20para%20mi%20negocio&amp;body=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20quiero%20una%20muestra%20para%20mi%20negocio.%0A%0AMi%20negocio%3A%20">Mándame un correo</a>
     </p>
   </div>
 </section>
@@ -469,13 +499,13 @@ footer b{color:var(--texto)}
 
 <footer>
   <div class="wrap">
-    <p><b>Monty</b>. Webs, cartas con QR y fichas de Google para bares, desde La Algaba (Sevilla).</p>
+    <p><b>Don Monty</b>. Páginas web, cartas digitales y Google para tu negocio, desde La Algaba (Sevilla).</p>
     <p>Esta web no usa cookies, no tiene anuncios y no avisa a nadie de que has entrado. Si eliges el modo noche, lo recuerda tu navegador y no sale de él.</p>
     <p><a href="/aviso-legal.html">Aviso legal y privacidad</a></p>
   </div>
 </footer>
 
-<div class="barra" aria-label="Acción rápida"><a class="btn" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Monty%20y%20quiero%20una%20muestra%20para%20mi%20bar." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.27-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>Quiero ver mi muestra gratis</a></div>
+<div class="barra" aria-label="Acción rápida"><a class="btn" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20quiero%20una%20muestra%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.27-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>Quiero ver mi muestra gratis</a></div>
 
 </body>
 </html>
