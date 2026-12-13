@@ -62,7 +62,7 @@ nav.menu a:hover{color:var(--azul)}
 
 /* portada */
 .hero{padding-block:40px 56px}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:1fr;gap:48px;align-items:center}
 .hero h1{font-size:clamp(2.6rem,6vw,4.6rem);color:var(--azul-osc);margin-top:10px}
 .hero .lema{font-size:1.18rem;color:var(--gris);margin-top:16px;max-width:30ch}
 .estado{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:8px 14px;border-radius:999px;background:var(--cal-2);font-weight:600;font-size:.95rem}
@@ -94,16 +94,34 @@ section{padding-block:64px}
 .carta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px}
 .grupo h3{font-size:1.6rem;color:var(--azul);padding-bottom:10px;border-bottom:2px solid var(--azul);margin-bottom:6px}
 .grupo .nota{font-size:.88rem;color:var(--gris);margin:8px 0 4px}
-.plato{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:12px 0;border-bottom:1px dashed var(--linea)}
+.plato{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-bottom:1px dashed var(--linea);align-items:baseline}
+.plato .n{min-width:2.4em;color:var(--gris);font-size:.82rem;font-weight:600;font-variant-numeric:tabular-nums}
+.plato.sn{grid-template-columns:minmax(0,1fr) auto}
+.plato.sn small{grid-column:1/-1}
+.plato .precio.cons{font-size:.82rem;font-weight:600;color:var(--gris)}
+.plato b{overflow-wrap:anywhere}
 .plato b{font-weight:600}
 .plato .precio{font-variant-numeric:tabular-nums;font-weight:700;color:var(--azul-osc);white-space:nowrap}
-.plato small{grid-column:1/-1;color:var(--gris);font-size:.9rem}
+.plato small{grid-column:2/-1;color:var(--gris);font-size:.9rem}
 .tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:4px;background:#fbefd9;color:#8a5a0c;font-size:.72rem;font-weight:700;vertical-align:2px}
 .menu-dia{margin-top:44px;display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;padding:26px 28px;border-radius:6px;background:var(--azul);color:#fff}
 .menu-dia .precio-grande{font-family:var(--display);font-size:3rem;line-height:1}
 .menu-dia p{color:#dbe5f6}
 .menu-dia b{color:#fff}
 @media (max-width:860px){.carta{grid-template-columns:1fr}.menu-dia{grid-template-columns:1fr;gap:10px}}
+
+/* condiciones de pedido y alérgenos */
+.avisos{margin-top:44px;display:grid;gap:8px;padding:22px 26px;border-radius:6px;background:var(--azul);color:#fff}
+.avisos p{color:#dbe5f6}
+.avisos b{color:#fff}
+.alergenos{margin-top:28px;padding:20px 24px;border:1px solid var(--linea);border-radius:6px;background:var(--cal-2)}
+.alergenos h3{font-size:1.15rem;color:var(--azul-osc);margin-bottom:10px}
+.alergenos ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--gris);font-size:.9rem}
+.alergenos li::before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;background:var(--albero);transform:rotate(45deg)}
+.tels{display:grid;gap:10px;margin-top:8px}
+.tels a.tel-n{font-family:var(--display);font-size:1.8rem;color:var(--azul-osc);text-decoration:none}
+.dato-p{color:var(--gris);margin-top:8px}
+@media (max-width:860px){.avisos{padding:18px}}
 
 /* platos de la casa */
 .casa{background:var(--cal-2)}
@@ -146,7 +164,7 @@ form.res .ancho{grid-column:1/-1}
 @media (max-width:860px){.visita .wrap{grid-template-columns:1fr}form.res{grid-template-columns:1fr}}
 
 /* dónde */
-.donde .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.donde .wrap{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
 .donde img{display:block;width:100%;aspect-ratio:16/11;object-fit:cover;border-radius:6px}
 .direccion{font-size:1.25rem;font-weight:600;margin:14px 0 6px}
 .lista{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:8px;color:var(--gris)}
@@ -165,7 +183,7 @@ footer .firma b{color:var(--albero)}
 
 /* barra fija en móvil */
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;background:#fff;border-top:1px solid var(--linea);box-shadow:0 -6px 18px rgba(24,32,46,.08);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-.barra .fila{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px}
+.barra .fila{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px}
 .barra .btn{padding:11px 8px;font-size:.92rem}
 @media (max-width:860px){.barra{display:block}}
 
@@ -180,15 +198,15 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
 <body>
 
 
-<div class="demo"><div class="wrap">Propuesta de web preparada por <b>Monty</b> para Club Sushi Bar. No es su web oficial: las fotos, la carta y los precios son de ejemplo; aquí irían los vuestros.</div></div>
+<div class="demo"><div class="wrap">Propuesta de web preparada por <b>Monty</b> para Club Sushi Bar. No es su web oficial. La carta y los precios son los de su carta en papel.</div></div>
 
 <header class="top">
   <div class="wrap">
-    <a class="marca" href="#inicio"><b>Club Sushi Bar</b><span>Sevilla · Sevilla</span></a>
+    <a class="marca" href="#inicio"><b>Club Sushi Bar</b><span>Sushi · Sevilla</span></a>
     <nav class="menu" aria-label="Secciones">
-      <a href="#carta">La carta</a><a href="#donde">Dónde estamos</a>
+      <a href="#carta">La carta</a><a href="#visita">Pedidos y horario</a><a href="#donde">Dónde estamos</a>
     </nav>
-    <button class="btn btn-1 btn-sm" type="button" data-demo="llamar">Llámanos</button>
+    <a class="btn btn-1 btn-sm" href="tel:+34625518361">Llamar</a>
   </div>
 </header>
 
@@ -198,18 +216,14 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
       <div>
         <p class="eyebrow">Sevilla</p>
         <h1>Club Sushi Bar</h1>
-        <p class="lema">Vuestra carta, el horario y cómo llegar, en el móvil.</p>
-        <p class="estado" id="estado"><i></i><span></span></p>
+        <p class="lema">Sushi para llevar y a domicilio, detrás de la estación de Santa Justa.</p>
         <div class="acciones">
-          <button class="btn btn-1" type="button" data-demo="llamar">Llámanos</button>
-          <a class="btn btn-2" href="#carta">¿Qué hay de comer?</a>
+          <a class="btn btn-1" href="https://wa.me/34625518361?text=Hola%2C%20quer%C3%ADa%20hacer%20un%20pedido" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+          <a class="btn btn-2" href="tel:+34625518361">Llamar</a>
+          <a class="btn btn-2" href="#carta">Ver la carta</a>
         </div>
-        <div class="datos"><span>La carta en el móvil</span><span>Llamar con un toque</span><span>Cómo llegar</span></div>
+        <div class="datos"><span><b>Pedidos a domicilio mínimo 15€</b></span><span>Pedidos superiores a 25€: 2 bebidas gratis</span><span>Precios más baratos para pedidos por teléfono</span></div>
       </div>
-      <figure class="foto-hero" style="margin:0">
-        <img src="../img/meson-la-alcuza-1.webp" alt="Mesa con paella, tostas, chacinas y tinto de verano" width="1400" height="1190">
-        <figcaption>Foto de ejemplo</figcaption>
-      </figure>
     </div>
   </div>
 
@@ -218,53 +232,186 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
   <section id="carta">
     <div class="wrap">
       <div class="cabeza">
-        <div><p class="eyebrow">Carta</p><h2>Lo que sale de nuestra cocina</h2></div>
-        <p><b>Carta de ejemplo:</b> los platos y los precios los pone el bar; aquí iría la vuestra.</p>
+        <div><p class="eyebrow">Carta</p><h2>La carta de Club Sushi Bar</h2></div>
+        <p>Sushi para llevar y a domicilio. Estos son los platos y los precios de su carta en papel.</p>
       </div>
       <div class="chips" aria-label="Ir a">
-        <a href="#entrantes">Entrantes</a><a href="#pescaito">Pescaíto</a><a href="#carnes">Carnes</a><a href="#arroces">Arroces</a><a href="#postres">Postres</a>
+        <a href="#ensaladas">Ensaladas</a><a href="#entrantes">Entrantes</a><a href="#sashimi">Sashimi y tartar</a><a href="#makis">Makis</a><a href="#nigiris">Nigiris y temaki</a><a href="#tempura-roll">Tempura roll</a><a href="#especial-roll">Especial roll</a><a href="#california">California</a><a href="#combinados">Combinados</a><a href="#classic">Combinados classic</a><a href="#wok">Wok</a><a href="#postres">Postres</a>
       </div>
       <div class="carta">
+        <div class="grupo" id="ensaladas">
+          <h3>Ensaladas</h3>
+          <div class="plato"><span class="n">1</span><b>Ensalada fresca</b><span class="precio">11,45 €</span><small>Salmón, atún, langostino, lechuga, aguacate. Salsa: soja, aceite y sésamo.</small></div>
+          <div class="plato"><span class="n">2</span><b>Ensalada pechuga de pollo rebozada</b><span class="precio">5,95 €</span><small>Pechuga de pollo rebozada, lechuga, aguacate, tomate cherry.</small></div>
+          <div class="plato"><span class="n">3</span><b>Ensalada vegetal</b><span class="precio">4,95 €</span><small>Lechuga, aguacate, tomate cherry.</small></div>
+          <div class="plato"><span class="n">4</span><b>Ensalada wakame</b><span class="precio">3,95 €</span></div>
+          <div class="plato"><span class="n">5</span><b>Kimchi</b><span class="precio">3,95 €</span><small>Suculenta col china fermentada con salsa gochujang.</small></div>
+        </div>
         <div class="grupo" id="entrantes">
-          <h3>Entrantes</h3>
-          <div class="plato"><b>Salmorejo con jamón y huevo</b><span class="precio">6,50 €</span><small>Tomate de la vega, aceite de oliva virgen extra y pan de pueblo.</small></div>
-          <div class="plato"><b>Espinacas con garbanzos</b><span class="precio">7,00 €</span><small>Receta sevillana de toda la vida, con comino y pan frito.</small></div>
-          <div class="plato"><b>Croquetas caseras de puchero <span class="tag">8 uds</span></b><span class="precio">9,00 €</span><small>Con la carne del puchero del día anterior, como en casa.</small></div>
-          <div class="plato"><b>Ensaladilla de la casa</b><span class="precio">6,00 €</span><small>Con atún, gambas y picos.</small></div>
-          <div class="plato"><b>Chacinas ibéricas</b><span class="precio">14,00 €</span><small>Lomo, salchichón y queso curado de oveja.</small></div>
+          <h3>Tempura, sopa y entrantes</h3>
+          <div class="plato"><span class="n">9</span><b>Rollito Grande</b><span class="precio">2,00 €</span></div>
+          <div class="plato"><span class="n">10</span><b>Rollito Primavera</b><span class="precio">2,75 €</span><small>Ración 3 piezas, salsa agridulce.</small></div>
+          <div class="plato"><span class="n">11</span><b>Tempura mixta</b><span class="precio">10,55 €</span><small>Setas, boniato, cebolla, berenjena, pimiento verde, langostino x3.</small></div>
+          <div class="plato"><span class="n">12</span><b>Tempura langostino</b><span class="precio">5,95 €</span><small>Langostino x4.</small></div>
+          <div class="plato"><span class="n">13</span><b>Sopa miso</b><span class="precio">3,75 €</span><small>Miso, tofu blanco, algas.</small></div>
+          <div class="plato"><span class="n">14</span><b>Gyozas carne</b><span class="precio">3,95 €</span><small>Gyoza x4, salsa ponzu.</small></div>
+          <div class="plato"><span class="n">15</span><b>Gyoza marisco</b><span class="precio">4,45 €</span><small>Gyoza x4, salsa ponzu.</small></div>
+          <div class="plato"><span class="n">16</span><b>Yakitori</b><span class="precio">3,15 €</span><small>2 pinchos de pollo, salsa teriyaki.</small></div>
+          <div class="plato"><span class="n">17</span><b>Edamame</b><span class="precio">3,25 €</span><small>Ración 150g aprox, sal y sésamo.</small></div>
+          <div class="plato"><span class="n">18</span><b>Tacoyaki</b><span class="precio">5,75 €</span><small>Buñuelos de pulpo y harina de trigo con salsa anguila, mayonesa japonesa y copos de bonito (5 piezas).</small></div>
+          <div class="plato"><span class="n">19</span><b>Pollo Karaage</b><span class="precio">6,95 €</span><small>Pollo troceado con aliño especial.</small></div>
+          <div class="plato"><span class="n">20</span><b>Tempura gamba mayowasabi <span class="tag">Nuevo</span></b><span class="precio">7,50 €</span><small>Tempura gamba mezcladas con maíz.</small></div>
         </div>
-        <div class="grupo" id="pescaito">
-          <h3>Pescaíto</h3>
-          <div class="plato"><b>Adobo de cazón</b><span class="precio">11,00 €</span><small>Marinado desde la víspera con comino, orégano y vinagre.</small></div>
-          <div class="plato"><b>Chocos fritos</b><span class="precio">12,00 €</span><small>Choco de Huelva, rebozado fino.</small></div>
-          <div class="plato"><b>Boquerones fritos</b><span class="precio">10,00 €</span><small>Con limón y sal en escamas.</small></div>
-          <div class="plato"><b>Gambas al ajillo</b><span class="precio">13,50 €</span><small>En cazuela de barro, con guindilla.</small></div>
-          <div class="plato"><b>Pescado del día a la sal</b><span class="precio">S/M</span><small>Pregunta qué ha llegado hoy de la lonja.</small></div>
+        <div class="grupo" id="sashimi">
+          <h3>Sashimi y tartar</h3>
+          <div class="plato"><span class="n">30</span><b>Sashimi salmón x4</b><span class="precio">5,45 €</span></div>
+          <div class="plato"><span class="n">31</span><b>Sashimi atún x4</b><span class="precio">5,95 €</span></div>
+          <div class="plato"><span class="n">32</span><b>Sashimi mix</b><span class="precio">18,25 €</span><small>4 salmón, 4 atún, 4 almeja roja, 4 pez mantequilla.</small></div>
+          <div class="plato"><span class="n">33</span><b>Tartar salmón</b><span class="precio">9,55 €</span><small>Salmón, aguacate, sésamo.</small></div>
+          <div class="plato"><span class="n">34</span><b>Tartar atún</b><span class="precio">11,55 €</span><small>Atún, aguacate, sésamo.</small></div>
         </div>
-        <div class="grupo" id="carnes">
-          <h3>Carnes</h3>
-          <div class="plato"><b>Carrillada ibérica al Pedro Ximénez</b><span class="precio">14,50 €</span><small>Guisada a fuego lento, con patatas a lo pobre.</small></div>
-          <div class="plato"><b>Rabo de toro</b><span class="precio">15,00 €</span><small>Deshuesado, en su salsa de vino tinto.</small></div>
-          <div class="plato"><b>Presa ibérica a la brasa</b><span class="precio">17,00 €</span><small>Con pimientos asados y sal gorda.</small></div>
-          <div class="plato"><b>Solomillo al whisky</b><span class="precio">13,50 €</span><small>Con ajos laminados y patatas fritas caseras.</small></div>
+        <div class="grupo" id="makis">
+          <h3>Makis x4</h3>
+          <div class="plato"><span class="n">37</span><b>Maki pez mantequilla</b><span class="precio">2,65 €</span></div>
+          <div class="plato"><span class="n">38</span><b>Maki atún picante</b><span class="precio">2,85 €</span></div>
+          <div class="plato"><span class="n">39</span><b>Maki salmón picante</b><span class="precio">2,75 €</span></div>
+          <div class="plato"><span class="n">40</span><b>Maki salmón</b><span class="precio">2,50 €</span></div>
+          <div class="plato"><span class="n">41</span><b>Maki atún</b><span class="precio cons">A consultar</span></div>
+          <div class="plato"><span class="n">42</span><b>Maki langostino</b><span class="precio cons">A consultar</span></div>
+          <div class="plato"><span class="n">43</span><b>Maki anguila</b><span class="precio cons">A consultar</span></div>
+          <div class="plato"><span class="n">44</span><b>Maki pepino</b><span class="precio cons">A consultar</span></div>
+          <div class="plato"><span class="n">45</span><b>Maki aguacate</b><span class="precio cons">A consultar</span></div>
+          <div class="plato"><span class="n">46</span><b>Maki pollo</b><span class="precio cons">A consultar</span></div>
+          <div class="plato"><span class="n">47</span><b>Maki queso</b><span class="precio cons">A consultar</span></div>
+          <div class="plato"><span class="n">48</span><b>Futomaki (5 unds.)</b><span class="precio">4,75 €</span></div>
+          <div class="plato"><span class="n">49</span><b>Maki salmón, queso, aguacate</b><span class="precio">4,85 €</span></div>
+          <div class="plato"><span class="n">50</span><b>Maki atún, queso, aguacate</b><span class="precio">4,95 €</span></div>
+          <div class="plato"><span class="n">51</span><b>Maki salmón, aguacate</b><span class="precio">2,85 €</span></div>
+          <div class="plato"><span class="n">52</span><b>Maki atún, aguacate</b><span class="precio">2,95 €</span></div>
+          <div class="plato"><span class="n">53</span><b>Maki langostino, aguacate</b><span class="precio">2,95 €</span></div>
         </div>
-        <div class="grupo" id="arroces">
-          <h3>Arroces</h3>
-          <p class="nota">Precio por persona, mínimo dos personas. Los marcados se encargan con 24 horas.</p>
-          <div class="plato"><b>Paella de marisco</b><span class="precio">15,00 €</span><small>Gambas, mejillones, almejas y calamar.</small></div>
-          <div class="plato"><b>Arroz negro con alioli</b><span class="precio">14,00 €</span><small>Con tinta de choco y su alioli casero.</small></div>
-          <div class="plato"><b>Arroz meloso de carrillada</b><span class="precio">15,50 €</span><small>Con setas de temporada.</small></div>
-          <div class="plato"><b>Arroz caldoso de bogavante <span class="tag">Por encargo</span></b><span class="precio">24,00 €</span><small>Medio bogavante por persona.</small></div>
+        <div class="grupo" id="nigiris">
+          <h3>Nigiris, kungan y temaki</h3>
+          <div class="plato"><span class="n">50A</span><b>Salmón x2</b><span class="precio">3,35 €</span></div>
+          <div class="plato"><span class="n">51A</span><b>Atún x2</b><span class="precio">3,95 €</span></div>
+          <div class="plato"><span class="n">52A</span><b>Langostinos x2</b><span class="precio">3,55 €</span></div>
+          <div class="plato"><span class="n">53A</span><b>Anguila x2</b><span class="precio">3,95 €</span></div>
+          <div class="plato"><span class="n">54</span><b>Pez mantequilla x2</b><span class="precio">3,75 €</span></div>
+          <div class="plato"><span class="n">54A</span><b>Almeja roja</b><span class="precio">3,95 €</span></div>
+          <div class="plato"><span class="n">55</span><b>Tamago, aguacate x2 <span class="tag">Nuevo</span></b><span class="precio">3,45 €</span></div>
+          <div class="plato"><span class="n">55A</span><b>Salmón mayoflambeado</b><span class="precio">4,55 €</span></div>
+          <div class="plato"><span class="n">56</span><b>Atún flambeado x2</b><span class="precio">4,15 €</span></div>
+          <div class="plato"><span class="n">57</span><b>Salmón flambeado x2</b><span class="precio">3,75 €</span></div>
+          <div class="plato"><span class="n">58</span><b>Temaki salmón</b><span class="precio">3,55 €</span></div>
+          <div class="plato"><span class="n">59</span><b>Temaki salmón picante</b><span class="precio">3,55 €</span></div>
+          <div class="plato"><span class="n">60</span><b>Temaki atún</b><span class="precio">3,55 €</span></div>
+          <div class="plato"><span class="n">61</span><b>Temaki atún picante</b><span class="precio">3,55 €</span></div>
+          <div class="plato"><span class="n">62</span><b>Kungan salmón</b><span class="precio">4,30 €</span></div>
+          <div class="plato"><span class="n">63</span><b>Kungan salmón picante</b><span class="precio">4,30 €</span></div>
+          <div class="plato"><span class="n">64</span><b>Kungan atún</b><span class="precio">4,50 €</span></div>
+          <div class="plato"><span class="n">65</span><b>Kungan atún picante</b><span class="precio">4,50 €</span></div>
+          <div class="plato"><span class="n">66</span><b>Kungan de masago x2</b><span class="precio">4,25 €</span></div>
+          <div class="plato"><span class="n">67</span><b>Flores de salmón</b><span class="precio">5,35 €</span></div>
+          <div class="plato"><span class="n">68</span><b>Kungan tabiko red</b><span class="precio">4,55 €</span></div>
+        </div>
+        <div class="grupo" id="tempura-roll">
+          <h3>Tempura roll x4</h3>
+          <div class="plato"><span class="n">70</span><b>Tempura roll</b><span class="precio cons">A consultar</span></div>
+          <div class="plato"><span class="n">71</span><b>Demon Tempura roll</b><span class="precio">4,55 €</span><small>Salmón, espárrago, enmaki, revuelto en wantón rebozado.</small></div>
+          <div class="plato"><span class="n">72</span><b>Duck maki</b><span class="precio">4,75 €</span><small>Foie de pato, pera al vino, en tempura, salsa vino.</small></div>
+          <div class="plato"><span class="n">73</span><b>Dragón tempura</b><span class="precio">4,65 €</span></div>
+          <div class="plato"><span class="n">74</span><b>Crazy salmón roll</b><span class="precio">4,65 €</span><small>Salmón, aguacate, langostino, salsa teriyaki y un poco de salsa picante.</small></div>
+          <div class="plato"><span class="n">75</span><b>Fresa salmón roll</b><span class="precio">5,95 €</span><small>Salmón, queso, fresa, salsa de fresa.</small></div>
+        </div>
+        <div class="grupo" id="especial-roll">
+          <h3>Especial roll x4</h3>
+          <div class="plato"><span class="n">80</span><b>Nice roll</b><span class="precio">4,95 €</span><small>Salmón, aguacate, queso, langostino, encima salmón, salsa soja dulce, sésamo.</small></div>
+          <div class="plato"><span class="n">81</span><b>Vicius</b><span class="precio">4,55 €</span><small>Salmón, aguacate, queso, por fuera piel salmón asado, ali oli, cebollino y limón.</small></div>
+          <div class="plato"><span class="n">82</span><b>Atunut</b><span class="precio">4,35 €</span><small>Atún, nuez, encima azúcar flambeado, puerro frito.</small></div>
+          <div class="plato"><span class="n">83</span><b>Feel roll</b><span class="precio cons">A consultar</span></div>
+          <div class="plato"><span class="n">84</span><b>Gold roll</b><span class="precio">4,85 €</span><small>Langostino tempura, queso, salsa mango, boniato.</small></div>
+          <div class="plato"><span class="n">85</span><b>César pollo roll</b><span class="precio">4,75 €</span><small>Pollo rebozado, queso, encima tamago, salsa mayonesa.</small></div>
+          <div class="plato"><span class="n">86</span><b>Futo roll</b><span class="precio cons">A consultar</span></div>
+          <div class="plato"><span class="n">87</span><b>Club roll</b><span class="precio">4,75 €</span><small>Langostino tempura, espárrago, encima aguacate, salsa teriyaki, sésamo.</small></div>
+          <div class="plato"><span class="n">88</span><b>Sweet roll</b><span class="precio">4,55 €</span><small>Fresa, queso emmental, tempurizado, encima salsa fresa, boniato frito.</small></div>
+          <div class="plato"><span class="n">89</span><b>Beef roll</b><span class="precio">4,75 €</span><small>Ternera teriyaki, espárrago tempura, encima guacamole, masago, puerro frito, sésamo.</small></div>
+          <div class="plato"><span class="n">90</span><b>Huamado Roll</b><span class="precio">4,65 €</span><small>Queso, langostino, salmón ahumado, ali oli.</small></div>
+          <div class="plato"><span class="n">91</span><b>Oshi Sushi</b><span class="precio">5,95 €</span></div>
+          <div class="plato"><span class="n">92</span><b>Toyama</b><span class="precio">7,35 €</span></div>
+          <div class="plato"><span class="n">93</span><b>Summer roll <span class="tag">Nuevo</span></b><span class="precio">6,75 €</span><small>Salmón, aguacate, encima mango, queso y salsa mango.</small></div>
+          <div class="plato"><span class="n">94</span><b>Crunch roll <span class="tag">Nuevo</span></b><span class="precio">7,95 €</span><small>Surimi, pepino y tamago, encima salmón con mayonesa y azúcar flambeado.</small></div>
+          <div class="plato"><span class="n">95</span><b>Cross roll <span class="tag">Nuevo</span></b><span class="precio">7,25 €</span><small>Surimi, pepino, mango, encima queso fundido con salsa mayo, anguila flambeado.</small></div>
+        </div>
+        <div class="grupo" id="california">
+          <h3>California classic x4</h3>
+          <div class="plato"><span class="n">97</span><b>Salmón, aguacate, encima massago arare</b><span class="precio">4,35 €</span></div>
+          <div class="plato"><span class="n">98</span><b>Surimi, aguacate, pepino, encima mayonesa y picante</b><span class="precio">3,65 €</span></div>
+          <div class="plato"><span class="n">99</span><b>Salmón, espárrago</b><span class="precio">3,75 €</span></div>
+          <div class="plato"><span class="n">100</span><b>Salmón, queso</b><span class="precio">3,75 €</span></div>
+          <div class="plato"><span class="n">101</span><b>Salmón, queso, aguacate</b><span class="precio">3,95 €</span></div>
+          <div class="plato"><span class="n">102</span><b>Salmón, aguacate</b><span class="precio">3,75 €</span></div>
+          <div class="plato"><span class="n">103</span><b>Surimi, aguacate, pepino, … rojo</b><span class="precio">3,65 €</span></div>
+          <div class="plato"><span class="n">104</span><b>Surimi, queso, aguacate</b><span class="precio">3,65 €</span></div>
+          <div class="plato"><span class="n">105</span><b>Atún, queso</b><span class="precio">3,95 €</span></div>
+          <div class="plato"><span class="n">106</span><b>Atún, aguacate</b><span class="precio">3,95 €</span></div>
+          <div class="plato"><span class="n">107</span><b>Atún, aguacate, queso</b><span class="precio">3,95 €</span></div>
+          <div class="plato"><span class="n">108</span><b>Salmón picante, pepino, aguacate</b><span class="precio">3,85 €</span></div>
+          <div class="plato"><span class="n">109</span><b>Atún picante, pepino, aguacate</b><span class="precio">4,15 €</span></div>
+          <div class="plato"><span class="n">110</span><b>Pollo, aguacate, pepino y cebolla frita por encima</b><span class="precio">4,25 €</span></div>
+          <div class="plato"><span class="n">111</span><b>Salmón, aguacate, pepino, cebolla frita por encima</b><span class="precio">3,75 €</span></div>
+          <div class="plato"><span class="n">112</span><b>Surimi, aguacate, pepino, cebolla frita por encima</b><span class="precio">3,65 €</span></div>
+          <div class="plato"><span class="n">113</span><b>Surimi, pepino, aguacate y wakame por encima</b><span class="precio">3,95 €</span></div>
+          <div class="plato"><span class="n">114</span><b>Surimi, aguacate, pepino y tobiko red encima</b><span class="precio">4,15 €</span></div>
+          <div class="plato"><span class="n">115</span><b>Atún, aguacate, encima mayonesa y trufa</b><span class="precio">5,35 €</span></div>
+        </div>
+        <div class="grupo" id="combinados">
+          <h3>Combinado</h3>
+          <p class="nota">Bebidas no incluidas en los combinados de 3 o 4 personas. Los combinados para 4 personas no entran en la oferta de descuento.</p>
+          <div class="plato"><span class="n">130</span><b>1 persona</b><span class="precio">8,95 €</span><small>2 nigiri salmón + 2 maki salmón + 2 maki atún + 4 surimi, aguacate, pepino y cebolla frita por encima. Total 10 piezas.</small></div>
+          <div class="plato"><span class="n">131</span><b>2 personas</b><span class="precio">17,95 €</span><small>1 salmón, 1 atún, 1 langostino y 1 pez mantequilla + 4 salmón y aguacate, 4 surimi, aguacate, pepino y cebolla frita encima + 4 tempura atún roll + 4 makis salmón + 4 makis atún. Total 24 piezas.</small></div>
+          <div class="plato"><span class="n">132</span><b>3 o 4 personas</b><span class="precio">40,00 €</span><small>3 Nigiri salmón, langostino, pez mantequilla + 4 salmón aguacate + 4 surimi, queso, aguacate + 4 gold roll + 4 duck maki + 4 surimi, aguacate, pepino y cebolla frita encima + 4 maki salmón + 4 maki atún + 3 sashimi salmón, atún, pez mantequilla + 4 maki pepino. Total 50 piezas. Bebidas no incluidas.</small></div>
+        </div>
+        <div class="grupo" id="classic">
+          <h3>Combinado classic</h3>
+          <div class="plato"><span class="n">140</span><b>Combo maki</b><span class="precio">7,95 €</span><small>Maki salmón x4, maki pepino x4, maki atún x4, maki aguacate x4. Total 16 piezas.</small></div>
+          <div class="plato"><span class="n">141</span><b>Combo California</b><span class="precio">12,85 €</span><small>Maki salmón x4, salmón, aguacate x4, surimi, queso, aguacate x4, surimi, aguacate, pepino, cebolla frita por encima x4. Total 16 piezas.</small></div>
+          <div class="plato"><span class="n">142</span><b>Combo Nigiris</b><span class="precio">13,55 €</span><small>Salmón x2, atún x2, langostino x2, pez mantequilla x2. Total 8 piezas.</small></div>
+          <div class="plato"><span class="n">150</span><b>Box 1 <span class="tag">Nuevo</span></b><span class="precio">16,50 €</span><small>2 nigiri salmón, 2 nigiri atún, 2 nigiri langostinos, 4 california salmón y aguacate, 4 California salmón, aguacate y queso, 4 california picante surimi. Total 18 piezas.</small></div>
+          <div class="plato"><span class="n">151</span><b>Box 2 <span class="tag">Nuevo</span></b><span class="precio">25,00 €</span><small>2 nigiri salmón, 2 nigiri salmón flambeado, 4 maki salmón, 4 maki atún, 4 California salmón, aguacate y queso, 4 California picante surimi, 4 California atún trufa, 4 California cebolla surimi. Total 28 piezas.</small></div>
+          <div class="plato"><span class="n">152</span><b>Box 3 <span class="tag">Nuevo</span></b><span class="precio">47,00 €</span><small>3 Nigiri salmón, 3 Nigiri atún, 8 Maki salmón, 8 Maki aguacate, 4 California salmón y aguacate, 4 California picante salmón, 4 California atún trufa, 4 California salmón y queso, 4 California surimi, queso y aguacate, 8 California picante surimi, 8 California cebolla surimi. Total 58 piezas.</small></div>
+        </div>
+        <div class="grupo" id="wok">
+          <h3>Wok</h3>
+          <div class="plato"><span class="n">120</span><b>Arroz frito con Pollo</b><span class="precio">6,25 €</span></div>
+          <div class="plato"><span class="n">121</span><b>Arroz frito con Ternera</b><span class="precio">6,45 €</span></div>
+          <div class="plato"><span class="n">122</span><b>Arroz frito con Langostinos</b><span class="precio">6,65 €</span></div>
+          <div class="plato"><span class="n">123</span><b>Noodles fritos con Pollo</b><span class="precio">6,45 €</span></div>
+          <div class="plato"><span class="n">124</span><b>Noodles fritos con Ternera</b><span class="precio">6,65 €</span></div>
+          <div class="plato"><span class="n">125</span><b>Noodles fritos con Langostinos</b><span class="precio">6,75 €</span></div>
+          <div class="plato"><span class="n">126</span><b>Salmón</b><span class="precio">9,75 €</span><small>Acompañado de arroz y verdura.</small></div>
+          <div class="plato"><span class="n">127</span><b>Atún</b><span class="precio">10,75 €</span><small>Acompañado de arroz y verdura.</small></div>
+          <div class="plato"><span class="n">128</span><b>Pechuga de pollo</b><span class="precio">8,55 €</span><small>Acompañado de arroz y verdura.</small></div>
+          <div class="plato"><span class="n">120A</span><b>Arroz frito con salmón</b><span class="precio">7,15 €</span></div>
+          <div class="plato"><span class="n">121A</span><b>Arroz frito con atún</b><span class="precio">7,25 €</span></div>
+          <div class="plato"><span class="n">123A</span><b>Noodles frito con salmón</b><span class="precio">7,75 €</span></div>
+          <div class="plato"><span class="n">124A</span><b>Noodles frito con atún</b><span class="precio">7,95 €</span></div>
         </div>
         <div class="grupo" id="postres">
-          <h3>Postres caseros</h3>
-          <div class="plato"><b>Tocino de cielo</b><span class="precio">5,00 €</span><small>Con caramelo tostado.</small></div>
-          <div class="plato"><b>Tarta de queso al horno</b><span class="precio">5,50 €</span><small>Cremosa por dentro.</small></div>
-          <div class="plato"><b>Arroz con leche</b><span class="precio">4,50 €</span><small>Con canela y piel de limón.</small></div>
-          <div class="plato"><b>Torrijas <span class="tag">Cuaresma</span></b><span class="precio">5,00 €</span><small>De vino dulce y miel, solo en temporada.</small></div>
+          <h3>Postres</h3>
+          <div class="plato sn"><b>Moons</b><span class="precio">2,00 €</span><small>Helado sabor japonés.</small></div>
+          <div class="plato sn"><b>Cheese Cake</b><span class="precio">3,50 €</span><small>Tarta de queso.</small></div>
+          <div class="plato sn"><b>Dorayaki</b><span class="precio">4,90 €</span><small>Postre japonés.</small></div>
         </div>
       </div>
-      
+      <div class="avisos">
+        <p><b>Pedidos a domicilio mínimo 15€.</b> Pedidos superiores a 25€ tendrán 2 bebidas gratis.</p>
+        <p>Precios más baratos para pedidos por teléfono.</p>
+        <p>Bebidas no incluidas en los combinados de 3 o 4 personas. Los combinados para 4 personas no entran en la oferta de descuento.</p>
+      </div>
+      <div class="alergenos">
+        <h3>Leyenda de productos alérgenos</h3>
+        <ul><li>Cereales con gluten</li><li>Crustáceos</li><li>Frutos secos</li><li>Apio</li><li>Huevos</li><li>Pescado</li><li>Mostaza</li><li>Sésamo</li><li>Cacahuetes</li><li>Soja</li><li>Sulfitos</li><li>Altramuces</li><li>Lácteos</li><li>Moluscos</li></ul>
+      </div>
     </div>
   </section>
 
@@ -277,19 +424,24 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
   <section class="visita" id="visita">
     <div class="wrap">
       <div>
-        <p class="eyebrow">Ven a vernos</p>
-        <h2 style="font-size:clamp(2rem,4vw,2.8rem);color:var(--azul-osc);margin:6px 0 10px">Llámanos o pásate cuando quieras</h2>
-        <p style="color:var(--gris);margin-bottom:22px">Aquí tienes el teléfono, el horario y cómo llegar.</p>
+        <p class="eyebrow">Pedidos</p>
+        <h2 style="font-size:clamp(2rem,4vw,2.8rem);color:var(--azul-osc);margin:6px 0 10px">Pide por WhatsApp o llámanos</h2>
+        <p style="color:var(--gris);margin-bottom:22px">Aquí tienes los teléfonos, el horario y las condiciones de los pedidos.</p>
+        <p style="color:var(--gris);margin-bottom:8px"><b style="color:var(--tinta)">Pedidos a domicilio mínimo 15€.</b> Pedidos superiores a 25€ tendrán 2 bebidas gratis.</p>
+        <p style="color:var(--gris)">Precios más baratos para pedidos por teléfono.</p>
       </div>
       <div class="lado">
         <div class="tarjeta">
-          <p class="eyebrow">¿Prefieres llamar?</p>
-          <div class="tel"><output id="tel">625 51 83 61</output><button class="btn btn-2 btn-sm" type="button" data-copiar="625 51 83 61">Copiar</button></div>
-          
+          <p class="eyebrow">Teléfonos</p>
+          <div class="tels"><a class="tel-n" href="tel:+34625518361">625 518 361</a><a class="tel-n" href="tel:+34854604723">854 604 723</a></div>
+          <div class="acciones" style="margin-top:16px">
+            <a class="btn btn-1 btn-sm" href="https://wa.me/34625518361?text=Hola%2C%20quer%C3%ADa%20hacer%20un%20pedido" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+            <a class="btn btn-2 btn-sm" href="tel:+34625518361">Llamar</a>
+          </div>
         </div>
         <div class="tarjeta">
           <p class="eyebrow" style="margin-bottom:8px">Horario</p>
-          <table class="horario" id="horario" aria-label="Horario de apertura"><tbody></tbody></table>
+          <table class="horario" aria-label="Horario"><tbody><tr><td>Mediodía</td><td>12:00 a 16:00</td></tr><tr><td>Noche</td><td>19:30 a 00:00</td></tr></tbody></table>
         </div>
       </div>
     </div>
@@ -297,11 +449,11 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
 
   <section class="donde" id="donde">
     <div class="wrap">
-      <img src="../img/meson-la-alcuza-5.webp" alt="Comedor del mesón con mesas de madera y luz cálida" loading="lazy">
       <div>
         <p class="eyebrow">Dónde estamos</p>
         <h2 style="font-size:clamp(2rem,4vw,2.8rem);color:var(--azul-osc);margin-top:6px">Club Sushi Bar</h2>
-        <p class="direccion">Calle Esperanza de la Trinidad 18 local 2 · 41008 Sevilla (Sevilla)</p>
+        <p class="direccion">Calle Esperanza de la Trinidad 18 local 2 · 41008 Sevilla</p>
+        <p class="dato-p" style="margin-bottom:18px">Detrás de la estación de Santa Justa.</p>
         <a class="btn btn-1" href="https://www.google.com/maps/search/?api=1&amp;query=Club+Sushi+Bar+Calle+Esperanza+de+la+Trinidad+18+local+2+Sevilla" target="_blank" rel="noopener">¿Cómo llego? (Google Maps)</a>
       </div>
     </div>
@@ -310,7 +462,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
 
 <footer>
   <div class="wrap">
-    <div><b>Club Sushi Bar</b> · Calle Esperanza de la Trinidad 18 local 2 · Sevilla (Sevilla) · 625 51 83 61</div>
+    <div><b>Club Sushi Bar</b> · Calle Esperanza de la Trinidad 18 local 2 · Sevilla · 625 518 361 · 854 604 723</div>
     <div class="legal"><a href="#inicio">Aviso legal</a><a href="#inicio">Política de privacidad</a><span>Esta web no usa cookies de seguimiento.</span></div>
     <div class="firma">Web de muestra diseñada por <b>Monty</b> (<a href="/aviso-legal.html">aviso legal y privacidad</a>). Hacemos webs para bares, restaurantes y tiendas de Sevilla.</div>
     <div class="firma">Vuestra web irá lista para Google y para los asistentes de IA (ChatGPT, Gemini, Meta AI), que ya buscan bar por la gente: leerán vuestra carta, el horario y cómo llegar.</div>
@@ -319,71 +471,14 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
 
 <div class="barra" aria-label="Acciones rápidas">
   <div class="fila">
-    <button class="btn btn-2" type="button" data-demo="llamar">Llámanos</button>
-    <a class="btn btn-1" href="#carta">La carta</a>
-    <a class="btn btn-2" href="#donde">Vente</a>
+    <a class="btn btn-2" href="tel:+34625518361">Llamar</a>
+    <a class="btn btn-2" href="#carta">La carta</a>
+    <a class="btn btn-1" href="https://wa.me/34625518361?text=Hola%2C%20quer%C3%ADa%20hacer%20un%20pedido" target="_blank" rel="noopener">WhatsApp</a>
   </div>
 </div>
 
-<dialog id="aviso">
-  <div class="in">
-    <h3 id="aviso-t">Esto es una muestra</h3>
-    <p id="aviso-p"></p>
-    <pre id="aviso-msg" hidden></pre>
-    <button class="btn btn-1" type="button" id="aviso-ok">¡Vale!</button>
-  </div>
-</dialog>
-
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Restaurant","name":"Club Sushi Bar","telephone":"+34 625 51 83 61","address":{"@type":"PostalAddress","streetAddress":"Calle Esperanza de la Trinidad 18 local 2","postalCode":"41008","addressLocality":"Sevilla","addressRegion":"Sevilla","addressCountry":"ES"}}
-</script>
-<script>
-(function(){
-  // Horario: [día de la semana 0=domingo] -> tramos "HH:MM-HH:MM"
-  var HORARIO={1:["12:00-16:30", "19:30-24:00"],2:[],3:["12:00-16:30", "19:30-24:00"],4:["12:00-16:30", "19:30-24:00"],5:["12:00-16:30", "19:30-24:00"],6:["12:00-16:30", "19:30-24:00"],0:["12:00-16:30", "19:30-24:00"]};
-  var NOMBRES = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
-  function ahoraMadrid(){
-    var p = new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
-    var o={}; p.forEach(function(x){o[x.type]=x.value});
-    var dias={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
-    return {dia:dias[o.weekday], min:(+o.hour%24)*60+(+o.minute)};
-  }
-  function aMin(t){var a=t.split(":");var m=+a[0]*60+(+a[1]);return m===0?1440:m}
-  var ahora = ahoraMadrid();
-  // tabla
-  var tb = document.querySelector("#horario tbody");
-  [1,2,3,4,5,6,0].forEach(function(d){
-    var tr=document.createElement("tr"); if(d===ahora.dia) tr.className="hoy";
-    var t=HORARIO[d].length?HORARIO[d].join(" y ").replace(/-/g," – "):"Cerrado";
-    tr.innerHTML="<td>"+NOMBRES[d]+(d===ahora.dia?" (hoy)":"")+"</td><td>"+t+"</td>";
-    tb.appendChild(tr);
-  });
-  // estado
-  var est=document.getElementById("estado"), txt=est.querySelector("span");
-  var tramos=HORARIO[ahora.dia], abierto=null;
-  tramos.forEach(function(r){var a=r.split("-");if(ahora.min>=aMin(a[0])&&ahora.min<aMin(a[1]))abierto=a[1]});
-  if(abierto){ txt.textContent="Abierto ahora · cerramos a las "+(abierto==="00:00"?"12 de la noche":abierto); }
-  else {
-    est.classList.add("cerrado");
-    var prox=null;
-    tramos.forEach(function(r){var a=r.split("-");if(!prox&&ahora.min<aMin(a[0]))prox=a[0]});
-    txt.textContent = prox ? "Cerrado ahora · abrimos hoy a las "+prox : (tramos.length? "Ya hemos cerrado por hoy · mañana te esperamos" : "Hoy descansamos · te esperamos mañana");
-  }
-  var dlg=document.getElementById("aviso");
-  function aviso(t,p,m){
-    document.getElementById("aviso-t").textContent=t; document.getElementById("aviso-p").textContent=p;
-    var pre=document.getElementById("aviso-msg"); pre.hidden=!m; pre.textContent=m||"";
-    if(dlg.showModal) dlg.showModal();
-  }
-  document.getElementById("aviso-ok").addEventListener("click",function(){dlg.close()});
-  document.querySelectorAll("[data-demo=llamar]").forEach(function(b){b.addEventListener("click",function(){aviso("Así funcionaría","En la web real, este botón llama directamente al restaurante con un toque.")})});
-  document.querySelectorAll("[data-copiar]").forEach(function(b){b.addEventListener("click",function(){
-    var v=b.getAttribute("data-copiar");
-    function ok(){b.textContent="Copiado";setTimeout(function(){b.textContent="Copiar"},1600)}
-    if(navigator.clipboard){navigator.clipboard.writeText(v).then(ok,function(){sel()})}else sel();
-    function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById("tel"));var s=getSelection();s.removeAllRanges();s.addRange(r)}
-  })});
-})();
+{"@context":"https://schema.org","@type":"Restaurant","name":"Club Sushi Bar","telephone":["+34 625 518 361","+34 854 604 723"],"address":{"@type":"PostalAddress","streetAddress":"Calle Esperanza de la Trinidad 18 local 2","postalCode":"41008","addressLocality":"Sevilla","addressRegion":"Sevilla","addressCountry":"ES"}}
 </script>
 
 </body>
