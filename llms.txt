@@ -4,7 +4,7 @@
 
 Todas las webs van hechas para el móvil. Llevan el horario al día (dicen si el local está abierto ahora) y botones para llamar, escribir por WhatsApp y ver cómo llegar. Para bares hay también carta digital con QR (en 5 idiomas y con alérgenos), la ficha de Google puesta a punto y tarjetas con el QR de la carta. Todas incluyen datos ordenados (schema.org), para que Google y los asistentes de IA lean la carta, el horario, la dirección y cómo contactar.
 
-Precios, en un solo pago y sin cuotas, con hasta 5 cambios al año incluidos: página web 299 €, carta digital con QR 149 €, ficha de Google puesta a punto 49 €, y web y ficha de Google juntas 319 € para negocios que no son bares. Para bares, el Pack Bar (web, carta con QR y ficha de Google): 349 € para los 3 primeros bares, después 449 €. Cajita con 40 tarjetas con el QR de la carta: 50 €. El dominio va a nombre del negocio y se renueva cada año.
+Precios, en un solo pago y sin cuotas, con hasta 5 cambios incluidos durante el primer año: página web 299 €, carta digital con QR 149 €, ficha de Google puesta a punto 49 €, y web y ficha de Google juntas 319 € para negocios que no son bares. Para bares, el Pack Bar (web, carta con QR y ficha de Google): 349 € para los 3 primeros bares, después 449 €. Cajita con 40 tarjetas con el QR de la carta: 50 €. El dominio va a nombre del negocio y se renueva cada año.
 
 ## Muestras de webs (negocios inventados)
 
