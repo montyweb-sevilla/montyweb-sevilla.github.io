@@ -278,6 +278,11 @@ footer b{color:var(--texto)}
   .pasos li{padding-right:18px}
 }
 .neg{margin-top:12px;font-size:.95rem}.ejs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}.ej{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:12px;background:var(--superficie);border:1px solid var(--linea);text-decoration:none;min-width:0}.ej:hover{border-color:var(--acento)}.ej span{font:400 .74rem/1.3 var(--mono);color:var(--acento)}.ej b{font-size:1rem;letter-spacing:-.01em;color:var(--texto)}@media (min-width:700px){.ejs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Estudio de móvil (14/12/2026): botón de llamar, toques de 44 px y nada de texto por debajo de 14 px */
+.menu a{display:inline-flex;align-items:center;min-height:44px}
+.ficha .bt span,.ficha small,.pack .garantia span,.m p,.riesgo,.rail .ver,.pack .nombre,.pack .mes small,th,.m .tipo,.ej span{font-size:.875rem}
+@media (max-width:900px){.barra{display:flex;gap:10px}.barra .btn{width:auto;flex:1 1 0;min-width:0}.barra .btn{font-size:.95rem;gap:8px;padding:14px 12px}.barra .btn.llamar{flex:0 0 auto;padding:14px 14px;background:transparent;color:#EEF3F0;border:1.5px solid rgba(234,242,238,.4)}}
 </style>
 </head>
 <body>
@@ -494,6 +499,7 @@ footer b{color:var(--texto)}
     <p class="papel-foto">¿Tienes la carta o los precios en papel? Mándame una foto y lo paso yo.</p>
     <p class="riesgo" style="margin-top:22px">WhatsApp <a href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20quiero%20una%20muestra%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer">+34 655 350 443</a></p>
     <p class="otras">
+      <a href="tel:+34655350443">Llamar al 655 350 443</a>
       <a href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20tengo%20una%20pregunta." target="_blank" rel="noopener noreferrer">Tengo una pregunta</a>
       <a href="mailto:sergiomonterocarmona1@gmail.com?subject=Quiero%20una%20muestra%20para%20mi%20negocio&amp;body=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20quiero%20una%20muestra%20para%20mi%20negocio.%0A%0AMi%20negocio%3A%20">Mándame un correo</a>
     </p>
@@ -509,7 +515,7 @@ footer b{color:var(--texto)}
   </div>
 </footer>
 
-<div class="barra" aria-label="Acción rápida"><a class="btn" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20quiero%20una%20muestra%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.27-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>Quiero ver mi muestra gratis</a></div>
+<div class="barra" aria-label="Acción rápida"><a class="btn" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20quiero%20una%20muestra%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.27-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>Pide tu muestra gratis</a><a class="btn llamar" href="tel:+34655350443" aria-label="Llamar al 655 350 443"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" width="20" height="20"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Llamar</a></div>
 
 </body>
 </html>
