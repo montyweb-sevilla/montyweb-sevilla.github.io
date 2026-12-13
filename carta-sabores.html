@@ -3,125 +3,14 @@
 <head>
 <script>if(location.hostname.endsWith('github.io'))location.replace('https://donmonty.es'+location.pathname+location.search+location.hash)</script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Don Monty</title>
 <meta name="robots" content="noindex">
-<title>Carta digital del bar Sabores · Monty</title>
-<link rel="canonical" href="https://donmonty.es/carta-sabores.html">
-<meta name="description" content="Capturas de la carta digital real que hice para el bar Sabores: cinco idiomas, alérgenos de cada plato y un QR para todo el bar.">
-<link rel="stylesheet" href="/fonts/spacegrotesk-inter-f3244e7156.css">
-<style>
-/* Monty: blanco cal, azul cobalto de azulejo y amarillo albero */
-:root{
-  --cal:#fbfaf6;--blanco:#fff;--tinta:#16213d;--cobalto:#1f47b8;--albero:#e9b44c;--albero-2:#fbf0d8;
-  --gris:#5b6275;--linea:#e6e3da;
-  --display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
-  --texto:"Inter","Segoe UI",system-ui,sans-serif;
-  color-scheme:light;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--cal);color:var(--tinta);font-family:var(--texto);font-size:16px;line-height:1.6}
-.wrap{max-width:1040px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-a{color:inherit}
-img{max-width:100%;height:auto;display:block}
-h1,h2{font-family:var(--display);font-weight:700;line-height:1.08;margin:0;letter-spacing:-.02em;text-wrap:balance}
-p{margin:0}
-:focus-visible{outline:3px solid var(--albero);outline-offset:2px;border-radius:6px}
-.eti{font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cobalto)}
-.top{border-bottom:1px solid var(--linea);background:var(--blanco)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
-.marca{font:700 1.15rem var(--display);text-decoration:none;letter-spacing:-.02em}
-.marca span{color:var(--cobalto)}
-.top a.vol{font-size:.92rem;font-weight:600;color:var(--gris);text-decoration:none}
-.cab{padding-block:40px 8px}
-.cab h1{font-size:clamp(2rem,6vw,3.1rem);margin:10px 0 14px}
-.cab p{font-size:1.08rem;color:var(--gris);max-width:40em}
-.moviles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:32px}
-figure{margin:0}
-.movil{border-radius:34px;padding:9px;background:#0b1020;box-shadow:0 18px 40px rgba(22,33,61,.18)}
-.movil img{border-radius:26px;width:100%;aspect-ratio:780/1688;object-fit:cover}
-figcaption{margin-top:12px;text-align:center;font-weight:600;font-size:.95rem}
-.desliza{display:none;margin-top:6px;color:var(--gris);font-size:.88rem;text-align:center}
-@media (max-width:760px){
-  .moviles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:10px;margin-inline:-16px;padding-inline:16px}
-  .moviles figure{flex:0 0 72%;scroll-snap-align:center}
-  .desliza{display:block}
-}
-.tiene{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
-.tiene h2{font-size:clamp(1.6rem,4vw,2.1rem)}
-.tiene ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
-.tiene li{background:var(--blanco);border:1px solid var(--linea);border-radius:14px;padding:13px 16px 13px 46px;position:relative}
-.tiene li::before{content:"✓";position:absolute;left:16px;top:12px;font-weight:700;color:var(--cobalto)}
-@media (max-width:760px){.tiene{grid-template-columns:1fr}}
-.cta{margin-block:48px;background:var(--tinta);color:#dfe4f1;border-radius:22px;padding:34px 26px;display:grid;gap:14px}
-.cta h2{color:#fff;font-size:clamp(1.6rem,4vw,2.2rem)}
-.cta .eti{color:var(--albero)}
-.vol2{color:#dfe4f1;font-weight:600;font-size:.95rem}
-.btn{justify-self:start;display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:13px 20px;font:700 1rem var(--texto);text-decoration:none;background:var(--albero);color:var(--tinta)}
-.acc{display:flex;flex-wrap:wrap;gap:10px}
-.acc .btn{flex:1 1 220px;justify-content:center}
-.btn svg{width:20px;height:20px;flex:none}
-.btn-wa{background:#25d366;color:#0b2e17}
-.btn-mail{background:#fff;color:var(--tinta);border-color:#fff}
-footer{padding-block:10px 40px;color:var(--gris);font-size:.88rem;text-align:center}
-footer b{color:var(--tinta)}
-</style>
+<link rel="canonical" href="https://donmonty.es/">
+<meta http-equiv="refresh" content="0; url=https://donmonty.es/#carta">
+<script>location.replace("https://donmonty.es/"+location.search+"#carta")</script>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="marca" href="/">Don <span>Monty</span></a>
-    <a class="vol" href="/#muestras">Ver más ejemplos</a>
-  </div>
-</header>
-
-<main class="wrap">
-  <section class="cab">
-    <p class="eti">Un trabajo de verdad</p>
-    <h1>La carta digital del bar Sabores</h1>
-    <p>Los clientes la abren en el móvil escaneando el QR del bar, la leen en su idioma y ven los alérgenos de cada plato. Estas son capturas de la carta tal y como está hoy.</p>
-  </section>
-
-  <div class="moviles">
-    <figure>
-      <div class="movil"><img src="img/sabores-carta-es.webp" width="780" height="1688" alt="Carta de Sabores en el móvil: pestañas de tapas, media ración, alérgenos y vinos, y la sección de entrantes con sus precios"></div>
-      <figcaption>Tapas, medias y vinos, cada cosa en su pestaña</figcaption>
-    </figure>
-    <figure>
-      <div class="movil"><img src="img/sabores-carta-en.webp" width="780" height="1688" alt="La misma carta en inglés, con el nombre original de cada plato debajo" loading="lazy" decoding="async"></div>
-      <figcaption>En inglés (y en alemán, portugués y francés)</figcaption>
-    </figure>
-    <figure>
-      <div class="movil"><img src="img/sabores-alergenos.webp" width="780" height="1688" alt="Pestaña de alérgenos: cada plato con sus alérgenos marcados, como gluten, huevo o crustáceos" loading="lazy" decoding="async"></div>
-      <figcaption>Los alérgenos de cada plato</figcaption>
-    </figure>
-  </div>
-  <p class="desliza">Desliza para ver las tres →</p>
-
-  <section class="tiene">
-    <div>
-      <p class="eti">Qué tiene</p>
-      <h2>Lo que un bar necesita de una carta en el móvil</h2>
-    </div>
-    <ul>
-      <li>Cinco idiomas: español, inglés, alemán, portugués y francés. Cada cliente elige el suyo.</li>
-      <li>Los alérgenos de cada plato, y un filtro para quitar los que alguien no puede comer.</li>
-      <li>Un QR listo para imprimir y poner en las mesas o en la barra.</li>
-      <li>Los platos y los precios se cambian desde el móvil, y la carta se actualiza al momento.</li>
-      <li>Fotos de los platos y la recomendación de la casa, si el bar quiere.</li>
-    </ul>
-  </section>
-
-  <section class="cta">
-    <p class="eti">¿Una así para tu bar?</p>
-    <h2>Te la preparo con tus platos</h2>
-    <p>Escríbeme por WhatsApp o por correo y te cuento cómo sería la tuya. Sin compromiso. Si te ha llegado un correo mío, también puedes contestarme ahí.</p>
-    <div class="acc"><a class="btn btn-wa" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20carta%20del%20bar%20Sabores%20en%20la%20web%20de%20Monty%20y%20quiero%20una%20para%20mi%20negocio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.27-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>WhatsApp</a><a class="btn btn-mail" href="mailto:sergiomonterocarmona1@gmail.com?subject=Quiero%20una%20carta%20digital%20para%20mi%20negocio&amp;body=Hola%2C%20he%20visto%20la%20carta%20del%20bar%20Sabores%20en%20la%20web%20de%20Monty%20y%20quiero%20una%20para%20mi%20negocio.%0A%0AMi%20negocio%3A%20"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Correo</a></div>
-    <a class="vol2" href="carta-digital.html">Cómo funciona y preguntas →</a>
-    <a class="vol2" href="/#muestras">Ver más trabajos de Monty</a>
-  </section>
-</main>
-
-<footer><b>Monty</b> · Webs y cartas digitales para bares<p style="margin-top:12px;font-size:.85em;opacity:.85"><a href="/aviso-legal.html" style="color:inherit">Aviso legal y privacidad de Monty</a></p>
-</footer>
+<p><a href="https://donmonty.es/#carta">Ir a donmonty.es</a></p>
 </body>
 </html>

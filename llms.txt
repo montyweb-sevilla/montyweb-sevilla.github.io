@@ -20,7 +20,7 @@ Precios, en un solo pago y sin cuotas, con hasta 5 cambios incluidos durante el 
 
 ## Trabajo real
 
-- [Carta digital del bar Sabores](https://donmonty.es/carta-digital.html): carta con QR en cinco idiomas y con los alérgenos de cada plato.
+- [Carta digital del bar Sabores](https://donmonty.es/#carta): carta con QR en cinco idiomas y con los alérgenos de cada plato.
 
 ## Contacto
 
