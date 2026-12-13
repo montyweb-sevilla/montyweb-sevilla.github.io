@@ -1,6 +1,6 @@
 # Don Monty
 
-> Páginas web, cartas digitales con QR y fichas de Google para negocios de Sevilla y alrededores. Las hace Sergio, de La Algaba (Sevilla). Antes de que el negocio decida nada, le prepara gratis una muestra con su nombre.
+> Páginas web, cartas digitales con QR y fichas de Google para negocios de Sevilla y alrededores. Es Don Monty, en Sevilla. Antes de que el negocio decida nada, se le prepara gratis una muestra con su nombre.
 
 Todas las webs van hechas para el móvil. Llevan el horario al día (dicen si el local está abierto ahora) y botones para llamar, escribir por WhatsApp y ver cómo llegar. Para bares hay también carta digital con QR (en 5 idiomas y con alérgenos), la ficha de Google puesta a punto y tarjetas con el QR de la carta. Todas incluyen datos ordenados (schema.org), para que Google y los asistentes de IA lean la carta, el horario, la dirección y cómo contactar.
 
