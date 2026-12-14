@@ -334,7 +334,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
 </footer>
 
 <div class="barra" aria-label="Acciones rápidas"><div class="fila">
-  <a class="btn btn-2" href="#llamar" id="b-llamar">Llámanos</a>
+  <a class="btn btn-2" href="tel:+34954174339" aria-label="Llamar al 954 17 43 39">Llamar</a>
   <a class="btn btn-1" href="#grupo">Clase gratis</a>
   <a class="btn btn-2" href="#cursos">Precios</a>
 </div></div>
@@ -393,7 +393,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
   function aviso(t,m){document.getElementById("aviso-p").textContent=t;var pre=document.getElementById("aviso-msg");pre.hidden=!m;pre.textContent=m||"";if(dlg.showModal)dlg.showModal()}
   document.getElementById("aviso-ok").addEventListener("click",function(){dlg.close()});
   document.getElementById("g-enviar").addEventListener("click",function(){aviso("En la web real, este botón abre WhatsApp con la reserva ya escrita para la academia. Os contestan y listo:",msg())});
-  document.getElementById("b-llamar").addEventListener("click",function(e){e.preventDefault();aviso("En la web real, este botón llama directamente a la academia desde el móvil.")});
+  
 })();
 </script>
 

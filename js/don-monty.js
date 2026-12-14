@@ -13,6 +13,14 @@
     try { window.top.location.replace(window.self.location.href); } catch (e) {}
   }
   document.addEventListener('DOMContentLoaded', function () {
+    /* Ejemplos de otros negocios: van en un desplegable cerrado. Si se llega con #negocios
+       (la página vieja «otros negocios» redirige ahí), se abre solo. */
+    var abreNegocios = function () {
+      var n = document.getElementById('negocios');
+      if (n && location.hash === '#negocios' && 'open' in n) n.open = true;
+    };
+    abreNegocios();
+    window.addEventListener('hashchange', abreNegocios);
     var b = document.querySelector('.tema');
     if (b) {
       var pinta = function () {

@@ -174,7 +174,8 @@ dialog .in{padding:24px;display:grid;gap:12px}
 dialog h3{font-size:1.8rem}
 dialog pre{white-space:pre-wrap;font:inherit;background:#eaf3e2;color:#33461d;padding:12px 14px;border-radius:12px;margin:0}
 </style>
-<style>#estado,#horario{display:none!important}</style></head>
+<style>#estado,#horario{display:none!important}</style><style>/* barra con «Llamar» (14/12/2026) */.barra .fila{grid-template-columns:auto minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr)}</style>
+</head>
 <body>
 
 
@@ -296,6 +297,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf3e2;color:#33461d;pa
 </footer>
 
 <div class="barra" aria-label="Acciones rápidas"><div class="fila">
+  <a class="btn btn-2" href="tel:+34635122723" aria-label="Llamar al 635 12 27 23">Llamar</a>
   <a class="btn btn-2" href="#pan">El pan</a>
   <a class="btn btn-1" href="#tartas">Tu tarta</a>
   <a class="btn btn-2" href="#donde">Vente</a>
