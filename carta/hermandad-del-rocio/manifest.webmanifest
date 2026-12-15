@@ -1,0 +1,55 @@
+{
+  "name": "Carta Hermandad del Rocío",
+  "short_name": "Carta Hermandad",
+  "description": "Panel de la carta del Hermandad del Rocío: platos, precios, alérgenos y traducciones.",
+  "lang": "es",
+  "id": "/carta/hermandad-del-rocio/menu/admin/",
+  "start_url": "/carta/hermandad-del-rocio/menu/admin/",
+  "scope": "/carta/hermandad-del-rocio/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e2219",
+  "theme_color": "#0e2219",
+  "icons": [
+    {
+      "src": "/carta/hermandad-del-rocio/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/carta/hermandad-del-rocio/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/carta/hermandad-del-rocio/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Ver carta",
+      "url": "/carta/hermandad-del-rocio/menu/tapas/",
+      "icons": [
+        {
+          "src": "/carta/hermandad-del-rocio/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Medias raciones",
+      "url": "/carta/hermandad-del-rocio/menu/medias/",
+      "icons": [
+        {
+          "src": "/carta/hermandad-del-rocio/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
