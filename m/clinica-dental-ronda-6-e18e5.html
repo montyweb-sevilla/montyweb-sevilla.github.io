@@ -139,7 +139,7 @@ section{padding-block:64px}
 .form{background:var(--blanco);border:1px solid var(--linea);border-radius:20px;padding:24px;display:grid;gap:20px}
 .paso h3{font-family:var(--texto);font-weight:800;font-size:.95rem;display:flex;gap:10px;align-items:center;margin-bottom:10px}
 .paso h3 span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--tinta);color:#fff;font-size:.8rem}
-.paso select,.paso input{width:100%;font:inherit;padding:11px 12px;border:1px solid #c9d8d4;border-radius:10px;background:#fff;color:var(--tinta)}
+.paso select,.paso input{width:100%;font:inherit;font-size:max(16px,1em);padding:11px 12px;border:1px solid #c9d8d4;border-radius:10px;background:#fff;color:var(--tinta)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{font:600 .9rem var(--texto);padding:9px 12px;border-radius:10px;border:1px solid #c9d8d4;background:#fff;color:var(--tinta);cursor:pointer;min-width:64px}
 .chips button span{display:block;font-size:.72rem;font-weight:500;color:var(--gris)}
@@ -307,7 +307,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
           </div>
           <div class="paso"><h3><span>2</span>¿Qué día?</h3><div class="chips" id="c-dias"></div></div>
           <div class="paso"><h3><span>3</span>¿A qué hora?</h3><div class="chips" id="c-horas"></div><p class="nota" style="margin-top:8px">Huecos de ejemplo. En la web real se ven los libres de verdad.</p></div>
-          <div class="paso"><h3><span>4</span>Tu nombre</h3><input id="c-nombre" type="text" placeholder="Nombre y apellido" autocomplete="name"></div>
+          <div class="paso"><h3 id="t-c-nombre"><span>4</span>Tu nombre</h3><input id="c-nombre" aria-labelledby="t-c-nombre" type="text" placeholder="Nombre y apellido" autocomplete="name"></div>
           <div class="resumen" aria-live="polite"><b>Te enviamos esto por WhatsApp</b><span id="c-resumen"></span></div>
           <button class="btn btn-1" type="button" id="c-enviar">Mándanos tu cita por WhatsApp</button>
         </div>

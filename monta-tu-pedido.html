@@ -89,7 +89,7 @@ h1{font-family:var(--rotulo);font-weight:800;font-size:2rem;line-height:1;margin
 .total{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 4px;font-family:var(--rotulo);font-weight:800;font-size:1.5rem}
 .campos{display:grid;gap:10px;margin-top:12px}
 .campos label{font-size:.85rem;font-weight:600;display:grid;gap:4px}
-.campos input,.campos select,.campos textarea{width:100%;min-width:0;font:inherit;padding:11px 12px;border-radius:12px;border:2px solid var(--linea);background:#fff;color:var(--tinta)}
+.campos input,.campos select,.campos textarea{width:100%;min-width:0;font:inherit;font-size:max(16px,1em);padding:11px 12px;border-radius:12px;border:2px solid var(--linea);background:#fff;color:var(--tinta)}
 .campos textarea{min-height:64px;resize:vertical}
 .dos{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 @media (min-width:520px){.dos{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
@@ -123,6 +123,7 @@ dialog::backdrop{background:#2b1d1299}
 footer{margin:22px 0 10px;font-size:.82rem;color:var(--tinta-2);text-align:center}
 footer a{color:var(--tostado-2);font-weight:600}
 @media (min-width:700px){h1{font-size:2.5rem}.plato svg{width:60%}}
+/* toques de 48 px en el móvil (reglas de móvil, 15/12/2026) */.seg button{min-height:48px;font-size:1rem}.btn{min-height:48px}footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 </style>
 </head>
 <body>

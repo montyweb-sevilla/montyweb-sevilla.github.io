@@ -132,7 +132,7 @@ section{padding-block:64px}
 .reservas .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px}
 form.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:26px;border:1px solid var(--linea);border-radius:6px}
 form.res label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.92rem}
-form.res input,form.res select{font:inherit;font-weight:400;padding:11px 12px;border:1px solid #c9d2e0;border-radius:6px;background:#fff;color:var(--tinta);min-width:0}
+form.res input,form.res select{font:inherit;font-size:max(16px,1em);font-weight:400;padding:11px 12px;border:1px solid #c9d2e0;border-radius:6px;background:#fff;color:var(--tinta);min-width:0}
 form.res .ancho{grid-column:1/-1}
 .vista{grid-column:1/-1;padding:14px 16px;border-radius:6px;background:#e9f7ee;color:#1d5134;font-size:.95rem;white-space:pre-line}
 .vista b{display:block;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
@@ -391,7 +391,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
     var dias={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
     return {dia:dias[o.weekday], min:(+o.hour%24)*60+(+o.minute)};
   }
-  function aMin(t){var a=t.split(":");var m=+a[0]*60+(+a[1]);return m===0?1440:m}
+  function aMin(t,cierre){var a=t.split(":");var m=+a[0]*60+(+a[1]);return (m===0||(cierre&&m<300))?m+1440:m}
   var ahora = ahoraMadrid();
   // tabla
   var tb = document.querySelector("#horario tbody");tb.innerHTML="";
@@ -404,7 +404,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
   // estado
   var est=document.getElementById("estado"), txt=est.querySelector("span");
   var tramos=HORARIO[ahora.dia], abierto=null;
-  tramos.forEach(function(r){var a=r.split("-");if(ahora.min>=aMin(a[0])&&ahora.min<aMin(a[1]))abierto=a[1]});
+  tramos.forEach(function(r){var a=r.split("-");if(ahora.min>=aMin(a[0])&&ahora.min<aMin(a[1],true))abierto=a[1]});if(!abierto)(HORARIO[(ahora.dia+6)%7]||[]).forEach(function(r){var a=r.split("-"),c=aMin(a[1],true);if(c>1440&&ahora.min+1440<c)abierto=a[1]});
   if(abierto){ txt.textContent="Abierto ahora · cerramos a las "+(abierto==="00:00"?"12 de la noche":abierto); }
   else {
     est.classList.add("cerrado");

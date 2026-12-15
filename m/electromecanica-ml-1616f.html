@@ -112,7 +112,7 @@ section{padding-block:64px}
 .form{border:1px solid var(--linea);border-radius:12px;padding:24px;display:grid;gap:20px;background:var(--hueso)}
 .paso h3{font-family:var(--texto);text-transform:none;font-weight:700;font-size:.98rem;display:flex;gap:10px;align-items:center;margin-bottom:10px;letter-spacing:0}
 .paso h3 span{display:grid;place-items:center;width:26px;height:26px;border-radius:6px;background:var(--asfalto);color:#fff;font-size:.8rem}
-.paso input,.paso textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #c8c5bc;border-radius:8px;background:#fff;color:var(--asfalto)}
+.paso input,.paso textarea{width:100%;font:inherit;font-size:max(16px,1em);padding:11px 12px;border:1px solid #c8c5bc;border-radius:8px;background:#fff;color:var(--asfalto)}
 .paso textarea{min-height:80px;resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{font:600 .92rem var(--texto);padding:9px 13px;border-radius:8px;border:1px solid #c8c5bc;background:#fff;color:var(--asfalto);cursor:pointer}
@@ -133,7 +133,7 @@ section{padding-block:64px}
 .itv .caja-itv{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;padding:30px;border-radius:14px;background:var(--asfalto);color:#fff;position:relative;overflow:hidden}
 .itv .caja-itv::before{content:"ITV";position:absolute;right:-10px;top:-30px;font-family:var(--display);font-weight:800;font-size:12rem;color:rgba(255,255,255,.04);line-height:1}
 .itv label{display:grid;gap:6px;font-weight:700}
-.itv input{font:inherit;padding:11px 12px;border-radius:8px;border:0;background:#fff;color:var(--asfalto);max-width:260px}
+.itv input{font:inherit;font-size:max(16px,1em);padding:11px 12px;border-radius:8px;border:0;background:#fff;color:var(--asfalto);max-width:260px}
 .res-itv{position:relative}
 .res-itv .grande{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,5vw,3.2rem);text-transform:uppercase;color:var(--naranja);line-height:1}
 .res-itv p{color:#c3c8ce;margin-top:8px}
@@ -250,11 +250,11 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
         <p class="eti">Pedir presupuesto</p>
         <h2 style="font-size:clamp(2.3rem,5vw,3.5rem);margin:6px 0 18px">Cuéntanos qué le pasa</h2>
         <div class="form">
-          <div class="paso"><h3><span>1</span>Tu coche</h3><input id="p-coche" type="text" placeholder="Marca, modelo y año" autocomplete="off"></div>
+          <div class="paso"><h3 id="t-p-coche"><span>1</span>Tu coche</h3><input id="p-coche" aria-labelledby="t-p-coche" type="text" placeholder="Marca, modelo y año" autocomplete="off"></div>
           <div class="paso"><h3><span>2</span>¿Qué necesitas?</h3><div class="chips" id="p-que" role="group" aria-label="Qué necesitas"></div></div>
-          <div class="paso"><h3><span>3</span>Algo más que debamos saber</h3><textarea id="p-detalle" placeholder="Ej.: hace un ruido al frenar desde hace una semana"></textarea></div>
+          <div class="paso"><h3 id="t-p-detalle"><span>3</span>Algo más que debamos saber</h3><textarea id="p-detalle" aria-labelledby="t-p-detalle" placeholder="Ej.: hace un ruido al frenar desde hace una semana"></textarea></div>
           <div class="paso"><h3><span>4</span>¿Cuándo te viene bien traerlo?</h3><div class="chips" id="p-dias"></div></div>
-          <div class="paso"><h3><span>5</span>Tu nombre</h3><input id="p-nombre" type="text" placeholder="Nombre" autocomplete="name"></div>
+          <div class="paso"><h3 id="t-p-nombre"><span>5</span>Tu nombre</h3><input id="p-nombre" aria-labelledby="t-p-nombre" type="text" placeholder="Nombre" autocomplete="name"></div>
           <div class="resumen" aria-live="polite"><b>Nos llega esto por WhatsApp</b><span id="p-resumen"></span></div>
           <button class="btn btn-1" type="button" id="p-enviar">Dime cuánto por WhatsApp</button>
         </div>
