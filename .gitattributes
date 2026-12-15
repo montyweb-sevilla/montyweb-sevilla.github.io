@@ -1,0 +1,3 @@
+# La carta del Hermandad del Rocío son archivos de Next ya compilados: se publican tal cual, sin cambiar los saltos de línea
+# (los .txt de Next llevan longitudes en bytes y un \r de más los rompería).
+carta/hermandad-del-rocio/** -text
