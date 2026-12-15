@@ -54,7 +54,7 @@
       orientativos: 'Alérgenos orientativos, sacados de nuestra carta de papel. Confírmalos con nosotros antes de pedir.',
       alergia: '¿Tienes alguna alergia o intolerancia? Avísanos y te ayudamos.', iva: 'Precios con IVA incluido',
       llamar: 'Llamar', whatsapp: 'WhatsApp', reservar: 'Reserva tu mesa', comoLlegar: 'Cómo llegar',
-      recomendado: 'Recomendación de la casa', firma: 'Carta digital · Don Monty', cerrar: 'Cerrar', secciones: 'Secciones de la carta',
+      recomendado: 'Recomendación de la casa', firma: 'Carta digital · Monty', cerrar: 'Cerrar', secciones: 'Secciones de la carta',
       whatsTexto: 'Hola, quería reservar una mesa en Antica Roma.', alergenosDe: 'Alérgenos',
     },
     en: {
@@ -70,7 +70,7 @@
       orientativos: 'Allergens are a guide only, taken from our printed menu. Please check with us before ordering.',
       alergia: 'Any allergies or intolerances? Let us know and we will help.', iva: 'Prices include VAT',
       llamar: 'Call', whatsapp: 'WhatsApp', reservar: 'Book a table', comoLlegar: 'Directions',
-      recomendado: 'House recommendations', firma: 'Digital menu · Don Monty', cerrar: 'Close', secciones: 'Menu sections',
+      recomendado: 'House recommendations', firma: 'Digital menu · Monty', cerrar: 'Close', secciones: 'Menu sections',
       whatsTexto: 'Hello, I would like to book a table at Antica Roma.', alergenosDe: 'Allergens',
     },
     de: {
@@ -86,7 +86,7 @@
       orientativos: 'Allergenangaben nur zur Orientierung, aus unserer gedruckten Karte. Bitte fragen Sie uns vor der Bestellung.',
       alergia: 'Allergien oder Unverträglichkeiten? Sagen Sie uns Bescheid, wir helfen gern.', iva: 'Preise inkl. MwSt.',
       llamar: 'Anrufen', whatsapp: 'WhatsApp', reservar: 'Tisch reservieren', comoLlegar: 'Anfahrt',
-      recomendado: 'Empfehlungen des Hauses', firma: 'Digitale Speisekarte · Don Monty', cerrar: 'Schließen', secciones: 'Bereiche der Karte',
+      recomendado: 'Empfehlungen des Hauses', firma: 'Digitale Speisekarte · Monty', cerrar: 'Schließen', secciones: 'Bereiche der Karte',
       whatsTexto: 'Hallo, ich möchte gern einen Tisch im Antica Roma reservieren.', alergenosDe: 'Allergene',
     },
     pt: {
@@ -102,7 +102,7 @@
       orientativos: 'Alergénios indicativos, tirados da nossa carta impressa. Confirme connosco antes de pedir.',
       alergia: 'Tem alguma alergia ou intolerância? Avise-nos e ajudamos.', iva: 'Preços com IVA incluído',
       llamar: 'Ligar', whatsapp: 'WhatsApp', reservar: 'Reserve a sua mesa', comoLlegar: 'Como chegar',
-      recomendado: 'Sugestões da casa', firma: 'Carta digital · Don Monty', cerrar: 'Fechar', secciones: 'Secções da carta',
+      recomendado: 'Sugestões da casa', firma: 'Carta digital · Monty', cerrar: 'Fechar', secciones: 'Secções da carta',
       whatsTexto: 'Olá, gostaria de reservar uma mesa no Antica Roma.', alergenosDe: 'Alergénios',
     },
     fr: {
@@ -118,7 +118,7 @@
       orientativos: 'Allergènes donnés à titre indicatif, repris de notre carte imprimée. Vérifiez avec nous avant de commander.',
       alergia: 'Une allergie ou une intolérance ? Prévenez-nous, nous vous aiderons.', iva: 'Prix TTC',
       llamar: 'Appeler', whatsapp: 'WhatsApp', reservar: 'Réservez votre table', comoLlegar: 'Itinéraire',
-      recomendado: 'Suggestions de la maison', firma: 'Carte digitale · Don Monty', cerrar: 'Fermer', secciones: 'Rubriques de la carte',
+      recomendado: 'Suggestions de la maison', firma: 'Carte digitale · Monty', cerrar: 'Fermer', secciones: 'Rubriques de la carte',
       whatsTexto: "Bonjour, je voudrais réserver une table à l'Antica Roma.", alergenosDe: 'Allergènes',
     },
   };
