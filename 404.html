@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Esta página no existe · Don Monty</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/img/marca/icono-192.png">
+<style>
+@font-face{font-family:"Space Grotesk";src:url(/fonts/space-grotesk.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Space Mono";src:url(/fonts/space-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--noche:#0E1B2B;--fondo:#09141F;--superficie:#1A2F48;--texto:#EEF3F0;--apagado:#AAB8C4;--menta:#3DDC97;--verde:#0F8A5F}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(120% 80% at 50% 0%,var(--noche) 0%,var(--fondo) 70%);color:var(--texto);font:400 1.0625rem/1.6 "Space Grotesk",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;min-height:100dvh;padding:2rem 1.25rem}
+main{width:100%;max-width:26rem;text-align:center}
+.logo{display:block;width:13rem;max-width:70%;height:auto;margin:0 auto 2.5rem}
+.codigo{font-family:"Space Mono",ui-monospace,monospace;font-size:1rem;color:var(--menta);margin:0 0 .5rem}
+h1{font-size:1.875rem;line-height:1.2;font-weight:700;margin:0 0 .75rem}
+p{margin:0 0 2rem;color:var(--apagado)}
+.botones{display:flex;flex-direction:column;gap:.75rem}
+a.boton{display:flex;align-items:center;justify-content:center;min-height:52px;padding:.75rem 1.25rem;border-radius:14px;font-weight:600;font-size:1.0625rem;text-decoration:none}
+a.principal{background:var(--menta);color:var(--noche)}
+a.secundario{background:var(--superficie);color:var(--texto);border:1px solid rgba(238,243,240,.12)}
+a.boton:focus-visible{outline:3px solid var(--texto);outline-offset:3px}
+a.boton[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+  <a href="/" aria-label="Don Monty, ir a la portada"><img class="logo" src="/img/marca/don-monty-horizontal-oscuro-sin-lema.png" width="654" height="160" alt="Don Monty"></a>
+  <p class="codigo">Error 404</p>
+  <h1>Esta página no existe</h1>
+  <p>Puede que el enlace esté mal escrito o que la página ya no esté. Desde aquí puedes volver o escribirnos.</p>
+  <div class="botones">
+    <a class="boton principal" id="volver-carta" href="/" hidden>Volver a la carta</a>
+    <a class="boton principal" id="portada" href="/">Ir a la portada</a>
+    <a class="boton secundario" href="https://wa.me/34655350443?text=Hola%2C%20he%20llegado%20a%20una%20p%C3%A1gina%20de%20Don%20Monty%20que%20no%20existe.">Escribir por WhatsApp</a>
+  </div>
+</main>
+<script>
+// Si el enlace roto es de una carta (/carta/<bar>/...), el primer botón lleva a esa carta.
+(function () {
+  var m = location.pathname.match(/^\/carta\/([a-z0-9-]+)\//);
+  if (!m) return;
+  var carta = document.getElementById('volver-carta');
+  carta.href = '/carta/' + m[1] + '/';
+  carta.hidden = false;
+  var portada = document.getElementById('portada');
+  portada.className = 'boton secundario';
+})();
+</script>
+</body>
+</html>
