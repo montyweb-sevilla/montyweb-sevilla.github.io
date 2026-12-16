@@ -2,7 +2,7 @@
    - Páginas: primero la red (para ver siempre lo último) y, sin conexión, la última copia guardada.
    - Archivos de la web (_next/static, iconos, alérgenos, fuentes): se guardan y se sirven al instante.
    - Firestore no se toca: los datos en vivo siguen llegando como siempre. */
-const VERSION = 'hermandad-v3'
+const VERSION = 'hermandad-v4' // v4 (16/12/2026): iconos nuevos con el escudo; los PNG se sirven de la caché, así que hay que cambiarla
 // La carta vive en donmonty.es/carta/hermandad-del-rocio/ (lib/basePath.ts)
 const BASE = '/carta/hermandad-del-rocio'
 const PAGES = ['/', '/menu/admin/', '/menu/tapas/', '/menu/medias/', '/menu/alergenos/'].map((p) => BASE + p)

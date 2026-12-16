@@ -1,5 +1,5 @@
-:HL["/carta/hermandad-del-rocio/_next/static/chunks/3hdomkalp0boj.css","style"]
+:HL["/carta/hermandad-del-rocio/_next/static/chunks/0-r2u5lwpa9ma.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"type","t":"d","k":"tapas","s":["admin"]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"menu","h":262240,"c":"$Q2"}]]
-0:{"b":"A6DJtfKVgeb4d78aT7f-W","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"BbtUKal_uv5skeYby-QDS","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
