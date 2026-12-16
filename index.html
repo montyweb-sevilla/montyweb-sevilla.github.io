@@ -276,6 +276,16 @@ footer b{color:var(--texto)}
 .otros-neg .ejs{margin:0 0 20px}
 @media (min-width:700px){.cli{grid-template-columns:1fr 1fr}}
 @media (min-width:901px){.serv.solo{grid-template-columns:1fr}}
+/* Tarjetas con QR impresas en 3D, con fotos (16/12/2026) */
+.tarjetas{margin-top:28px}
+.tarjetas h4{font:700 1.2rem/1.25 var(--g);letter-spacing:-.01em;margin:0}
+.serv .tarjetas>p{margin-top:6px}
+.tj-fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;max-width:780px}
+.tj-fotos figure{margin:0;min-width:0}
+.tj-fotos img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--linea);background:var(--fondo-2)}
+.tj-fotos figcaption{font-size:1rem;line-height:1.35;color:var(--apagado);margin-top:6px}
+.tj-fotos .ancha{grid-column:1/-1}
+@media (min-width:901px){.tj-fotos{grid-template-columns:1fr 1fr 1.7fr;align-items:start}.tj-fotos .ancha{grid-column:auto}}
 .final .otras a,.final .riesgo a,footer a{display:inline-flex;align-items:center;min-height:44px}
 </style>
 </head>
@@ -346,6 +356,15 @@ footer b{color:var(--texto)}
         <h3>Cartas digitales con QR</h3>
         <p>El cliente escanea el QR de la mesa y lee tu carta en su móvil, en su idioma.</p>
         <ul><li>Cambias precios y quitas lo que se acaba desde tu móvil.</li><li>En 5 idiomas y con los alérgenos de cada plato.</li><li>Si cambias la carta, el QR sigue valiendo: no hay que volver a imprimirlo.</li><li>Un botón para pedir reseñas en Google a todos tus clientes.</li><li>Pasas tu carta y solo te queda poner el QR en las mesas.</li></ul>
+        <div class="tarjetas">
+          <h4>El QR, en tarjetas para tus mesas</h4>
+          <p>Tarjetas negras impresas en 3D: por delante, el QR de tu carta; por detrás, tu logo o el nombre del bar. Y una cajita para tenerlas en la barra.</p>
+          <div class="tj-fotos">
+            <figure><img src="img/tarjetas-sabores-logo.webp" width="480" height="640" alt="Cajita negra con tarjetas del bar Sabores y una tarjeta suelta con su logo, sobre una mesa de madera" loading="lazy" decoding="async"><figcaption>Las del bar Sabores, con su cajita.</figcaption></figure>
+            <figure><img src="img/tarjetas-sabores-qr.webp" width="480" height="640" alt="La cara de la tarjeta con el QR de la carta, dentro de la cajita" loading="lazy" decoding="async"><figcaption>La otra cara, con el QR de su carta.</figcaption></figure>
+            <figure class="ancha"><img src="img/tarjeta-qr-3d.webp" width="800" height="491" alt="Dibujo en 3D de la cajita y de una tarjeta con el QR y el texto «La carta, escanea el QR»" loading="lazy" decoding="async"><figcaption>Así es la tarjeta con el QR («La carta, escanea el QR»). Es un dibujo en 3D.</figcaption></figure>
+          </div>
+        </div>
         <p class="mas"><a class="enl" href="#clientes">Ver las cartas de los clientes</a></p>
       </div>
     </article>
