@@ -20,7 +20,6 @@ Precios, en un solo pago y sin cuotas, con hasta 5 cambios incluidos durante el 
 
 ## Trabajo real
 
-- [Carta digital del bar Hermandad del Rocío](https://donmonty.es/carta/hermandad-del-rocio/), en La Algaba: carta con QR en cinco idiomas, con precios de tapa y media ración, horario y aviso de celebraciones.
 - [Carta digital del bar Sabores](https://cartabarsabores.vercel.app), en La Algaba: carta con QR en cinco idiomas y con los alérgenos de cada plato.
 
 ## Contacto
