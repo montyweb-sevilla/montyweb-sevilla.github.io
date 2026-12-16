@@ -1,4 +1,4 @@
-:HL["/carta/hermandad-del-rocio/_next/static/chunks/17zs-gjcfbr4c.css","style"]
+:HL["/carta/hermandad-del-rocio/_next/static/chunks/3lhdc4br4hgdt.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"kf01Bwpb7ovvuB7zvFJ_U","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"wpQChWvcXLkUZRHU5w6Gz","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
