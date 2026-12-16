@@ -117,7 +117,7 @@
       <section class="caja"><h2>Prendas</h2>
         ${p.lineas.map((l) => `<div class="linea" style="grid-template-columns:64px 1fr"><img src="${img(l.foto, 160)}" alt="" style="width:64px"><div><div class="t">${esc(l.t)}</div><div class="v">${esc(l.var)} · ${l.n} ud. · ${eur(l.p * l.n)}</div></div></div>`).join('')}
         <div class="totales"><div><span>Envío</span><span>${p.entrega === 'envio' ? eur(p.envio) : 'Recogida'}</span></div><div class="grande"><span>Total</span><span>${eur(p.total)}</span></div></div>
-        <p style="margin:0">${esc(LB.METODOS[p.metodo])} · <b>${p.pagado ? 'Pagado' : p.metodo === 'tienda' ? 'Se cobra al recoger' : p.metodo === 'transferencia' ? 'Falta la transferencia' : 'Sin pagar'}</b></p>
+        <p style="margin:0">${esc(LB.METODOS[p.metodo])} · <b>${p.pagado ? 'Pagado' : p.metodo === 'tienda' ? 'Se cobra al recoger' : p.metodo === 'transferencia' ? 'Falta la transferencia' : 'Sin pagar'}</b>${p.pagado && p.pago && p.pago.via ? `<br><span style="color:var(--suave)">Lo confirma el banco: ${esc(p.pago.via)}${p.pago.autorizacion ? ` · autorización ${esc(p.pago.autorizacion)}` : ''}</span>` : ''}</p>
       </section>
       <section class="caja"><h2>Clienta</h2><p style="margin:0 0 6px"><b>${esc(p.cliente.nombre)}</b><br>${esc(p.cliente.telefono)} · ${esc(p.cliente.email)}</p>
         ${d ? `<p style="margin:0 0 10px"><b>Enviar a:</b> ${esc(d.calle)}, ${esc(d.cp)} ${esc(d.ciudad)} (${esc(d.provincia)})</p>` : '<p style="margin:0 0 10px"><b>Recoge en la tienda.</b></p>'}
@@ -321,11 +321,11 @@
         <label class="campo"><span>Plazo que se le dice a la clienta</span><input name="plazoEnvio" value="${esc(a.plazoEnvio)}"></label>
         <label class="interruptor"><span>Recogida gratis en la tienda</span><input type="checkbox" name="recogida" ${a.recogida ? 'checked' : ''}></label></section>
       <section class="caja"><h2>Formas de pago</h2>
-        ${sw('tarjeta', 'Tarjeta, Apple Pay y Google Pay', 'Con la pasarela del banco o de Stripe')}
-        ${sw('bizum', 'Bizum', 'Con la pasarela del banco o de Stripe')}
-        ${sw('paypal', 'PayPal')}
-        ${sw('transferencia', 'Transferencia')}
-        ${sw('tienda', 'Pagar en la tienda al recoger')}
+        ${sw('tarjeta', 'Tarjeta', 'Con el TPV virtual de tu banco (Redsys)')}
+        ${sw('bizum', 'Bizum', 'También con el TPV virtual de tu banco (en la muestra, simulado)')}
+        ${sw('paypal', 'PayPal', 'La que más cobra por venta')}
+        ${sw('transferencia', 'Transferencia', 'Sin comisión')}
+        ${sw('tienda', 'Pagar en la tienda al recoger', 'Sin comisión')}
         <label class="campo" style="margin-top:12px"><span>Cuenta para las transferencias</span><input name="iban" value="${esc(a.iban)}"></label></section>
       <section class="caja"><h2>Datos de la tienda</h2>
         <label class="campo"><span>Correo donde te llegan los pedidos</span><input name="correo" type="email" value="${esc(a.tienda.correo)}"></label>

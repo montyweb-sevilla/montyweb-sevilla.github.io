@@ -276,7 +276,7 @@
     const metodos = Object.keys(LB.METODOS).filter((m) => a.pagos[m] && (m !== 'tienda' || pago.entrega === 'recogida'))
     if (pago.metodo && !metodos.includes(pago.metodo)) pago.metodo = ''
     const det = {
-      tarjeta: 'Visa, Mastercard y Maestro, al momento',
+      tarjeta: 'Visa, Mastercard y Maestro, en la página segura de tu banco',
       bizum: 'Con tu móvil, al momento',
       paypal: 'Con tu cuenta de PayPal',
       transferencia: 'Preparamos el pedido cuando llegue',
@@ -357,16 +357,55 @@
     }
   }
 
-  /* ── pasarela de prueba (en la de verdad, aquí se abre la página segura del banco o de Stripe) ── */
+  /* ── pago con tarjeta en la página del banco (Redsys, modo de prueba) ── */
+  function pagoBanco(p) {
+    const t = window.LBRedsys.TARJETA_PRUEBA
+    return `<div class="muestra"><b>Muestra</b> · pago con el banco en modo de prueba: no se cobra nada</div>
+      <div class="pasarela" role="main"><div class="arriba"><small>Pago seguro con tu banco</small>La Boutique · Pedido ${p.num}</div>
+      <div class="cuerpo"><div>Importe</div><div class="importe">${eur(p.total)}</div>
+        <div style="margin-bottom:12px">Forma de pago: <b>${esc(LB.METODOS[p.metodo])}</b></div>
+        <p style="margin:0 0 12px">Se abre la página de pago de Redsys, el sistema de los bancos españoles, en su modo de prueba.</p>
+        <div class="aviso">Usa la tarjeta de prueba de Redsys: <b style="white-space:nowrap">${t.numero}</b>, caduca <b>${t.caduca}</b>, código <b>${t.cvv}</b>. Después, en «Simulador de autenticación», elige «Autenticación con éxito». Una tarjeta de verdad no funciona aquí.</div>
+        <button class="btn negro" data-acc="banco-ir" data-id="${p.id}">Ir a pagar con el banco</button>
+        <button class="btn" data-acc="pago-ko" data-id="${p.id}">Volver sin pagar</button>
+      </div></div>`
+  }
+
+  /** Al volver de la página del banco: ?pago=ok|ko&pedido=P1001 (y la respuesta firmada de Redsys, si la manda). */
+  async function vueltaDelBanco() {
+    const q = new URLSearchParams(location.search)
+    const res = q.get('pago')
+    const id = q.get('pedido')
+    if (!res || !id) return
+    let ok = res === 'ok'
+    const info = { via: 'Redsys, modo de prueba' }
+    const mp = q.get('Ds_MerchantParameters')
+    const firma = q.get('Ds_Signature')
+    if (mp && firma && window.LBRedsys) {
+      const v = await window.LBRedsys.comprobarVuelta(mp, firma)
+      if (!v.ok || !v.datos) ok = false
+      else {
+        const r = parseInt(v.datos.Ds_Response, 10)
+        ok = r >= 0 && r <= 99
+        if (v.datos.Ds_AuthorisationCode && v.datos.Ds_AuthorisationCode.trim()) info.autorizacion = v.datos.Ds_AuthorisationCode.trim()
+      }
+    }
+    if (LB.pedido(id)) LB.resultadoPago(id, ok, info)
+    history.replaceState(null, '', location.pathname + '#/pedido/' + encodeURIComponent(id))
+    rutaAnterior = location.hash
+  }
+
+  /* ── pasarela simulada para Bizum y PayPal (Redsys no publica un Bizum de pruebas) ── */
   function pasarela(id) {
     const p = LB.pedido(id)
     if (!p) return `${cabecera(false)}<main><div class="vacio"><p>No encuentro ese pedido.</p></div></main>`
     if (p.estado !== 'esperando_pago') { setTimeout(() => ir('/pedido/' + id)); return '' }
+    if (p.metodo === 'tarjeta' && window.LBRedsys) return pagoBanco(p)
     return `<div class="muestra"><b>Pasarela de prueba</b> · en la de verdad, la del banco</div>
       <div class="pasarela" role="main"><div class="arriba"><small>Pago seguro · modo de prueba</small>La Boutique · Pedido ${p.num}</div>
       <div class="cuerpo"><div>Importe</div><div class="importe">${eur(p.total)}</div>
         <div style="margin-bottom:12px">Forma de pago: <b>${esc(LB.METODOS[p.metodo])}</b></div>
-        <div class="aviso">Esto es una prueba: no se pide ninguna tarjeta y no se cobra nada. En la tienda de verdad, la clienta paga aquí con su tarjeta, Bizum o PayPal, y el banco avisa a la tienda.</div>
+        <div class="aviso">Esto es una prueba: no se pide nada y no se cobra nada. ${p.metodo === 'bizum' ? 'En la tienda de verdad, aquí se abre la pantalla de Bizum del banco y la clienta lo acepta en su móvil.' : 'En la tienda de verdad, aquí se abre la ventana de PayPal y la clienta entra con su cuenta.'}</div>
         <button class="btn negro" data-acc="pago-ok" data-id="${p.id}">Simular pago correcto</button>
         <button class="btn" data-acc="pago-ko" data-id="${p.id}">Simular pago rechazado</button>
       </div></div>`
@@ -490,6 +529,14 @@
     if (acc === 'a-pagar') ir('/pagar')
     if (acc === 'confirmar') confirmar()
     if (acc === 'pago-ok' || acc === 'pago-ko') { LB.resultadoPago(el.dataset.id, acc === 'pago-ok'); ir('/pedido/' + el.dataset.id) }
+    if (acc === 'banco-ir') {
+      const p = LB.pedido(el.dataset.id)
+      if (p && p.estado === 'esperando_pago') {
+        el.disabled = true
+        el.textContent = 'Abriendo la página del banco…'
+        window.LBRedsys.pagar(p, p.metodo, window.LBRedsys.ordenRedsys(p.num)).catch(() => { el.disabled = false; el.textContent = 'Ir a pagar con el banco' })
+      }
+    }
     if (acc === 'reintentar') {
       const p = LB.pedido(el.dataset.id)
       p.lineas.forEach((l) => LB.anadir(l.h, l.id, l.n))
@@ -532,5 +579,5 @@
   })
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && (hoja || menuAbierto)) { hoja = null; menuAbierto = false; pintar() } })
 
-  pintar()
+  vueltaDelBanco().then(pintar, pintar)
 })()

@@ -150,7 +150,7 @@
     cancelado: { t: 'Cancelado', c: 'rojo' },
   }
   const METODOS = {
-    tarjeta: 'Tarjeta, Apple Pay o Google Pay',
+    tarjeta: 'Tarjeta',
     bizum: 'Bizum',
     paypal: 'PayPal',
     transferencia: 'Transferencia',
@@ -198,10 +198,12 @@
     return p
   }
 
-  function resultadoPago(id, ok) {
+  /** info (opcional): lo que devuelve el banco, p. ej. { via: 'Redsys (pruebas)', autorizacion: '123456' }. */
+  function resultadoPago(id, ok, info) {
     const todos = pedidos()
     const p = todos.find((x) => x.id === id)
     if (!p || p.estado !== 'esperando_pago') return p
+    if (info) p.pago = info
     if (ok) {
       p.estado = 'por_preparar'
       p.pagado = true
