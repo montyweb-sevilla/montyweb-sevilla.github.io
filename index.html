@@ -6,14 +6,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Don Monty · Páginas web, cartas digitales y Google para tu negocio</title>
-<meta name="description" content="Páginas web, cartas digitales con QR y Google Maps para bares y negocios de Sevilla. Un solo pago, sin cuotas, y se paga al final. Muestra gratis con el nombre de tu negocio.">
+<title>Don Monty · Páginas web y Google Maps para tu negocio, en Sevilla</title>
+<meta name="description" content="Páginas web y Google Maps para peluquerías, talleres, fontaneros y reformas, clínicas, academias, tiendas y bares de Sevilla. Un solo pago, sin cuotas, y se paga al final. Muestra gratis con el nombre de tu negocio.">
 <link rel="canonical" href="https://donmonty.es/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/img/marca/icono-192.png">
 <link rel="apple-touch-icon" href="/img/marca/apple-touch-icon.png">
 <meta name="theme-color" content="#0E1B2B">
-<meta property="og:title" content="Don Monty · Páginas web, cartas digitales y Google para tu negocio">
+<meta property="og:title" content="Don Monty · Páginas web y Google Maps para tu negocio">
 <meta property="og:description" content="Un solo pago, sin cuotas, y una muestra gratis con el nombre de tu negocio antes de decidir nada.">
 <meta property="og:image" content="https://donmonty.es/img/marca/don-monty-compartir.jpg">
 <meta property="og:url" content="https://donmonty.es/">
@@ -287,6 +287,14 @@ footer b{color:var(--texto)}
 .tj-fotos .ancha{grid-column:1/-1}
 @media (min-width:901px){.tj-fotos{grid-template-columns:1fr 1fr 1.7fr;align-items:start}.tj-fotos .ancha{grid-column:auto}}
 .final .otras a,.final .riesgo a,footer a{display:inline-flex;align-items:center;min-height:44px}
+/* Para tu negocio (16/12/2026): un nicho por tarjeta, marcado con el nodo del logo, y su muestra */
+.nicho-lista{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
+.nicho-lista li{position:relative;padding:18px 18px 10px 46px;border-radius:16px;background:var(--superficie);border:1px solid var(--linea);min-width:0}
+.nicho-lista li::before{content:"";position:absolute;left:18px;top:25px;width:12px;height:12px;border-radius:3px;background:var(--nodo)}
+.nicho-lista h3{font-size:1.2rem;line-height:1.25;letter-spacing:-.01em}
+.nicho-lista p{color:var(--apagado);margin-top:6px;font-size:1rem}
+.otro-neg{margin-top:18px;font-size:1.05rem}
+@media (min-width:760px){.nicho-lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -295,7 +303,7 @@ footer b{color:var(--texto)}
 <header class="top">
   <div class="wrap">
     <a class="marca" href="#inicio" aria-label="Don Monty, inicio"><img src="/img/marca/don-monty-horizontal-oscuro-sin-lema.png" width="654" height="160" alt="Don Monty"></a>
-    <nav class="menu" aria-label="Secciones"><a href="#carta">Cartas</a><a href="#web">Webs</a><a href="#precios">Precios</a><a href="#contacto">Contacto</a></nav>
+    <nav class="menu" aria-label="Secciones"><a href="#negocios">Tu negocio</a><a href="#bares">Bares</a><a href="#precios">Precios</a><a href="#contacto">Contacto</a></nav>
     <button class="tema" type="button" aria-pressed="false"><svg class="luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg><span class="tema-txt">Modo noche</span></button>
   </div>
 </header>
@@ -304,11 +312,11 @@ footer b{color:var(--texto)}
 
 <section class="hero">
   <div class="wrap">
-    <h1>Páginas web, cartas digitales y Google Maps para tu negocio.</h1>
+    <h1>Páginas web y Google Maps para tu negocio.</h1>
     <ul class="rail" aria-label="Servicios">
-      <li class="principal"><a href="#web"><b>Páginas web</b><span>Con tu dominio (tu dirección propia, tipo tubar.es) y hecha para el móvil.</span></a></li>
-      <li><a href="#carta"><b>Cartas digitales con QR</b><span>El QR, el código que se escanea con el móvil, abre tu carta. Los cambios de precio te los hago en el día, sin coste.</span></a></li>
-      <li><a href="#google"><b>Google Maps</b><span>Que salgas bien en Google Maps, con tu horario y tus fotos.</span></a></li>
+      <li class="principal"><a href="#web"><b>Páginas web</b><span>Con tu dominio (tu dirección propia, tipo tunegocio.es) y hecha para el móvil.</span></a></li>
+      <li><a href="#google"><b>Google Maps</b><span>Que te encuentren cuando buscan cerca, con tu horario y tus fotos.</span></a></li>
+      <li><a href="#carta"><b>Cartas digitales con QR</b><span>Para bares y restaurantes. El QR, el código que se escanea con el móvil, abre tu carta.</span></a></li>
     </ul>
     <div class="resto">
       <p class="sub">Antes de pagar nada, te enseño una muestra con el nombre de tu negocio. La miras en el móvil y decides.</p>
@@ -317,6 +325,23 @@ footer b{color:var(--texto)}
         <p class="riesgo">Gratis y sin compromiso. Pagas solo si te gusta.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="sec nichos" id="negocios">
+  <div class="wrap">
+    <h2>Para tu negocio</h2>
+    <p class="lead">Cada negocio necesita algo distinto. Esto es lo que hago para cada uno, con una muestra para verla en el móvil.</p>
+    <ul class="nicho-lista">
+      <li><h3>Peluquerías, barberías y estética</h3><p>Tus servicios con su precio, fotos de tus trabajos y un botón para pedir cita por WhatsApp. En Google Maps, con tus fotos y tu horario.</p><a class="enl" href="estudio-nacar.html">Ver la muestra de una peluquería</a></li>
+      <li><h3>Talleres de coche y moto</h3><p>Precios «desde» a la vista y presupuesto por WhatsApp con una foto del coche. En Google Maps, con tus servicios y tu horario de verdad.</p><a class="enl" href="talleres-biela.html">Ver la muestra de un taller</a></li>
+      <li><h3>Fontaneros, electricistas y reformas</h3><p>Que salgas cuando alguien busca «fontanero cerca»: Google Maps al día, los pueblos donde trabajas, tus trabajos hechos y un botón para llamarte.</p><a class="enl" href="reformas-zocalo.html">Ver la muestra de una empresa de reformas</a></li>
+      <li><h3>Fisioterapia y consultas</h3><p>Tratamientos, quién atiende y precios, para que el paciente llegue confiado. La cita, por WhatsApp o por teléfono.</p><a class="enl" href="celosia-fisioterapia.html">Ver la muestra de una clínica</a></li>
+      <li><h3>Academias y autoescuelas</h3><p>Cursos, horarios y plazas libres, y la clase de prueba por WhatsApp. Es lo que miran los padres antes de matricular.</p><a class="enl" href="academia-candil.html">Ver la muestra de una academia</a></li>
+      <li><h3>Tiendas y floristerías</h3><p>Tus novedades en un catálogo sencillo, con un botón para preguntar por WhatsApp si queda tu talla o encargar un ramo.</p><a class="enl" href="boutique-albero.html">Ver la muestra de una tienda</a></li>
+      <li><h3>Bares y restaurantes</h3><p>Web, carta con QR en 5 idiomas y Google Maps, todo junto en el Pack Bar. Mira las cartas de nuestros clientes.</p><a class="enl" href="#clientes">Ver las cartas de los clientes</a></li>
+    </ul>
+    <p class="otro-neg">¿Tu negocio es otro? <a class="enl" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty.%20Tengo%20un%20negocio%20de%20" target="_blank" rel="noopener noreferrer">Dime cuál y te preparo una muestra</a></p>
   </div>
 </section>
 
@@ -344,17 +369,27 @@ footer b{color:var(--texto)}
       </div>
       <div class="txt">
         <h3>Páginas web</h3>
-        <p>Con tu propio dominio, como <b>tubar.es</b>. Hecha para el móvil, que es donde te buscan.</p>
-        <ul><li>Dice si estás abierto ahora, con tu horario de verdad.</li><li>Botones para llamarte, escribirte por WhatsApp o llegar hasta ti.</li><li>Tu carta, tus fotos y tus reseñas de Google.</li><li>Rápida aunque haya poca cobertura.</li></ul>
-        <p class="neg"><b>Y no solo para bares:</b> también peluquerías, talleres, tiendas, clínicas y más.</p>
+        <p>Con tu propio dominio, como <b>tunegocio.es</b>. Hecha para el móvil, que es donde te buscan.</p>
+        <ul><li>Dice si estás abierto ahora, con tu horario de verdad.</li><li>Botones para llamarte, escribirte por WhatsApp o llegar hasta ti.</li><li>Tus servicios o tu carta, tus fotos y tus reseñas de Google.</li><li>Rápida aunque haya poca cobertura.</li></ul>
+        <p class="neg"><b>Para cualquier negocio:</b> peluquerías, talleres, reformas, clínicas, academias, tiendas y bares.</p>
         <p class="mas"><a class="enl" href="#ejemplos">Ver ejemplos de webs</a></p>
       </div>
     </article>
 
+    <article class="serv" id="google">
+      <div class="media">
+        <div class="ficha" role="img" aria-label="Dibujo de ejemplo de un bar en Google Maps"><img src="img/ficha-foto.webp" width="720" height="360" alt="" loading="lazy"><div><b>Tu negocio</b><br>Bar de tapas · <span class="ab">Abierto</span> hasta las 0:00<span class="bt"><span>Cómo llegar</span><span>Llamar</span><span>Sitio web</span><span>Carta</span></span><small>Ejemplo: tu ficha lleva tus datos de verdad.</small></div></div>
+      </div>
+      <div class="txt">
+        <h3>Google Maps</h3>
+        <p>Cuando alguien busca un sitio cerca, lo primero que ve es Google Maps. Que salgas bien, con tu horario y tus fotos.</p>
+        <ul><li>Horario, fotos, servicios, web y categorías al día.</li><li>Tu perfil sigue siendo tuyo: solo me añades como administrador.</li></ul>
+      </div>
+    </article>
     <article class="serv solo" id="carta">
       <div class="txt">
         <h3>Cartas digitales con QR</h3>
-        <p>El cliente escanea el QR de la mesa y lee tu carta en su móvil, en su idioma.</p>
+        <p>Para bares y restaurantes. El cliente escanea el QR de la mesa y lee tu carta en su móvil, en su idioma.</p>
         <ul><li>Cambias precios y quitas lo que se acaba desde tu móvil.</li><li>En 5 idiomas y con los alérgenos de cada plato.</li><li>Si cambias la carta, el QR sigue valiendo: no hay que volver a imprimirlo.</li><li>Un botón para pedir reseñas en Google a todos tus clientes.</li><li>Pasas tu carta y solo te queda poner el QR en las mesas.</li></ul>
         <div class="tarjetas">
           <h4>El QR, en tarjetas para tus mesas</h4>
@@ -369,16 +404,6 @@ footer b{color:var(--texto)}
       </div>
     </article>
 
-    <article class="serv" id="google">
-      <div class="media">
-        <div class="ficha" role="img" aria-label="Dibujo de ejemplo de un bar en Google Maps"><img src="img/ficha-foto.webp" width="720" height="360" alt="" loading="lazy"><div><b>Tu negocio</b><br>Bar de tapas · <span class="ab">Abierto</span> hasta las 0:00<span class="bt"><span>Cómo llegar</span><span>Llamar</span><span>Sitio web</span><span>Carta</span></span><small>Ejemplo: tu ficha lleva tus datos de verdad.</small></div></div>
-      </div>
-      <div class="txt">
-        <h3>Google Maps</h3>
-        <p>Cuando alguien busca un sitio cerca, lo primero que ve es Google Maps. Que salgas bien, con tu horario y tus fotos.</p>
-        <ul><li>Horario, fotos, web y categorías al día.</li><li>Tu perfil sigue siendo tuyo: solo me añades como administrador.</li></ul>
-      </div>
-    </article>
   </div>
 </section>
 
@@ -430,11 +455,11 @@ footer b{color:var(--texto)}
       <p class="al-final">Pagas solo al final, cuando la ves terminada.</p>
       <p class="lead">Incluye hasta 5 cambios durante el primer año y el dominio del primer año, a tu nombre.</p>
       <ul class="tarifa">
-        <li><span>Pack Bar<small>Web, carta con QR y Google Maps</small></span><b>350 €</b></li>
+        <li><span>Web y Google Maps<small>Para cualquier negocio</small></span><b>319 €</b></li>
         <li><span>Página web</span><b>299 €</b></li>
-        <li><span>Carta digital con QR</span><b>149 €</b></li>
         <li><span>Google Maps puesto a punto</span><b>49 €</b></li>
-        <li><span>Web y Google Maps<small>Para negocios que no son bares</small></span><b>319 €</b></li>
+        <li><span>Pack Bar<small>Web, carta con QR y Google Maps</small></span><b>350 €</b></li>
+        <li><span>Carta digital con QR</span><b>149 €</b></li>
       </ul>
     </div>
     <div class="comp">
@@ -456,8 +481,8 @@ footer b{color:var(--texto)}
   <div class="wrap">
     <h2>Ejemplos</h2>
     <p class="lead">Ábrelos en el móvil, que es donde los verán tus clientes.</p>
-    <div class="ejs"><a class="ej" href="meson-la-alcuza.html"><span>Restaurante</span><b>Mesón La Alcuza</b></a><a class="ej" href="bodeguita-el-compas.html"><span>Bar de tapas</span><b>Bodeguita El Compás</b></a><a class="ej" href="carta-la-azulejera.html"><span>Carta digital</span><b>Taberna La Azulejera</b></a><a class="ej" href="monta-tu-pedido.html"><span>Pedidos por WhatsApp</span><b>La Telera</b></a></div>
-    <details class="otros-neg" id="negocios"><summary>Ver ejemplos de otros negocios</summary><div class="ejs"><a class="ej" href="estudio-nacar.html"><span>Peluquería y estética</span><b>Estudio Nácar</b></a><a class="ej" href="boutique-albero.html"><span>Tienda de ropa</span><b>Boutique Albero</b></a><a class="ej" href="talleres-biela.html"><span>Taller mecánico</span><b>Talleres Biela</b></a><a class="ej" href="obrador-la-espiga.html"><span>Panadería</span><b>Obrador La Espiga</b></a><a class="ej" href="celosia-fisioterapia.html"><span>Fisioterapia</span><b>Celosía Fisioterapia</b></a><a class="ej" href="academia-candil.html"><span>Academia</span><b>Academia Candil</b></a><a class="ej" href="guia-apartamento-azahar.html"><span>Piso turístico</span><b>Apartamento Azahar</b></a><a class="ej" href="boda-lucia-y-javier.html"><span>Boda</span><b>Lucía y Javier</b></a></div></details>
+    <div class="ejs"><a class="ej" href="estudio-nacar.html"><span>Peluquería y estética</span><b>Estudio Nácar</b></a><a class="ej" href="talleres-biela.html"><span>Taller mecánico</span><b>Talleres Biela</b></a><a class="ej" href="reformas-zocalo.html"><span>Fontanería y reformas</span><b>Reformas Zócalo</b></a><a class="ej" href="celosia-fisioterapia.html"><span>Fisioterapia</span><b>Celosía Fisioterapia</b></a><a class="ej" href="academia-candil.html"><span>Academia</span><b>Academia Candil</b></a><a class="ej" href="boutique-albero.html"><span>Tienda de ropa</span><b>Boutique Albero</b></a><a class="ej" href="meson-la-alcuza.html"><span>Restaurante</span><b>Mesón La Alcuza</b></a><a class="ej" href="bodeguita-el-compas.html"><span>Bar de tapas</span><b>Bodeguita El Compás</b></a><a class="ej" href="carta-la-azulejera.html"><span>Carta digital</span><b>Taberna La Azulejera</b></a></div>
+    <details class="otros-neg" id="mas-ejemplos"><summary>Más ejemplos</summary><div class="ejs"><a class="ej" href="obrador-la-espiga.html"><span>Panadería</span><b>Obrador La Espiga</b></a><a class="ej" href="monta-tu-pedido.html"><span>Pedidos por WhatsApp</span><b>La Telera</b></a><a class="ej" href="guia-apartamento-azahar.html"><span>Piso turístico</span><b>Apartamento Azahar</b></a><a class="ej" href="boda-lucia-y-javier.html"><span>Boda</span><b>Lucía y Javier</b></a></div></details>
     <p class="nota">Los negocios de los ejemplos son inventados.</p>
   </div>
 </section>
@@ -478,11 +503,12 @@ footer b{color:var(--texto)}
   <div class="wrap">
     <h2>Lo que me suelen preguntar</h2>
     <div class="faq">
+      <details><summary>¿Haces webs para mi tipo de negocio?</summary><p>Seguramente sí. Hay muestras para peluquerías, talleres, fontaneros y reformas, clínicas, academias, tiendas y bares. Si el tuyo es otro, dime cuál y te preparo una muestra igual.</p></details>
       <details><summary>¿Tengo que pagar algo antes?</summary><p>No. Primero ves la muestra con el nombre de tu negocio. Si sigues adelante, pagas solo al final, cuando la ves terminada.</p></details>
       <details><summary>¿Hay cuotas al mes?</summary><p>No. Es un solo pago, al final, e incluye hasta 5 cambios durante el primer año; después, los cambios los hablamos. El dominio va a tu nombre, y el del primer año va incluido.</p></details>
       <details><summary>¿A nombre de quién va todo?</summary><p>De tu negocio. El dominio va a tu nombre y tu perfil de Google Maps sigue siendo tuyo; a mí solo me añades como administrador.</p></details>
-      <details><summary>¿Cuánto tarda?</summary><p>La muestra, uno o dos días. La web terminada, en 10 días hábiles desde que tenga tu carta, tus fotos, el horario y el logo. Antes de pagar, puedes pedirme hasta 4 rondas de cambios.</p></details>
-      <details><summary>Ya tengo una web gratuita, ¿me sirve de algo esto?</summary><p>Sí. Las webs gratuitas (eatbu, Wix, Canva…) llevan su marca y cuesta que salgan en Google. Con una web propia, el protagonista es tu negocio.</p></details>
+      <details><summary>¿Cuánto tarda?</summary><p>La muestra, uno o dos días. La web terminada, en 10 días hábiles desde que tenga tus datos (tus servicios o tu carta), tus fotos, el horario y el logo. Antes de pagar, puedes pedirme hasta 4 rondas de cambios.</p></details>
+      <details><summary>Ya tengo una web gratuita, ¿me sirve de algo esto?</summary><p>Sí. Las webs gratuitas (Wix, Webnode, Canva, eatbu…) llevan su marca y cuesta que salgan en Google. Con una web propia, el protagonista es tu negocio.</p></details>
       <details><summary>¿Salgo en Google?</summary><p>Sí. La web va preparada para Google, y con Google Maps al día sales cuando te buscan cerca.</p></details>
       <details><summary>¿Dónde trabajas?</summary><p>En Sevilla y alrededores. Como todo se hace por internet, puedo hacer tu web estés donde estés.</p></details>
     </div>

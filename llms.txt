@@ -1,6 +1,8 @@
 # Don Monty
 
-> Páginas web, cartas digitales con QR y fichas de Google para negocios de Sevilla y alrededores. Es Don Monty, en Sevilla. Antes de que el negocio decida nada, se le prepara gratis una muestra con su nombre.
+> Páginas web y fichas de Google Maps para todo tipo de negocios de Sevilla y alrededores, y cartas digitales con QR para bares y restaurantes. Es Don Monty, en Sevilla. Antes de que el negocio decida nada, se le prepara gratis una muestra con su nombre.
+
+Desde diciembre de 2026 trabaja sobre todo con peluquerías, barberías y centros de estética; talleres de coche y moto; fontaneros, electricistas y empresas de reformas; clínicas de fisioterapia y consultas pequeñas; academias y autoescuelas; tiendas y floristerías; y bares y restaurantes. Para otros negocios, también hace una muestra.
 
 Todas las webs van hechas para el móvil. Llevan el horario al día (dicen si el local está abierto ahora) y botones para llamar, escribir por WhatsApp y ver cómo llegar. Para bares hay también carta digital con QR (en 5 idiomas y con alérgenos), la ficha de Google puesta a punto y tarjetas con el QR de la carta. Todas incluyen datos ordenados (schema.org), para que Google y los asistentes de IA lean la carta, el horario, la dirección y cómo contactar.
 
@@ -11,11 +13,12 @@ Precios, en un solo pago y sin cuotas, con hasta 5 cambios incluidos durante el 
 - [Mesón La Alcuza](https://donmonty.es/meson-la-alcuza.html): restaurante con la carta y el horario de hoy.
 - [Bodeguita El Compás](https://donmonty.es/bodeguita-el-compas.html): bar de tapas con la pizarra del día y precios de tapa, media y ración.
 - [Estudio Nácar](https://donmonty.es/estudio-nacar.html): peluquería y estética con precios y cita en cuatro pasos.
-- [Boutique Albero](https://donmonty.es/boutique-albero.html): tienda de ropa con novedades, tallas y «preguntar por WhatsApp».
-- [Obrador La Espiga](https://donmonty.es/obrador-la-espiga.html): panadería con hornadas del día y encargos de tartas.
+- [Talleres Biela](https://donmonty.es/talleres-biela.html): taller mecánico con precios «desde» y presupuesto por WhatsApp.
+- [Reformas Zócalo](https://donmonty.es/reformas-zocalo.html): fontanería, electricidad y reformas, con qué hacer en una urgencia, precios orientativos y presupuesto por WhatsApp con una foto.
 - [Celosía Fisioterapia](https://donmonty.es/celosia-fisioterapia.html): clínica con tratamientos, precios y cita.
 - [Academia Candil](https://donmonty.es/academia-candil.html): academia con grupos, plazas libres y clase de prueba.
-- [Talleres Biela](https://donmonty.es/talleres-biela.html): taller mecánico con precios «desde» y presupuesto por WhatsApp.
+- [Boutique Albero](https://donmonty.es/boutique-albero.html): tienda de ropa con novedades, tallas y «preguntar por WhatsApp».
+- [Obrador La Espiga](https://donmonty.es/obrador-la-espiga.html): panadería con hornadas del día y encargos de tartas.
 - [Monta tu pedido](https://donmonty.es/monta-tu-pedido.html): demostración de pedidos de desayuno por WhatsApp.
 
 ## Trabajo real
