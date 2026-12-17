@@ -14,7 +14,7 @@
       .join('')
     return `<table style="width:100%;border-collapse:collapse;font-size:16px">${filas}
       <tr><td style="padding:8px 0;color:#666">Envío</td><td style="padding:8px 0;text-align:right">${p.entrega === 'envio' ? eur(p.envio) : 'Recogida en tienda · gratis'}</td></tr>
-      <tr><td style="padding:8px 0;font-weight:600">Total</td><td style="padding:8px 0;text-align:right;font-weight:600">${eur(p.total)}</td></tr></table>`
+      <tr><td style="padding:8px 0;font-weight:600">Total (IVA incluido)</td><td style="padding:8px 0;text-align:right;font-weight:600">${eur(p.total)}</td></tr></table>`
   }
 
   function marco(titulo, cuerpo) {

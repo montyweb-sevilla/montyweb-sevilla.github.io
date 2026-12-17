@@ -4,8 +4,12 @@
 (function () {
   const K = {
     prendas: 'lb-prendas-v1', pedidos: 'lb-pedidos-v1', correos: 'lb-correos-v1',
-    ajustes: 'lb-ajustes-v1', carrito: 'lb-carrito-v1', numero: 'lb-numero-v1',
+    ajustes: 'lb-ajustes-v1', carrito: 'lb-carrito-v1', numero: 'lb-numero-v1', version: 'lb-catalogo-version',
   }
+  // Si cambia el catálogo de la muestra, quien ya entró antes recibe el nuevo (se pierde el stock tocado a mano)
+  const VERSION_CATALOGO = '20261217'
+  // Un pedido con pago por internet que no se paga en 30 minutos se da por no pagado y sus prendas vuelven
+  const MINUTOS_PARA_PAGAR = 30
   const leer = (k, def) => {
     try {
       const v = JSON.parse(localStorage.getItem(k))
@@ -57,9 +61,10 @@
   /* ── prendas y stock ── */
   function prendas() {
     let p = leer(K.prendas, null)
-    if (!p) {
+    if (!p || leer(K.version, '') !== VERSION_CATALOGO) {
       p = copia(window.CATALOGO.prendas)
       localStorage.setItem(K.prendas, JSON.stringify(p))
+      localStorage.setItem(K.version, JSON.stringify(VERSION_CATALOGO))
     }
     return p
   }
@@ -218,6 +223,29 @@
     return p
   }
 
+  /** Guarda con qué número de operación y qué importe se mandó al banco, para comprobar su respuesta. Sin repintar. */
+  function guardarIntento(id, orden, importe) {
+    const todos = pedidos()
+    const p = todos.find((x) => x.id === id)
+    if (!p) return
+    p.redsys = { orden, importe }
+    localStorage.setItem(K.pedidos, JSON.stringify(todos))
+  }
+
+  /** Los pedidos que llevan más de 30 minutos esperando el pago se dan por no pagados y su stock vuelve. */
+  function caducarPendientes() {
+    const todos = pedidos()
+    const limite = Date.now() - MINUTOS_PARA_PAGAR * 60000
+    const viejos = todos.filter((p) => p.estado === 'esperando_pago' && Date.parse(p.fecha) < limite)
+    if (!viejos.length) return
+    viejos.forEach((p) => {
+      p.estado = 'pago_fallido'
+      p.historial.push({ f: ahora(), e: 'sin_pagar_30' })
+    })
+    localStorage.setItem(K.pedidos, JSON.stringify(todos))
+    cambiarStock(viejos.flatMap((p) => p.lineas.map((l) => ({ h: l.h, id: l.id, delta: l.n }))))
+  }
+
   function cambiarEstado(id, estado, extra = {}) {
     const todos = pedidos()
     const p = todos.find((x) => x.id === id)
@@ -254,8 +282,10 @@
     colecciones: () => window.CATALOGO.colecciones,
     prendas, guardarPrendas, prenda, stockTotal, precioDesde, variante, nombreVariante, cambiarStock,
     carrito, lineasCarrito, anadir, cantidad, unidadesCarrito, vaciarCarrito: () => guardarCarrito([]),
-    pedidos, pedido, crearPedido, resultadoPago, cambiarEstado, ESTADOS, METODOS,
+    pedidos, pedido, crearPedido, resultadoPago, guardarIntento, caducarPendientes, MINUTOS_PARA_PAGAR, cambiarEstado, ESTADOS, METODOS,
     correos, guardarCorreo, reiniciar,
     alCambiar: (f) => { oyentes.add(f); return () => oyentes.delete(f) },
   }
+  caducarPendientes()
+  setInterval(caducarPendientes, 60000)
 })()

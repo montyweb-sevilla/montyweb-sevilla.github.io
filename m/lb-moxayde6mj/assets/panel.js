@@ -71,7 +71,7 @@
   function pedidos() {
     const ps = LB.pedidos()
     const mes = new Date().toISOString().slice(0, 7)
-    const vendido = ps.filter((p) => p.fecha.startsWith(mes) && !['cancelado', 'pago_fallido', 'esperando_pago'].includes(p.estado)).reduce((s, p) => s + p.total, 0)
+    const vendido = ps.filter((p) => p.fecha.startsWith(mes) && p.pagado && p.estado !== 'cancelado').reduce((s, p) => s + p.total, 0) // solo lo cobrado
     const lista = ps.filter((p) => GRUPOS[filtroPedidos].e.includes(p.estado))
     return `${cabecera('pedidos')}<main>
       <div class="resumen">
@@ -124,7 +124,7 @@
         ${p.nota ? `<p style="background:var(--crema);border-radius:10px;padding:10px 12px"><b>Nota:</b> ${esc(p.nota)}</p>` : ''}
         <a class="btn wa ancho" href="https://wa.me/${tel}?text=${encodeURIComponent(saludo)}" target="_blank" rel="noopener">Escribirle por WhatsApp</a></section>
       <section class="caja"><h2>Correos de este pedido</h2>${corr.length ? corr.map((c) => `<a class="fila-pedido" href="#/correos/${c.id}"><div class="a"><span>${esc(c.asunto)}</span></div><div class="b">Para ${c.quien === 'tienda' ? 'ti' : 'la clienta'} · ${fecha(c.fecha)}</div></a>`).join('') : '<p style="margin:0;color:var(--suave)">Todavía ninguno (sale cuando se paga).</p>'}</section>
-      <section class="caja"><h2>Historial</h2>${p.historial.map((h) => `<p style="margin:0 0 4px">${fecha(h.f)} · ${h.e === 'creado' ? 'Pedido hecho' : h.e === 'pagado' ? 'Pagado' : ESTADOS[h.e] ? ESTADOS[h.e].t : esc(h.e)}</p>`).join('')}</section>
+      <section class="caja"><h2>Historial</h2>${p.historial.map((h) => `<p style="margin:0 0 4px">${fecha(h.f)} · ${h.e === 'creado' ? 'Pedido hecho' : h.e === 'pagado' ? 'Pagado' : h.e === 'sin_pagar_30' ? 'Sin pagar en 30 minutos: las prendas vuelven' : ESTADOS[h.e] ? ESTADOS[h.e].t : esc(h.e)}</p>`).join('')}</section>
     </main>`
   }
 
@@ -397,7 +397,8 @@
       avisar(el.dataset.e === 'enviado' ? 'Hecho. La clienta tiene el correo con el envío.' : el.dataset.e === 'listo_recoger' ? 'Hecho. La clienta tiene el correo: ya puede venir.' : 'Hecho.')
     }
     if (acc === 'cancelar') {
-      if (dosVeces(el, 'Pulsa otra vez para cancelarlo')) { LB.cambiarEstado(r[1], 'cancelado'); avisar('Pedido cancelado. Las prendas vuelven al stock.') }
+      const pagado = (LB.pedido(r[1]) || {}).pagado
+      if (dosVeces(el, pagado ? 'Está pagado: pulsa otra vez y devuélvele el dinero' : 'Pulsa otra vez para cancelarlo')) { LB.cambiarEstado(r[1], 'cancelado'); avisar(pagado ? 'Cancelado. Devuélvele el dinero desde el TPV del banco (o PayPal).' : 'Pedido cancelado. Las prendas vuelven al stock.') }
     }
     if (acc === 'stock') {
       LB.cambiarStock([{ h: r[1], id: el.dataset.id, delta: Number(el.dataset.d) }])
@@ -433,6 +434,8 @@
     if (acc === 'pago') {
       const a = LB.ajustes()
       a.pagos[el.dataset.v] = el.checked
+      // siempre tiene que quedar al menos una forma de pago para la clienta
+      if (!Object.values(a.pagos).some(Boolean)) { el.checked = true; avisar('Deja al menos una forma de pago encendida.'); return }
       LB.guardarAjustes(a)
     }
     if (acc === 'fotos') {

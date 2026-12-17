@@ -83,7 +83,7 @@ window.PAGINAS_INFO = function (t) {
     },
     cookies: {
       t: 'Cookies',
-      html: `<p>Esta tienda solo usa lo necesario para que funcione la cesta y el pedido (se guarda en tu propio móvil). No usamos cookies de publicidad.</p>`,
+      html: `<p>Esta tienda no usa cookies de publicidad ni de análisis. La cesta y el pedido se guardan en tu propio móvil, solo para que funcionen.</p><p>La letra de la página se carga de Google Fonts y las fotos de las prendas, del servidor de Shopify: al servirlas, esos servidores reciben tu dirección IP, como con cualquier imagen de internet.</p>`,
     },
   }
 }

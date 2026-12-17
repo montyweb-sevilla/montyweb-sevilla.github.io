@@ -5,6 +5,8 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
   const eur = LB.eur
   const img = (u, w) => (!u ? '' : u.startsWith('data:') ? u : `${u}?width=${w}`)
+  // Fotos nítidas en móviles con pantalla de alta densidad (las de data: no llevan srcset: su coma lo rompe)
+  const srcset = (u, ws, sizes) => (!u || u.startsWith('data:') ? '' : `srcset="${ws.map((w) => `${img(u, w)} ${w}w`).join(', ')}" sizes="${sizes}"`)
   const ICONO = {
     menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
     cesta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
@@ -12,7 +14,14 @@
     volver: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg>',
     wa: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>',
   }
+  // Provincia según las dos primeras cifras del código postal
+  const PROV_CP = { '01': 'Álava', '02': 'Albacete', '03': 'Alicante', '04': 'Almería', '05': 'Ávila', '06': 'Badajoz', '08': 'Barcelona', '09': 'Burgos', 10: 'Cáceres', 11: 'Cádiz', 12: 'Castellón', 13: 'Ciudad Real', 14: 'Córdoba', 15: 'La Coruña', 16: 'Cuenca', 17: 'Girona', 18: 'Granada', 19: 'Guadalajara', 20: 'Gipuzkoa', 21: 'Huelva', 22: 'Huesca', 23: 'Jaén', 24: 'León', 25: 'Lleida', 26: 'La Rioja', 27: 'Lugo', 28: 'Madrid', 29: 'Málaga', 30: 'Murcia', 31: 'Navarra', 32: 'Ourense', 33: 'Asturias', 34: 'Palencia', 36: 'Pontevedra', 37: 'Salamanca', 39: 'Cantabria', 40: 'Segovia', 41: 'Sevilla', 42: 'Soria', 43: 'Tarragona', 44: 'Teruel', 45: 'Toledo', 46: 'Valencia', 47: 'Valladolid', 48: 'Bizkaia', 49: 'Zamora', 50: 'Zaragoza' }
+  const ORDEN_TALLAS = ['XXS', 'XS', 'XS-S', 'S', 'S-M', 'M', 'M-L', 'L', 'L-XL', 'XL', 'XL-2XL', 'XXL', '2XL', '2X', '2XL-3XL', 'XXXL', '3XL', '3X', '4XL', '5XL']
+  const pesoTalla = (t) => { const u = String(t).trim().toUpperCase(); const i = ORDEN_TALLAS.indexOf(u); if (i >= 0) return i; const n = parseFloat(u); return isNaN(n) ? 1000 : 100 + n }
   const PROVINCIAS = ['Álava', 'Albacete', 'Alicante', 'Almería', 'Asturias', 'Ávila', 'Badajoz', 'Barcelona', 'Burgos', 'Cáceres', 'Cádiz', 'Cantabria', 'Castellón', 'Ciudad Real', 'Córdoba', 'Cuenca', 'Girona', 'Granada', 'Guadalajara', 'Gipuzkoa', 'Huelva', 'Huesca', 'Jaén', 'La Coruña', 'La Rioja', 'León', 'Lleida', 'Lugo', 'Madrid', 'Málaga', 'Murcia', 'Navarra', 'Ourense', 'Palencia', 'Pontevedra', 'Salamanca', 'Segovia', 'Sevilla', 'Soria', 'Tarragona', 'Teruel', 'Toledo', 'Valencia', 'Valladolid', 'Bizkaia', 'Zamora', 'Zaragoza']
+
+  // la zona de avisos existe desde el principio, para que el lector de pantalla los lea
+  if (!document.querySelector('.toast')) { const z = document.createElement('div'); z.className = 'toast'; z.setAttribute('role', 'status'); document.body.appendChild(z) }
 
   /* ── estado de la página ── */
   let menuAbierto = false
@@ -29,7 +38,7 @@
     let el = document.querySelector('.toast')
     if (!el) { el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el) }
     el.textContent = t
-    tostada = setTimeout(() => el.remove(), 2600)
+    tostada = setTimeout(() => { el.textContent = '' }, 2600)
   }
 
   /* ── piezas comunes ── */
@@ -52,7 +61,7 @@
   function menuLateral() {
     if (!menuAbierto) return ''
     return `<div class="velo" data-acc="cerrar-menu"></div>
-      <nav class="lateral" aria-label="Menú">
+      <nav class="lateral" role="dialog" aria-modal="true" aria-label="Menú">
         <div style="display:flex;justify-content:flex-end;padding:0 8px"><button class="icono-btn" data-acc="cerrar-menu" aria-label="Cerrar el menú">${ICONO.cerrar}</button></div>
         <div class="tit">Comprar</div>
         ${LB.colecciones().map((c) => `<a href="#/c/${c.h}">${esc(c.t)}</a>`).join('')}
@@ -74,11 +83,11 @@
 
   const botonWa = () => `<a class="wa-flota" href="https://wa.me/${LB.ajustes().tienda.whatsapp}?text=${encodeURIComponent('Hola, tengo una duda de la tienda online')}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">${ICONO.wa}</a>`
 
-  function tarjeta(p) {
+  function tarjeta(p, i = 99) {
     const agotada = LB.stockTotal(p) === 0
     const precios = [...new Set(p.vars.map((v) => v.p))]
     return `<a class="tarjeta ${agotada ? 'agotada' : ''}" href="#/p/${p.h}">
-      <div class="foto">${p.fotos[0] ? `<img src="${img(p.fotos[0], 420)}" alt="${esc(p.t)}" loading="lazy" width="420" height="560">` : ''}
+      <div class="foto">${p.fotos[0] ? `<img src="${img(p.fotos[0], 420)}" ${srcset(p.fotos[0], [420, 840], '(min-width: 1040px) 25vw, (min-width: 720px) 33vw, 50vw')} alt="${esc(p.t)}" ${i < 4 ? '' : 'loading="lazy"'} width="420" height="560">` : ''}
         ${agotada ? '<span class="etiqueta agotado">Agotado</span>' : ''}</div>
       <div class="nombre">${esc(p.t)}</div>
       <div class="precio">${precios.length > 1 ? 'Desde ' : ''}${eur(LB.precioDesde(p))}</div></a>`
@@ -91,7 +100,7 @@
     const fotos = disponibles.slice(0, 3).map((p) => `<img src="${img(p.fotos[0], 360)}" alt="${esc(p.t)}" width="360" height="480">`).join('')
     return `${cabecera(true)}${menuLateral()}<main>
       <section class="portada"><div class="fotos">${fotos}</div>
-        <div class="texto"><h1>Nueva colección de otoño</h1><p>Prendas desde ${eur(Math.min(...ps.map(LB.precioDesde)))}. Cada semana entra algo nuevo en la tienda de La Algaba.</p>
+        <div class="texto"><h1>Nueva colección de ${['invierno', 'invierno', 'primavera', 'primavera', 'primavera', 'verano', 'verano', 'verano', 'otoño', 'otoño', 'otoño', 'invierno'][new Date().getMonth()]}</h1><p>Prendas desde ${eur(Math.min(...ps.map(LB.precioDesde)))}. Cada semana entra algo nuevo en la tienda de La Algaba.</p>
         <a class="btn negro" href="#/c/novedades">Ver las novedades</a></div></section>
       <div class="titulo-pagina"><h2 style="font-size:22px">Lo último que ha entrado</h2><a href="#/c/novedades" class="contador">Ver todo</a></div>
       <div class="rejilla">${disponibles.slice(0, 8).map(tarjeta).join('')}</div>
@@ -156,10 +165,10 @@
   function hojaFiltros(h) {
     const f = filtroDe(h)
     const ps = prendasDe(h)
-    const tallas = valoresDe(ps, 'Talla')
-    const colores = [...new Set(valoresDe(ps, 'Color').map((c) => c.trim().toLowerCase()))].slice(0, 30)
+    const tallas = valoresDe(ps, 'Talla').sort((a, b) => pesoTalla(a) - pesoTalla(b) || a.localeCompare(b, 'es'))
+    const colores = [...new Set(valoresDe(ps, 'Color').map((c) => c.trim().toLowerCase()))].sort((a, b) => a.localeCompare(b, 'es'))
     const ch = (tipo, v, on) => `<button class="valor" aria-pressed="${on}" data-acc="filtro" data-tipo="${tipo}" data-v="${esc(v)}">${esc(v.charAt(0).toUpperCase() + v.slice(1))}</button>`
-    return `<div class="velo" data-acc="cerrar-hoja"></div><div class="hoja" role="dialog" aria-label="Filtros">
+    return `<div class="velo" data-acc="cerrar-hoja"></div><div class="hoja" role="dialog" aria-modal="true" aria-label="Filtros">
       <h2>Filtrar <button class="icono-btn" data-acc="cerrar-hoja" aria-label="Cerrar">${ICONO.cerrar}</button></h2>
       <label class="check"><input type="checkbox" data-acc="filtro-disp" ${f.disp ? 'checked' : ''}> Solo lo que queda en tienda</label>
       ${tallas.length ? `<div class="grupo"><div class="tit">Talla</div><div class="valores selector" style="display:flex;flex-wrap:wrap;gap:8px">${tallas.map((t) => ch('talla', t, f.tallas.includes(t))).join('')}</div></div>` : ''}
@@ -200,9 +209,9 @@
     const enCesta = v ? (LB.carrito().find((l) => l.h === p.h && l.id === v.id) || { n: 0 }).n : 0
     const faltan = p.opts.filter((o, i) => sel[i] === null).map((o) => o.n.toLowerCase())
     return `${cabecera(false)}${menuLateral()}<main>
-      <a href="javascript:history.back()" class="chip" style="margin-top:12px;border:0;padding-left:0">${ICONO.volver.replace('<svg', '<svg width="20" height="20"')} Volver</a>
+      <a href="#/c/novedades" data-acc="volver" class="chip" style="margin-top:12px;border:0;padding-left:0">${ICONO.volver.replace('<svg', '<svg width="20" height="20"')} Volver</a>
       <div class="ficha">
-        <div class="galeria">${fotos.map((u, i) => `<img src="${img(u, 720)}" alt="${esc(p.t)} · foto ${i + 1}" ${i ? 'loading="lazy"' : ''} width="720" height="960">`).join('')}</div>
+        <div class="galeria">${fotos.map((u, i) => `<img src="${img(u, 720)}" ${srcset(u, [720, 1080], '(min-width: 860px) 28vw, (min-width: 600px) 56vw, 86vw')} alt="${esc(p.t)} · foto ${i + 1}" ${i ? 'loading="lazy"' : ''} width="720" height="960">`).join('')}</div>
         <div>
           <h1>${esc(p.t)}</h1>
           <div class="precio">${!v && new Set(p.vars.map((x) => x.p)).size > 1 ? 'Desde ' : ''}${eur(precio)} <span style="font-size:14px;color:var(--suave)">IVA incluido</span></div>
@@ -210,7 +219,7 @@
             .map(
               (o, i) => `<div class="selector"><div class="tit"><span>${esc(o.n)}${sel[i] ? ': <b style="color:var(--tinta)">' + esc(sel[i]) + '</b>' : ''}</span>${o.n === 'Talla' ? '<a href="#/info/tallas">Guía de tallas</a>' : ''}</div>
               <div class="valores">${o.v
-                .map((x) => `<button class="valor" aria-pressed="${sel[i] === x}" data-acc="elegir" data-i="${i}" data-v="${esc(x)}" ${hayStock(p, sel, i, x) ? '' : 'disabled aria-disabled="true" title="Agotado"'}>${esc(x)}</button>`)
+                .map((x) => `<button class="valor" aria-pressed="${sel[i] === x}" data-acc="elegir" data-i="${i}" data-v="${esc(x)}" ${hayStock(p, sel, i, x) ? '' : `disabled aria-disabled="true" title="Agotado" aria-label="${esc(x)}, agotada"`}>${esc(x)}</button>`)
                 .join('')}</div></div>`
             )
             .join('')}
@@ -230,7 +239,7 @@
     const p = LB.prenda(hoja.h)
     const v = p && LB.variante(p, hoja.id)
     if (!v) return ''
-    return `<div class="velo" data-acc="cerrar-hoja"></div><div class="hoja" role="dialog" aria-label="Añadido a la cesta">
+    return `<div class="velo" data-acc="cerrar-hoja"></div><div class="hoja" role="dialog" aria-modal="true" aria-label="Añadido a la cesta">
       <h2>Añadido a la cesta <button class="icono-btn" data-acc="cerrar-hoja" aria-label="Cerrar">${ICONO.cerrar}</button></h2>
       <div class="linea" style="border:0;padding-top:0"><img src="${img(v.img || p.fotos[0], 200)}" alt=""><div><div class="t">${esc(p.t)}</div><div class="v">${esc(LB.nombreVariante(p, v))}</div><div>${eur(v.p)}</div></div></div>
       <div class="acciones"><button class="btn" data-acc="cerrar-hoja">Seguir mirando</button><a class="btn negro" href="#/cesta">Ver la cesta (${LB.unidadesCarrito()})</a></div></div>`
@@ -247,24 +256,24 @@
         .map(
           (l) => `<div class="linea"><a href="#/p/${l.h}"><img src="${img(l.v.img || l.p.fotos[0], 200)}" alt="${esc(l.p.t)}"></a><div>
           <div class="t">${esc(l.p.t)}</div><div class="v">${esc(LB.nombreVariante(l.p, l.v))}</div>
-          ${!l.ok ? `<p class="error">Solo ${l.v.s === 1 ? 'queda 1' : 'quedan ' + l.v.s}. Baja la cantidad.</p>` : ''}
+          ${!l.ok ? `<p class="error">${l.v.s === 0 ? 'Se ha agotado. Quítala de la cesta.' : 'Solo ' + (l.v.s === 1 ? 'queda 1' : 'quedan ' + l.v.s) + '. Baja la cantidad.'}</p>` : ''}
           <div class="abajo"><div class="cant"><button data-acc="menos" data-h="${l.h}" data-id="${l.id}" aria-label="Una menos">−</button><span>${l.n}</span><button data-acc="mas" data-h="${l.h}" data-id="${l.id}" aria-label="Una más" ${l.n >= l.v.s ? 'disabled' : ''}>+</button></div>
           <b>${eur(l.v.p * l.n)}</b></div>
           <button class="quitar" data-acc="quitar" data-h="${l.h}" data-id="${l.id}">Quitar</button></div></div>`
         )
         .join('')}
       <div class="totales"><div><span>Subtotal</span><span>${eur(sub)}</span></div>
-        <div><span>Envío</span><span>${a.recogida ? 'Gratis si recoges en tienda' : eur(a.envio)}</span></div>
-        <div class="grande"><span>Total</span><span>${eur(sub)}</span></div></div>
-      <p style="color:var(--suave);font-size:15px">El envío a casa (${eur(a.envio)}) lo eliges en el siguiente paso.</p>
-    </main><div class="pie-fijo"><div class="dentro"><button class="btn negro" data-acc="a-pagar" ${ls.some((l) => !l.ok) ? 'disabled' : ''}>Tramitar pedido · ${eur(sub)}</button></div></div>${botonWa()}`
+        <div><span>Envío</span><span>${a.recogida ? 'Se elige en el siguiente paso' : eur(LB.gastosEnvio(sub, 'envio'))}</span></div>
+        <div class="grande"><span>${a.recogida ? 'Total sin envío' : 'Total'}</span><span>${eur(a.recogida ? sub : sub + LB.gastosEnvio(sub, 'envio'))}</span></div></div>
+      ${a.recogida ? `<p style="color:var(--suave);font-size:15px">Envío a casa: ${eur(a.envio)}. Recogida en la tienda: gratis.</p>` : ''}
+    </main><div class="pie-fijo"><div class="dentro"><button class="btn negro" data-acc="a-pagar" ${ls.some((l) => !l.ok) ? 'disabled' : ''}>Tramitar pedido</button></div></div>${botonWa()}`
   }
 
   /* ── pagar ── */
   function campo(nombre, etiqueta, tipo = 'text', extra = '') {
     const v = pago.datos[nombre] || ''
     const e = pago.errores[nombre]
-    return `<label class="campo"><span>${etiqueta}</span><input name="${nombre}" type="${tipo}" value="${esc(v)}" ${extra} ${e ? 'aria-invalid="true"' : ''}>${e ? `<p class="error">${esc(e)}</p>` : ''}</label>`
+    return `<label class="campo"><span>${etiqueta}</span><input name="${nombre}" type="${tipo}" value="${esc(v)}" ${extra} ${e ? `aria-invalid="true" aria-describedby="err-${nombre}"` : ''}>${e ? `<p class="error" id="err-${nombre}">${esc(e)}</p>` : ''}</label>`
   }
   function pagar() {
     const ls = LB.lineasCarrito()
@@ -295,23 +304,22 @@
         ${a.recogida ? op('entrega', 'recogida', 'Recogida en la tienda', 'La Algaba · normalmente lista en 24 horas', 'Gratis') : ''}
         ${pago.entrega === 'envio' ? `<div style="margin-top:6px">${campo('calle', 'Dirección (calle, número, piso)', 'text', 'autocomplete="street-address"')}
           <div class="dos">${campo('cp', 'Código postal', 'text', 'inputmode="numeric" autocomplete="postal-code" maxlength="5"')}${campo('ciudad', 'Pueblo o ciudad', 'text', 'autocomplete="address-level2"')}</div>
-          <label class="campo"><span>Provincia</span><select name="provincia">${PROVINCIAS.map((p) => `<option ${(pago.datos.provincia || 'Sevilla') === p ? 'selected' : ''}>${p}</option>`).join('')}</select></label>
-          <p style="color:var(--suave);font-size:15px;margin:0">¿Baleares, Canarias, Ceuta o Melilla? Escríbenos por WhatsApp y lo vemos.</p></div>` : ''}
+          <p style="color:var(--suave);font-size:15px;margin:0">${PROV_CP[(pago.datos.cp || '').slice(0, 2)] ? 'Provincia: ' + PROV_CP[(pago.datos.cp || '').slice(0, 2)] + '. ' : ''}¿Baleares, Canarias, Ceuta o Melilla? Escríbenos por WhatsApp y lo vemos.</p></div>` : ''}
       </section>
       <section class="caja"><h2>Pago</h2>
         ${metodos.map((m) => op('metodo', m, LB.METODOS[m], det[m])).join('')}
-        ${pago.errores.metodo ? `<p class="error">${esc(pago.errores.metodo)}</p>` : ''}
+        ${pago.errores.metodo ? `<p class="error" id="err-metodo">${esc(pago.errores.metodo)}</p>` : ''}
         ${campo('nota', 'Nota para la tienda (opcional)')}
       </section>
       <section class="caja"><h2>Resumen</h2>
         ${ls.map((l) => `<div style="display:flex;justify-content:space-between;gap:10px;padding:4px 0"><span>${esc(l.p.t)} <span style="color:var(--suave)">· ${esc(LB.nombreVariante(l.p, l.v))} × ${l.n}</span></span><span>${eur(l.v.p * l.n)}</span></div>`).join('')}
         <div class="totales"><div><span>Envío</span><span>${pago.entrega === 'envio' ? eur(envio) : 'Gratis'}</span></div><div class="grande"><span>Total</span><span>${eur(sub + envio)}</span></div></div>
         <label class="check"><input type="checkbox" name="acepta" ${pago.acepta ? 'checked' : ''} data-acc="acepta"><span>He leído las <a href="#/info/condiciones">condiciones de compra</a> y la <a href="#/info/privacidad">política de privacidad</a>.</span></label>
-        ${pago.errores.acepta ? `<p class="error">${esc(pago.errores.acepta)}</p>` : ''}
-        ${pago.errorGeneral ? `<p class="error">${esc(pago.errorGeneral)}</p>` : ''}
+        ${pago.errores.acepta ? `<p class="error" id="err-acepta">${esc(pago.errores.acepta)}</p>` : ''}
+        ${pago.errorGeneral ? `<p class="error" role="alert">${esc(pago.errorGeneral)}</p>` : ''}
       </section>
       </form>
-    </main><div class="pie-fijo"><div class="dentro"><button class="btn negro" data-acc="confirmar">${['tarjeta', 'bizum', 'paypal'].includes(pago.metodo) ? 'Pagar ' + eur(sub + envio) : 'Hacer el pedido · ' + eur(sub + envio)}</button></div></div>`
+    </main><div class="pie-fijo"><div class="dentro"><button class="btn negro" data-acc="confirmar">${['tarjeta', 'bizum', 'paypal'].includes(pago.metodo) ? 'Pagar ' + eur(sub + envio) : 'Comprar · ' + eur(sub + envio)}</button></div></div>`
   }
   function leerFormulario() {
     const f = document.getElementById('form-pago')
@@ -336,15 +344,17 @@
     pago.errorGeneral = ''
     if (Object.keys(e).length) {
       pintar()
-      const primero = document.querySelector('[aria-invalid="true"], .error')
-      if (primero) primero.scrollIntoView({ block: 'center', behavior: 'smooth' })
+      // el foco va al primer campo con error, y el lector de pantalla lee el aviso
+      const primero = document.querySelector('[aria-invalid="true"]') || (e.metodo && document.querySelector('input[name="metodo"]')) || (e.acepta && document.querySelector('input[name="acepta"]'))
+      if (primero) { primero.focus({ preventScroll: true }); primero.scrollIntoView({ block: 'center', behavior: 'smooth' }) }
+      avisar('Revisa ' + (Object.keys(e).length === 1 ? 'el dato marcado' : 'los ' + Object.keys(e).length + ' datos marcados') + ' en rojo.')
       return
     }
     try {
       const p = LB.crearPedido({
         cliente: { nombre: d.nombre, email: d.email, telefono: d.telefono },
         entrega: pago.entrega,
-        direccion: pago.entrega === 'envio' ? { nombre: d.nombre, calle: d.calle, cp: d.cp, ciudad: d.ciudad, provincia: d.provincia || 'Sevilla' } : null,
+        direccion: pago.entrega === 'envio' ? { nombre: d.nombre, calle: d.calle, cp: d.cp, ciudad: d.ciudad, provincia: PROV_CP[d.cp.slice(0, 2)] || '' } : null,
         metodo: pago.metodo,
         nota: d.nota,
       })
@@ -377,20 +387,22 @@
     const res = q.get('pago')
     const id = q.get('pedido')
     if (!res || !id) return
-    let ok = res === 'ok'
+    const p = LB.pedido(id)
     const info = { via: 'Redsys, modo de prueba' }
     const mp = q.get('Ds_MerchantParameters')
     const firma = q.get('Ds_Signature')
-    if (mp && firma && window.LBRedsys) {
+    // Sin respuesta firmada del banco no se cambia nada: el pedido sigue esperando el pago.
+    if (p && mp && firma && window.LBRedsys) {
       const v = await window.LBRedsys.comprobarVuelta(mp, firma)
-      if (!v.ok || !v.datos) ok = false
-      else {
+      let ok = false
+      if (v.ok && v.datos) {
         const r = parseInt(v.datos.Ds_Response, 10)
-        ok = r >= 0 && r <= 99
-        if (v.datos.Ds_AuthorisationCode && v.datos.Ds_AuthorisationCode.trim()) info.autorizacion = v.datos.Ds_AuthorisationCode.trim()
+        const deEste = p.redsys && v.datos.Ds_Order === p.redsys.orden && parseInt(v.datos.Ds_Amount, 10) === p.redsys.importe
+        ok = deEste && r >= 0 && r <= 99
+        if (ok && v.datos.Ds_AuthorisationCode && v.datos.Ds_AuthorisationCode.trim()) info.autorizacion = v.datos.Ds_AuthorisationCode.trim()
       }
+      LB.resultadoPago(id, ok, info)
     }
-    if (LB.pedido(id)) LB.resultadoPago(id, ok, info)
     history.replaceState(null, '', location.pathname + '#/pedido/' + encodeURIComponent(id))
     rutaAnterior = location.hash
   }
@@ -416,6 +428,17 @@
     const p = LB.pedido(id)
     if (!p) return `${cabecera(false)}${menuLateral()}<main><div class="vacio"><p>No encuentro ese pedido en este móvil.</p><a class="btn" href="#/">Volver a la tienda</a></div></main>`
     const t = LB.ajustes().tienda
+    if (p.estado === 'esperando_pago') {
+      return `${cabecera(false)}${menuLateral()}<main class="estrecho"><div class="gracias"><div class="ok" style="background:var(--crema);color:var(--tinta)">…</div><h1>Falta pagar el pedido ${p.num}</h1>
+        <p>Las prendas están apartadas ${LB.MINUTOS_PARA_PAGAR} minutos. Si no se paga, vuelven a la tienda.</p></div>
+        <button class="btn negro ancho" data-acc="ir-pagar" data-id="${p.id}" style="margin-bottom:10px">Pagar ${eur(p.total)}</button>
+        <button class="btn ancho" data-acc="pago-ko" data-id="${p.id}">Cancelar el pedido</button></main>${pie()}${botonWa()}`
+    }
+    if (p.estado === 'cancelado') {
+      return `${cabecera(false)}${menuLateral()}<main class="estrecho"><div class="gracias"><div class="ok" style="background:#f8e3e2;color:var(--rojo)">×</div><h1>Pedido ${p.num} cancelado</h1>
+        <p>${p.pagado ? 'La tienda te devuelve el dinero por el mismo medio con el que pagaste.' : 'No se ha cobrado nada.'} Si tienes alguna duda, escríbenos por WhatsApp.</p></div>
+        <a class="btn negro ancho" href="#/">Volver a la tienda</a></main>${pie()}${botonWa()}`
+    }
     if (p.estado === 'pago_fallido') {
       return `${cabecera(false)}${menuLateral()}<main class="estrecho"><div class="gracias"><div class="ok" style="background:#f8e3e2;color:var(--rojo)">!</div><h1>El pago no se ha hecho</h1>
         <p>No se ha cobrado nada y las prendas siguen en la tienda. Puedes intentarlo otra vez o pagar de otra forma.</p></div>
@@ -429,7 +452,7 @@
           ? `<p>Te avisamos por WhatsApp cuando esté listo para recoger en ${esc(t.direccion)}.${p.metodo === 'tienda' ? ' Lo pagas al recogerlo.' : ''}</p>`
           : `<p>Lo preparamos hoy mismo y te mandamos el número de seguimiento. Llega en ${esc(LB.ajustes().plazoEnvio)}.</p>`
     return `${cabecera(false)}${menuLateral()}<main class="estrecho"><div class="gracias"><div class="ok">✓</div><h1>¡Gracias, ${esc(p.cliente.nombre.split(' ')[0])}!</h1>
-      <p>Tu pedido <b>${p.num}</b> está hecho${p.pagado ? ' y pagado' : ''}. Te hemos mandado la confirmación a <b>${esc(p.cliente.email)}</b>.</p></div>
+      <p>Tu pedido <b>${p.num}</b> está hecho${p.pagado ? ' y pagado' : ''}.${corr ? ` Te hemos mandado la confirmación a <b>${esc(p.cliente.email)}</b>.` : ''}</p></div>
       <section class="caja"><h2>Y ahora</h2>${siguiente}</section>
       <section class="caja"><h2>Tu pedido</h2>${p.lineas.map((l) => `<div style="display:flex;justify-content:space-between;gap:10px;padding:4px 0"><span>${esc(l.t)} <span style="color:var(--suave)">· ${esc(l.var)} × ${l.n}</span></span><span>${eur(l.p * l.n)}</span></div>`).join('')}
         <div class="totales"><div><span>Envío</span><span>${p.entrega === 'envio' ? eur(p.envio) : 'Recogida gratis'}</span></div><div class="grande"><span>Total</span><span>${eur(p.total)}</span></div></div></section>
@@ -441,7 +464,7 @@
   function hojaCorreo(id) {
     const c = LB.correos().find((x) => x.id === id)
     if (!c) return ''
-    return `<div class="velo" data-acc="cerrar-hoja"></div><div class="hoja" role="dialog" aria-label="Correo">
+    return `<div class="velo" data-acc="cerrar-hoja"></div><div class="hoja" role="dialog" aria-modal="true" aria-label="Correo">
       <h2>El correo <button class="icono-btn" data-acc="cerrar-hoja" aria-label="Cerrar">${ICONO.cerrar}</button></h2>
       <div class="correo-cab">Para: ${esc(c.para)}<br>Asunto: ${esc(c.asunto)}</div><div class="correo-vista">${c.html}</div>
       <p style="color:var(--suave);font-size:14px">En la muestra el correo no se manda de verdad: se guarda para enseñarlo.</p></div>`
@@ -449,11 +472,41 @@
 
   /* ── páginas de información (sus textos de siempre) ── */
   function info(cual) {
-    const t = LB.ajustes().tienda
+    const t0 = LB.ajustes().tienda
+    const t = Object.fromEntries(Object.entries(t0).map(([k, v]) => [k, esc(v)]))
     const P = window.PAGINAS_INFO(t)
     const pg = P[cual]
-    if (!pg) return `${cabecera(false)}${menuLateral()}<main><div class="vacio"><p>Esta página no existe.</p></div></main>${pie()}`
+    if (!pg) return noExiste()
     return `${cabecera(false)}${menuLateral()}<main class="estrecho"><div class="titulo-pagina"><h1>${esc(pg.t)}</h1></div><div class="texto-info">${pg.html}</div></main>${pie()}${botonWa()}`
+  }
+
+  function noExiste() {
+    return `${cabecera(true)}${menuLateral()}<main><div class="vacio"><h1 style="font-size:24px">Esta página no existe</h1><p>Puede que el enlace esté mal copiado.</p><a class="btn negro" href="#/">Ir al inicio</a></div></main>${pie()}${botonWa()}`
+  }
+
+  /* ── el foco del teclado y del lector de pantalla no se pierde al repintar ── */
+  function claveFoco() {
+    const a = document.activeElement
+    if (!a || a === document.body || !app.contains(a)) return null
+    if (a.id) return '#' + CSS.escape(a.id)
+    let s = a.tagName.toLowerCase()
+    for (const at of ['data-acc', 'data-i', 'data-tipo', 'data-v', 'data-id', 'data-h', 'data-e', 'name', 'href']) {
+      const v = a.getAttribute(at)
+      if (v !== null) s += `[${at}="${CSS.escape(v)}"]`
+    }
+    if (a.type === 'radio') s += `[value="${CSS.escape(a.value)}"]`
+    return s
+  }
+  const enfocar = (el) => { if (el) { try { el.focus({ preventScroll: true }) } catch (e) { /* nada */ } } }
+  let claveAbridor = null
+
+  const TITULOS = { cesta: 'Tu cesta', pagar: 'Finalizar pedido', pago: 'Pago', pedido: 'Tu pedido' }
+  function titulo(r) {
+    if (!r.length) return 'La Boutique · Moda en La Algaba'
+    if (r[0] === 'p' && LB.prenda(r[1])) return LB.prenda(r[1]).t + ' · La Boutique'
+    if (r[0] === 'c') { const c = LB.colecciones().find((x) => x.h === r[1]); return (c ? c.t : 'Todo') + ' · La Boutique' }
+    if (r[0] === 'info') { const pg = window.PAGINAS_INFO(LB.ajustes().tienda)[r[1]]; return (pg ? pg.t : 'Página no encontrada') + ' · La Boutique' }
+    return (TITULOS[r[0]] || 'Página no encontrada') + ' · La Boutique'
   }
 
   /* ── pintar según la ruta ── */
@@ -470,11 +523,27 @@
     else if (r[0] === 'pago') html = pasarela(r[1])
     else if (r[0] === 'pedido') html = hecho(r[1])
     else if (r[0] === 'info') html = info(r[1])
-    else html = inicio()
+    else html = noExiste()
     const filaAntes = document.querySelector('.cols')
     const sx = filaAntes ? filaAntes.scrollLeft : 0
+    const hojaAntes = document.querySelector('.hoja, .lateral')
+    const hy = hojaAntes ? hojaAntes.scrollTop : 0
+    const galAntes = document.querySelector('.galeria')
+    const gal = galAntes ? { x: galAntes.scrollLeft, src: (galAntes.querySelector('img') || {}).src } : null
+    const k = claveFoco()
+    if (!hojaAntes && (hoja || menuAbierto)) claveAbridor = k
     app.innerHTML = html
     window.scrollTo(0, y)
+    // la ventana de filtros no salta arriba, y la galería no vuelve a la primera foto si son las mismas
+    const hojaAhora = document.querySelector('.hoja, .lateral')
+    if (hojaAhora && hojaAntes) hojaAhora.scrollTop = hy
+    const galAhora = document.querySelector('.galeria')
+    if (gal && galAhora && (galAhora.querySelector('img') || {}).src === gal.src) galAhora.scrollLeft = gal.x
+    // el foco: dentro de la ventana si hay una abierta; al cerrarla, vuelve a lo que la abrió
+    const antes = k ? app.querySelector(k) : null
+    if (hojaAhora) enfocar(antes && hojaAhora.contains(antes) ? antes : hojaAhora.querySelector('button, a[href], input, select'))
+    else if (hojaAntes && claveAbridor) { enfocar(app.querySelector(claveAbridor)); claveAbridor = null }
+    else enfocar(antes)
     // la fila de colecciones se queda donde estaba, y la colección abierta siempre se ve entera
     const fila = document.querySelector('.cols')
     if (fila) {
@@ -485,15 +554,28 @@
         if (ar.left < fr.left + 40 || ar.right > fr.right - 40) fila.scrollLeft += (ar.left + ar.width / 2) - (fr.left + fr.width / 2)
       }
     }
-    const t = r[0] === 'p' && LB.prenda(r[1]) ? LB.prenda(r[1]).t + ' · La Boutique' : 'La Boutique · Moda en La Algaba'
-    document.title = t
+    document.title = titulo(r)
   }
 
   let rutaAnterior = location.hash
+  let pasos = 0 // cuántas veces se ha cambiado de pantalla dentro de la tienda (para «Volver»)
+  const posiciones = {} // dónde estaba cada lista, para volver al mismo sitio desde una prenda
+  window.addEventListener('scroll', () => { posiciones[location.hash] = window.scrollY }, { passive: true })
   window.addEventListener('hashchange', () => {
     menuAbierto = false
     hoja = null
-    if (location.hash !== rutaAnterior) { rutaAnterior = location.hash; pintar(); window.scrollTo(0, 0) }
+    if (location.hash === rutaAnterior) return
+    const desde = rutaAnterior
+    rutaAnterior = location.hash
+    pasos++
+    const r = ruta()
+    const lista = !r.length || r[0] === 'c'
+    const y = desde.startsWith('#/p/') && lista ? posiciones[location.hash] : null
+    pintar()
+    window.scrollTo(0, y || 0)
+    // el lector de pantalla y el teclado empiezan por el título de la pantalla nueva
+    const h1 = app.querySelector('h1')
+    if (h1) { h1.setAttribute('tabindex', '-1'); enfocar(h1) }
   })
   LB.alCambiar(() => { if (!document.querySelector('#form-pago')) pintar() })
 
@@ -541,12 +623,17 @@
     if (acc === 'a-pagar') ir('/pagar')
     if (acc === 'confirmar') confirmar()
     if (acc === 'pago-ok' || acc === 'pago-ko') { LB.resultadoPago(el.dataset.id, acc === 'pago-ok'); ir('/pedido/' + el.dataset.id) }
+    if (acc === 'ir-pagar') ir('/pago/' + el.dataset.id)
+    if (acc === 'volver') { if (pasos > 0) history.back(); else ir('/c/novedades') }
     if (acc === 'banco-ir') {
       const p = LB.pedido(el.dataset.id)
       if (p && p.estado === 'esperando_pago') {
+        // se apunta qué operación e importe se mandan, para comprobar la respuesta del banco al volver
+        const orden = window.LBRedsys.ordenRedsys(p.num)
+        LB.guardarIntento(p.id, orden, Math.round(p.total * 100))
         el.disabled = true
         el.textContent = 'Abriendo la página del banco…'
-        window.LBRedsys.pagar(p, p.metodo, window.LBRedsys.ordenRedsys(p.num)).catch(() => { el.disabled = false; el.textContent = 'Ir a pagar con el banco' })
+        window.LBRedsys.pagar(p, p.metodo, orden).catch(() => { el.disabled = false; el.textContent = 'Ir a pagar con el banco' })
       }
     }
     if (acc === 'reintentar') {
