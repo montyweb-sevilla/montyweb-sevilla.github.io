@@ -45,7 +45,7 @@
           <a class="logo" href="#/" aria-label="La Boutique, inicio"><img src="https://laboutiquejoven.es/cdn/shop/files/logo-v2.png?width=320" alt="La Boutique" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'La Boutique'}))"></a>
           <a class="icono-btn" href="#/cesta" aria-label="Cesta, ${n} prendas">${ICONO.cesta}${n ? `<span class="burbuja">${n}</span>` : ''}</a>
         </div>
-        ${conColecciones ? `<nav class="cols" aria-label="Colecciones">${cols.map((c) => `<a class="chip" href="#/c/${c.h}" ${c.h === actual ? 'aria-current="page"' : ''}>${esc(c.t)}</a>`).join('')}</nav>` : ''}
+        ${conColecciones ? `<div class="cols-marco"><nav class="cols" aria-label="Colecciones">${cols.map((c) => `<a class="chip" href="#/c/${c.h}" draggable="false" ${c.h === actual ? 'aria-current="page"' : ''}>${esc(c.t)}</a>`).join('')}</nav></div>` : ''}
       </header>`
   }
 
@@ -471,8 +471,20 @@
     else if (r[0] === 'pedido') html = hecho(r[1])
     else if (r[0] === 'info') html = info(r[1])
     else html = inicio()
+    const filaAntes = document.querySelector('.cols')
+    const sx = filaAntes ? filaAntes.scrollLeft : 0
     app.innerHTML = html
     window.scrollTo(0, y)
+    // la fila de colecciones se queda donde estaba, y la colección abierta siempre se ve entera
+    const fila = document.querySelector('.cols')
+    if (fila) {
+      fila.scrollLeft = sx
+      const a = fila.querySelector('[aria-current="page"]')
+      if (a) {
+        const fr = fila.getBoundingClientRect(), ar = a.getBoundingClientRect()
+        if (ar.left < fr.left + 40 || ar.right > fr.right - 40) fila.scrollLeft += (ar.left + ar.width / 2) - (fr.left + fr.width / 2)
+      }
+    }
     const t = r[0] === 'p' && LB.prenda(r[1]) ? LB.prenda(r[1]).t + ' · La Boutique' : 'La Boutique · Moda en La Algaba'
     document.title = t
   }

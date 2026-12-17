@@ -42,8 +42,24 @@ button { cursor: pointer; }
 .icono-btn:hover { background: var(--crema); }
 .icono-btn svg { width: 24px; height: 24px; }
 .burbuja { position: absolute; top: 4px; right: 2px; min-width: 20px; height: 20px; border-radius: 10px; background: var(--acento); color: #fff; font-size: 12px; display: grid; place-items: center; padding: 0 5px; }
-.cols { display: flex; gap: 8px; overflow-x: auto; padding: 8px 12px 12px; max-width: 1180px; margin: 0 auto; scrollbar-width: none; }
+.cols-marco { position: relative; max-width: 1180px; margin: 0 auto; }
+.cols { display: flex; gap: 8px; overflow-x: auto; padding: 8px 12px 12px; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-user-select: none; user-select: none; }
 .cols::-webkit-scrollbar { display: none; }
+/* degradado y flechas cuando hay más colecciones a un lado (deslizar.js) */
+.cols-marco::before, .cols-marco::after { content: ''; position: absolute; top: 0; bottom: 4px; width: 40px; pointer-events: none; opacity: 0; transition: opacity .2s; z-index: 1; }
+.cols-marco::before { left: 0; background: linear-gradient(to right, rgba(255,255,255,.98), rgba(255,255,255,0)); }
+.cols-marco::after { right: 0; background: linear-gradient(to left, rgba(255,255,255,.98), rgba(255,255,255,0)); }
+.cols-marco.hay-izq::before, .cols-marco.hay-der::after { opacity: 1; }
+.desl-flecha { display: none; position: absolute; top: 8px; z-index: 2; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--linea); background: #fff; box-shadow: var(--sombra); cursor: pointer; place-items: center; padding: 0; }
+.desl-flecha:hover { background: var(--crema); }
+.desl-flecha.izq { left: 4px; }
+.desl-flecha.der { right: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .cols-marco.hay-izq .desl-flecha.izq, .cols-marco.hay-der .desl-flecha.der { display: grid; }
+  .cols, .galeria, .pestanas { cursor: grab; }
+}
+.arrastrando { cursor: grabbing !important; scroll-snap-type: none !important; scroll-behavior: auto !important; }
+.arrastrando a, .arrastrando img { pointer-events: none; }
 .chip { flex: 0 0 auto; min-height: 48px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 999px; border: 1px solid var(--linea); background: #fff; text-decoration: none; font-size: 15px; white-space: nowrap; }
 .chip[aria-current="page"], .chip.activo { background: var(--tinta); color: #fff; border-color: var(--tinta); }
 
