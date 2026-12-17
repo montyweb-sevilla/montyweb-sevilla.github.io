@@ -295,6 +295,24 @@ footer b{color:var(--texto)}
 .nicho-lista p{color:var(--apagado);margin-top:6px;font-size:1rem}
 .otro-neg{margin-top:18px;font-size:1.05rem}
 @media (min-width:760px){.nicho-lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Piezas en 3D para bares (17/12/2026): cada pieza sobre la cama de la impresora, con su rejilla */
+.piezas{--cama:#E2EAE6;--rejilla:rgba(14,27,43,.065)}
+[data-tema="noche"] .piezas{--cama:#16304A;--rejilla:rgba(61,220,151,.085)}
+@media (prefers-color-scheme:dark){:root:not([data-tema]) .piezas{--cama:#16304A;--rejilla:rgba(61,220,151,.085)}}
+.pz-lista{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:40px 24px}
+.pz-lista li{min-width:0}
+.pz-cama{position:relative;border-radius:16px;background-color:var(--cama);background-image:linear-gradient(var(--rejilla) 1px,transparent 1px),linear-gradient(90deg,var(--rejilla) 1px,transparent 1px);background-size:22px 22px;background-position:center;border:1px solid var(--linea);overflow:hidden}
+.pz-cama img{display:block;width:100%;height:auto}
+.pz-muestra{position:absolute;left:12px;top:12px;font:600 .875rem/1 var(--g);padding:7px 11px;border-radius:999px;background:var(--superficie);color:var(--apagado);border:1px solid var(--linea)}
+.pz-lista h3{font-size:1.35rem;line-height:1.15;margin-top:16px}
+.pz-lista p{color:var(--apagado);margin-top:8px;font-size:1rem;max-width:46ch}
+.pz-lista .pz-mat b{font:700 .95rem var(--mono);color:var(--texto);letter-spacing:.02em}
+.pz-pedir{display:inline-flex;align-items:center;min-height:48px;color:var(--acento);font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px}
+.pz-pie{margin-top:44px;padding-top:30px;border-top:1px solid var(--linea);display:grid;gap:18px;align-items:center}
+.pz-pie p{color:var(--apagado);max-width:60ch}
+.pz-pie a.enl{display:inline;min-height:0;padding-block:12px;color:var(--acento);font-weight:700}
+@media (min-width:760px){.pz-lista{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:901px){.pz-pie{grid-template-columns:1fr auto;gap:40px}}
 </style>
 </head>
 <body>
@@ -443,6 +461,40 @@ footer b{color:var(--texto)}
           <li>Lista en 10 días hábiles, con hasta 4 rondas de cambios</li>
         </ul>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt piezas" id="piezas-3d">
+  <div class="wrap">
+    <h2>Piezas en 3D para tu bar</h2>
+    <p class="lead">Con tu nombre o tu logo, para lo que más se pierde, se rompe o se mancha en un bar. Guardo el archivo de cada pieza: si un día te faltan, te hago más iguales.</p>
+    <ul class="pz-lista">
+      <li>
+        <div class="pz-cama"><span class="pz-muestra">Muestra</span><img src="img/3d/posavasos-560.webp" srcset="img/3d/posavasos-560.webp 560w, img/3d/posavasos-900.webp 900w" sizes="(min-width: 760px) 33vw, 100vw" width="900" height="675" loading="lazy" decoding="async" alt="Muestra: dibujo en 3D de una pila de posavasos verdes y uno negro, con «TU BAR» en relieve."></div>
+        <h3>Posavasos con tu logo</h3>
+        <p>En juegos de 6 u 8, con tu logo o tu nombre en relieve y en tus colores.</p>
+        <p class="pz-mat"><b>PETG</b>, que aguanta el agua y el sol de la terraza.</p>
+        <a class="pz-pedir" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20quiero%20presupuesto%20para%20posavasos%20con%20el%20logo%20de%20mi%20bar." target="_blank" rel="noopener noreferrer">Pedir presupuesto</a>
+      </li>
+      <li>
+        <div class="pz-cama"><span class="pz-muestra">Muestra</span><img src="img/3d/letrero-560.webp" srcset="img/3d/letrero-560.webp 560w, img/3d/letrero-900.webp 900w" sizes="(min-width: 760px) 33vw, 100vw" width="900" height="675" loading="lazy" decoding="async" alt="Muestra: dibujo en 3D de un letrero con luz que dice «TU BAR», el número de mesa 12 y un cartel de aseos."></div>
+        <h3>Letrero con luz, números de mesa y carteles</h3>
+        <p>El nombre de tu bar con luz detrás, los números de las mesas y los carteles de Aseos, Reservado o Cocina, todos con la misma letra.</p>
+        <p class="pz-mat"><b>PLA</b>, con luz LED por USB.</p>
+        <a class="pz-pedir" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20quiero%20presupuesto%20para%20un%20letrero%20con%20luz%2C%20n%C3%BAmeros%20de%20mesa%20o%20carteles%20para%20mi%20bar." target="_blank" rel="noopener noreferrer">Pedir presupuesto</a>
+      </li>
+      <li>
+        <div class="pz-cama"><span class="pz-muestra">Muestra</span><img src="img/3d/tacos-560.webp" srcset="img/3d/tacos-560.webp 560w, img/3d/tacos-900.webp 900w" sizes="(min-width: 760px) 33vw, 100vw" width="900" height="675" loading="lazy" decoding="async" alt="Muestra: dibujo en 3D de la pata de una silla con un taco negro de goma y tres tacos sueltos."></div>
+        <h3>Tacos para las sillas de la terraza</h3>
+        <p>A la medida de las patas de tus sillas y mesas, para que no rayen el suelo ni chirríen al arrastrarlas.</p>
+        <p class="pz-mat"><b>TPU</b>, una goma flexible.</p>
+        <a class="pz-pedir" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20quiero%20presupuesto%20para%20tacos%20de%20goma%20para%20las%20sillas%20de%20mi%20terraza." target="_blank" rel="noopener noreferrer">Pedir presupuesto</a>
+      </li>
+    </ul>
+    <div class="pz-pie">
+      <p>Las <a class="enl" href="#carta">tarjetas con el QR de tu carta</a> también se hacen para el wifi o para pedir reseñas en Google. Te digo el precio antes de empezar, sin compromiso. Las imágenes son dibujos en 3D de muestra.</p>
+      <a class="btn-2" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20quiero%20presupuesto%20para%20piezas%20en%203D%20para%20mi%20bar." target="_blank" rel="noopener noreferrer">Pedir presupuesto por WhatsApp</a>
     </div>
   </div>
 </section>
