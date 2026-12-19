@@ -12,7 +12,7 @@
 <meta name="description" content="Peluquería y estética en La Algaba. Consulta precios y pide tu cita en un minuto.">
 <link rel="stylesheet" href="/fonts/italiana-manrope-0b1652fe49.css">
 <style>
-/* Layout: salón luminoso — fondo nácar, berenjena para el texto, rosa empolvado de apoyo; lista de servicios con precio y duración y reserva por pasos */
+/* Layout: salón luminoso — fondo nácar, berenjena para el texto, rosa empolvado de apoyo; lista de servicios con precio y duración y la cita por WhatsApp */
 :root{
   --nacar:#fbf8f7;
   --blanco:#ffffff;
@@ -102,12 +102,6 @@ section{padding-block:64px}
 .paso h3{font-family:var(--texto);font-weight:800;font-size:.95rem;display:flex;gap:10px;align-items:center;margin-bottom:10px}
 .paso h3 span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--berenjena);color:#fff;font-size:.8rem}
 .paso select,.paso input{width:100%;font:inherit;font-size:max(16px,1em);padding:11px 12px;border:1px solid #dccbc7;border-radius:10px;background:#fff;color:var(--berenjena)}
-.dias,.horas{display:flex;flex-wrap:wrap;gap:8px}
-.dias button,.horas button{font:600 .9rem var(--texto);padding:9px 12px;border-radius:10px;border:1px solid #dccbc7;background:#fff;color:var(--berenjena);cursor:pointer;min-width:64px}
-.dias button span{display:block;font-size:.72rem;font-weight:500;color:var(--gris)}
-.dias button[aria-pressed="true"],.horas button[aria-pressed="true"]{background:var(--berenjena);border-color:var(--berenjena);color:#fff}
-.dias button[aria-pressed="true"] span{color:#e8d6dc}
-.horas button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
 .resumen{padding:14px 16px;border-radius:12px;background:#eaf6ef;color:#1f5236;font-size:.95rem}
 .resumen b{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
 .nota{font-size:.8rem;color:var(--gris)}
@@ -194,7 +188,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf6ef;color:#1f5236;pa
       </div>
       <div class="foto">
         <img src="img/estudio-nacar-1.webp" alt="Peluquera terminando un recogido a una clienta en el salón" width="900" height="1125">
-        <p class="chip"><b>Recogidos de Feria</b>Reserva tu hueco con antelación</p>
+        <p class="chip"><b>Recogidos de Feria</b>Pide tu cita con antelación</p>
       </div>
     </div>
   </div>
@@ -204,24 +198,24 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf6ef;color:#1f5236;pa
       <div class="cab"><div><p class="eti">Servicios y precios</p><h2>Sin sorpresas al pagar</h2></div><p>Precios orientativos para pelo medio. Si tienes el pelo muy largo o es tu primera vez con nosotras, te lo confirmamos antes de empezar.</p></div>
       <div class="cats" id="lista-servicios">
         <div class="cat"><h3>Corte y peinado</h3>
-          <div class="srv"><b>Corte de mujer</b><span class="dur">45 min</span><span class="pre">22 €</span><small>Lavado, corte y secado incluidos.</small><button type="button" data-srv="Corte de mujer">Reservar este</button></div>
-          <div class="srv"><b>Corte de caballero</b><span class="dur">30 min</span><span class="pre">12 €</span><button type="button" data-srv="Corte de caballero">Reservar este</button></div>
-          <div class="srv"><b>Lavar y peinar</b><span class="dur">30 min</span><span class="pre">15 €</span><small>Ondas, liso o con volumen.</small><button type="button" data-srv="Lavar y peinar">Reservar este</button></div>
-          <div class="srv"><b>Corte infantil</b><span class="dur">20 min</span><span class="pre">10 €</span><small>Hasta 10 años.</small><button type="button" data-srv="Corte infantil">Reservar este</button></div>
+          <div class="srv"><b>Corte de mujer</b><span class="dur">45 min</span><span class="pre">22 €</span><small>Lavado, corte y secado incluidos.</small><button type="button" data-srv="Corte de mujer">Pedir cita</button></div>
+          <div class="srv"><b>Corte de caballero</b><span class="dur">30 min</span><span class="pre">12 €</span><button type="button" data-srv="Corte de caballero">Pedir cita</button></div>
+          <div class="srv"><b>Lavar y peinar</b><span class="dur">30 min</span><span class="pre">15 €</span><small>Ondas, liso o con volumen.</small><button type="button" data-srv="Lavar y peinar">Pedir cita</button></div>
+          <div class="srv"><b>Corte infantil</b><span class="dur">20 min</span><span class="pre">10 €</span><small>Hasta 10 años.</small><button type="button" data-srv="Corte infantil">Pedir cita</button></div>
         </div>
         <div class="cat"><h3>Color</h3>
-          <div class="srv"><b>Tinte de raíz</b><span class="dur">1 h 15</span><span class="pre">30 €</span><small>Incluye lavado y secado.</small><button type="button" data-srv="Tinte de raíz">Reservar este</button></div>
-          <div class="srv"><b>Mechas balayage</b><span class="dur">2 h 30</span><span class="pre">desde 65 €</span><small>Te damos el precio exacto en el diagnóstico.</small><button type="button" data-srv="Mechas balayage">Reservar este</button></div>
-          <div class="srv"><b>Baño de color</b><span class="dur">45 min</span><span class="pre">25 €</span><button type="button" data-srv="Baño de color">Reservar este</button></div>
+          <div class="srv"><b>Tinte de raíz</b><span class="dur">1 h 15</span><span class="pre">30 €</span><small>Incluye lavado y secado.</small><button type="button" data-srv="Tinte de raíz">Pedir cita</button></div>
+          <div class="srv"><b>Mechas balayage</b><span class="dur">2 h 30</span><span class="pre">desde 65 €</span><small>Te damos el precio exacto en el diagnóstico.</small><button type="button" data-srv="Mechas balayage">Pedir cita</button></div>
+          <div class="srv"><b>Baño de color</b><span class="dur">45 min</span><span class="pre">25 €</span><button type="button" data-srv="Baño de color">Pedir cita</button></div>
         </div>
         <div class="cat"><h3>Tratamientos</h3>
-          <div class="srv"><b>Hidratación profunda</b><span class="dur">30 min</span><span class="pre">20 €</span><button type="button" data-srv="Hidratación profunda">Reservar este</button></div>
-          <div class="srv"><b>Alisado de keratina</b><span class="dur">2 h</span><span class="pre">desde 90 €</span><small>Dura entre 3 y 4 meses.</small><button type="button" data-srv="Alisado de keratina">Reservar este</button></div>
+          <div class="srv"><b>Hidratación profunda</b><span class="dur">30 min</span><span class="pre">20 €</span><button type="button" data-srv="Hidratación profunda">Pedir cita</button></div>
+          <div class="srv"><b>Alisado de keratina</b><span class="dur">2 h</span><span class="pre">desde 90 €</span><small>Dura entre 3 y 4 meses.</small><button type="button" data-srv="Alisado de keratina">Pedir cita</button></div>
         </div>
         <div class="cat"><h3>Estética</h3>
-          <div class="srv"><b>Diseño de cejas</b><span class="dur">15 min</span><span class="pre">8 €</span><button type="button" data-srv="Diseño de cejas">Reservar este</button></div>
-          <div class="srv"><b>Manicura semipermanente</b><span class="dur">45 min</span><span class="pre">18 €</span><button type="button" data-srv="Manicura semipermanente">Reservar este</button></div>
-          <div class="srv"><b>Depilación de labio</b><span class="dur">10 min</span><span class="pre">5 €</span><button type="button" data-srv="Depilación de labio">Reservar este</button></div>
+          <div class="srv"><b>Diseño de cejas</b><span class="dur">15 min</span><span class="pre">8 €</span><button type="button" data-srv="Diseño de cejas">Pedir cita</button></div>
+          <div class="srv"><b>Manicura semipermanente</b><span class="dur">45 min</span><span class="pre">18 €</span><button type="button" data-srv="Manicura semipermanente">Pedir cita</button></div>
+          <div class="srv"><b>Depilación de labio</b><span class="dur">10 min</span><span class="pre">5 €</span><button type="button" data-srv="Depilación de labio">Pedir cita</button></div>
         </div>
       </div>
       <div class="fiesta">
@@ -235,16 +229,14 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf6ef;color:#1f5236;pa
     <div class="wrap">
       <div>
         <p class="eti">Pedir cita</p>
-        <h2 style="font-size:clamp(2.4rem,5vw,3.4rem);margin:8px 0 18px">Elige y te confirmamos</h2>
+        <h2 style="font-size:clamp(2.4rem,5vw,3.4rem);margin:8px 0 18px">Dinos qué necesitas y te buscamos hueco</h2>
         <div class="pasos">
           <div class="paso"><h3><span>1</span>¿Qué te hacemos?</h3>
             <select id="c-srv" aria-label="Servicio"></select>
           </div>
-          <div class="paso"><h3><span>2</span>¿Qué día?</h3><div class="dias" id="c-dias"></div></div>
-          <div class="paso"><h3><span>3</span>¿A qué hora?</h3><div class="horas" id="c-horas"></div><p class="nota" style="margin-top:8px">Huecos de ejemplo. En la web real se ven los libres de verdad.</p></div>
-          <div class="paso"><h3 id="t-c-nombre"><span>4</span>Tu nombre</h3><input id="c-nombre" aria-labelledby="t-c-nombre" type="text" placeholder="Nombre y apellido" autocomplete="name"></div>
-          <div class="resumen" aria-live="polite"><b>Te enviamos esto por WhatsApp</b><span id="c-resumen"></span></div>
-          <button class="btn btn-1" type="button" id="c-enviar">Apúntame por WhatsApp</button>
+          <div class="paso"><h3 id="t-c-nombre"><span>2</span>Tu nombre</h3><input id="c-nombre" aria-labelledby="t-c-nombre" type="text" placeholder="Nombre y apellido" autocomplete="name"></div>
+          <div class="resumen" aria-live="polite"><b>Nos llega esto por WhatsApp</b><span id="c-resumen"></span></div>
+          <button class="btn btn-1" type="button" id="c-enviar">Pedir cita por WhatsApp</button>
         </div>
       </div>
       <div class="lado">
@@ -321,7 +313,6 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf6ef;color:#1f5236;pa
 (function(){
   var HORARIO={1:[],2:["10:00-14:00","17:00-20:30"],3:["10:00-14:00","17:00-20:30"],4:["10:00-14:00","17:00-20:30"],5:["10:00-14:00","17:00-20:30"],6:["09:30-14:30"],0:[]};
   var NOM=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
-  var CORTO=["dom","lun","mar","mié","jue","vie","sáb"];
   var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),o={};
   p.forEach(function(x){o[x.type]=x.value});
   var D={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[o.weekday],M=(+o.hour%24)*60+(+o.minute);
@@ -335,24 +326,13 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf6ef;color:#1f5236;pa
   var sel=document.getElementById("c-srv");
   document.querySelectorAll(".srv").forEach(function(s){var n=s.querySelector("b").textContent,pr=s.querySelector(".pre").textContent,du=s.querySelector(".dur").textContent;var op=document.createElement("option");op.value=n;op.textContent=n+" · "+pr+" · "+du;sel.appendChild(op)});
   var opf=document.createElement("option");opf.value="Recogido de fiesta";opf.textContent="Recogido de fiesta (prueba incluida)";sel.appendChild(opf);
-  // días: próximos 8 días abiertos
-  var cont=document.getElementById("c-dias"),estado={dia:null,hora:null};
-  var base=new Date(),n=0,i=0;
-  while(n<8&&i<20){var f=new Date(base.getTime()+i*864e5),wd=f.getDay();if(HORARIO[wd].length){(function(f,wd){var b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed","false");b.innerHTML=(i===0?"Hoy":CORTO[wd])+"<span>"+f.getDate()+"/"+(f.getMonth()+1)+"</span>";var esHoy=(i===0);b.addEventListener("click",function(){estado.dia={f:f,wd:wd,hoy:esHoy};cont.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});horas();pinta()});cont.appendChild(b)})(f,wd);n++}i++}
-  var hcont=document.getElementById("c-horas");
-  function horas(){
-    hcont.innerHTML="";estado.hora=null;if(!estado.dia)return;
-    var seed=estado.dia.f.getDate()*7;
-    HORARIO[estado.dia.wd].forEach(function(r){var a=r.split("-"),m=aMin(a[0]),fin=aMin(a[1])-30;for(;m<=fin;m+=30){var h=("0"+Math.floor(m/60)).slice(-2)+":"+("0"+m%60).slice(-2);var b=document.createElement("button");b.type="button";b.textContent=h;b.setAttribute("aria-pressed","false");seed=(seed*31+m)%97;if(seed%4===0||(estado.dia.hoy&&m<=M+30))b.disabled=true;b.addEventListener("click",function(){estado.hora=this.textContent;var me=this;hcont.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===me))});pinta()});hcont.appendChild(b)}});
-  }
-  cont.querySelector("button").click();
-  function msg(){var n=document.getElementById("c-nombre").value.trim()||"(tu nombre)";var d=estado.dia?estado.dia.f.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}):"(elige día)";return "Hola, soy "+n+". Quería cita para "+sel.value.toLowerCase()+" el "+d+" a las "+(estado.hora||"(elige hora)")+". ¡Gracias!"}
+  function msg(){var n=document.getElementById("c-nombre").value.trim()||"(tu nombre)";return "Hola, soy "+n+". Quería cita para "+sel.value.toLowerCase()+". ¿Qué día tenéis hueco? ¡Gracias!"}
   function pinta(){document.getElementById("c-resumen").textContent=msg()}
   sel.addEventListener("change",pinta);document.getElementById("c-nombre").addEventListener("input",pinta);pinta();
   document.querySelectorAll("[data-srv]").forEach(function(b){b.addEventListener("click",function(){sel.value=b.getAttribute("data-srv");pinta();document.getElementById("cita").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})})});
   var dlg=document.getElementById("aviso");
   document.getElementById("aviso-ok").addEventListener("click",function(){dlg.close()});
-  document.getElementById("c-enviar").addEventListener("click",function(){document.getElementById("aviso-p").textContent="En la web real, este botón abre WhatsApp con la cita ya escrita para el salón. El salón confirma y listo:";var pre=document.getElementById("aviso-msg");pre.hidden=false;pre.textContent=msg();if(dlg.showModal)dlg.showModal()});
+  document.getElementById("c-enviar").addEventListener("click",function(){document.getElementById("aviso-p").textContent="En la web real, este botón abre WhatsApp con este mensaje ya escrito. El día y la hora los habláis en el chat:";var pre=document.getElementById("aviso-msg");pre.hidden=false;pre.textContent=msg();if(dlg.showModal)dlg.showModal()});
 })();
 </script>
 

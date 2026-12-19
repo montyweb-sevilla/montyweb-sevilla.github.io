@@ -121,11 +121,10 @@ section{padding-block:64px}
 .filtros label{display:grid;gap:6px;font-weight:800;font-size:.92rem}
 .filtros select,.filtros input{width:100%;font:inherit;font-size:max(16px,1em);padding:11px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:#fff;color:var(--tinta)}
 .grupos{display:grid;gap:12px}
-.grupo{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;padding:16px 18px;border-radius:14px;background:#fff;color:var(--tinta);border:3px solid transparent;cursor:pointer;text-align:left;font:inherit}
-.grupo[aria-pressed="true"]{border-color:var(--ambar)}
+.grupo{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;padding:16px 18px;border-radius:14px;background:#fff;color:var(--tinta);text-align:left;font:inherit}
 .grupo b{font-size:1.05rem}
 .grupo small{grid-column:1/-1;color:var(--gris)}
-.grupo:disabled{opacity:.6;cursor:not-allowed}
+.grupo.completo{opacity:.6}
 .resumen{padding:14px 16px;border-radius:12px;background:#e7f6ee;color:#1d5338;font-size:.95rem}
 .resumen b{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
 .nota{font-size:.8rem;color:var(--gris)}
@@ -251,17 +250,17 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
 
   <section class="buscador" id="grupo">
     <div class="wrap">
-      <div class="cab"><div><p class="eti">Encuentra tu grupo</p><h2>Elige curso y asignatura y mira los huecos</h2></div><p>Te reservamos la clase de prueba en el grupo que te venga bien. Sin pagar nada.</p></div>
+      <div class="cab"><div><p class="eti">Encuentra tu grupo</p><h2>Elige curso y asignatura y mira los grupos</h2></div><p>Escríbenos y te decimos en qué grupo encaja mejor. La clase de prueba es gratis.</p></div>
       <div class="bus">
         <div class="filtros">
           <label>Curso<select id="g-curso"></select></label>
           <label>Asignatura<select id="g-asig"></select></label>
           <label>Nombre del alumno<input id="g-nombre" type="text" placeholder="Nombre" autocomplete="off"></label>
           <div class="resumen" aria-live="polite"><b>Nos llega esto por WhatsApp</b><span id="g-resumen"></span></div>
-          <button class="btn btn-am" type="button" id="g-enviar">Apúntame a la clase de prueba</button>
+          <button class="btn btn-am" type="button" id="g-enviar">Pedir la clase de prueba</button>
         </div>
         <div>
-          <div class="grupos" id="g-lista" role="group" aria-label="Grupos disponibles"></div>
+          <div class="grupos" id="g-lista" role="list" aria-label="Grupos de esa asignatura"></div>
           <p class="nota" style="margin-top:10px">Horarios y plazas de ejemplo. En la web real se actualizan cada vez que se llena un grupo.</p>
         </div>
       </div>
@@ -367,24 +366,23 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
     "2.º de Bachillerato":{"Matemáticas II":[["Lunes y miércoles","20:00 – 21:00",1]],"Historia de España":[["Martes y jueves","17:00 – 18:00",3]],"Selectividad (desde febrero)":[["Sábados","10:00 – 13:00",5]]},
     "Inglés adultos y certificados":{"B1":[["Martes y jueves","20:00 – 21:00",3]],"B2":[["Lunes y miércoles","20:00 – 21:00",1]],"C1":[["Viernes","18:00 – 20:00",2]]}
   };
-  var sc=document.getElementById("g-curso"),sa=document.getElementById("g-asig"),lista=document.getElementById("g-lista"),elegido=null;
+  var sc=document.getElementById("g-curso"),sa=document.getElementById("g-asig"),lista=document.getElementById("g-lista");
   Object.keys(CURSOS).forEach(function(c){var op=document.createElement("option");op.value=c;op.textContent=c;sc.appendChild(op)});
   sc.value="3.º y 4.º de ESO";
   function asigs(){sa.innerHTML="";Object.keys(CURSOS[sc.value]).forEach(function(a){var op=document.createElement("option");op.value=a;op.textContent=a;sa.appendChild(op)});grupos()}
   function grupos(){
-    lista.innerHTML="";elegido=null;
+    lista.innerHTML="";
     CURSOS[sc.value][sa.value].forEach(function(g){
-      var b=document.createElement("button");b.type="button";b.className="grupo";b.setAttribute("aria-pressed","false");
+      var b=document.createElement("div");b.className="grupo";b.setAttribute("role","listitem");
       var pl=g[2]===0?"Completo":(g[2]===1?"Queda 1 plaza":"Quedan "+g[2]+" plazas");
       b.innerHTML="<b></b><span class='plazas "+(g[2]===0?"llena":(g[2]<=2?"pocas":""))+"'>"+pl+"</span><small></small>";
       b.querySelector("b").textContent=g[0];b.querySelector("small").textContent=g[1]+" · máximo 6 alumnos";
-      if(g[2]===0)b.disabled=true;
-      b.addEventListener("click",function(){elegido=g;lista.querySelectorAll(".grupo").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});pinta()});
+      if(g[2]===0)b.className="grupo completo";
       lista.appendChild(b);
     });
-    var primero=lista.querySelector(".grupo:not(:disabled)");if(primero)primero.click();else pinta();
+    pinta();
   }
-  function msg(){var nm=document.getElementById("g-nombre").value.trim()||"(nombre del alumno)";return "Hola, quería reservar una clase de prueba para "+nm+", de "+sc.value+", en "+sa.value+(elegido?" ("+elegido[0].toLowerCase()+", "+elegido[1]+")":"")+". ¡Gracias!"}
+  function msg(){var nm=document.getElementById("g-nombre").value.trim()||"(nombre del alumno)";return "Hola, quería una clase de prueba para "+nm+", de "+sc.value+", en "+sa.value+". ¿Qué grupo le vendría bien? ¡Gracias!"}
   function pinta(){document.getElementById("g-resumen").textContent=msg()}
   sc.addEventListener("change",asigs);sa.addEventListener("change",grupos);document.getElementById("g-nombre").addEventListener("input",pinta);
   asigs();
@@ -392,7 +390,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
   var dlg=document.getElementById("aviso");
   function aviso(t,m){document.getElementById("aviso-p").textContent=t;var pre=document.getElementById("aviso-msg");pre.hidden=!m;pre.textContent=m||"";if(dlg.showModal)dlg.showModal()}
   document.getElementById("aviso-ok").addEventListener("click",function(){dlg.close()});
-  document.getElementById("g-enviar").addEventListener("click",function(){aviso("En la web real, este botón abre WhatsApp con la reserva ya escrita para la academia. Os contestan y listo:",msg())});
+  document.getElementById("g-enviar").addEventListener("click",function(){aviso("En la web real, este botón abre WhatsApp con este mensaje ya escrito. El grupo y el horario los habláis en el chat:",msg())});
   
 })();
 </script>

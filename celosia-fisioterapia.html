@@ -12,7 +12,7 @@
 <meta name="description" content="Clínica de fisioterapia en Mairena del Aljarafe. Dinos qué te duele, mira precios y pide cita en un minuto.">
 <link rel="stylesheet" href="/fonts/fraunces-figtree-e4602ff427.css">
 <style>
-/* Layout: clínica serena — blanco roto, verde azulado profundo y arena; buscador "¿qué te duele?", tratamientos con duración y precio, cita en cuatro pasos */
+/* Layout: clínica serena — blanco roto, verde azulado profundo y arena; buscador "¿qué te duele?", tratamientos con duración y precio, cita por WhatsApp */
 :root{
   --fondo:#f6f8f6;
   --blanco:#ffffff;
@@ -290,16 +290,14 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
     <div class="wrap">
       <div>
         <p class="eti">Pedir cita</p>
-        <h2 style="font-size:clamp(2rem,4.4vw,3rem);margin:8px 0 18px">Elige y te confirmamos</h2>
+        <h2 style="font-size:clamp(2rem,4.4vw,3rem);margin:8px 0 18px">Dinos qué necesitas y te buscamos hueco</h2>
         <div class="form">
           <div class="paso"><h3><span>1</span>¿Qué te trae por aquí?</h3>
             <select id="c-motivo" aria-label="Motivo de la cita"></select>
           </div>
-          <div class="paso"><h3><span>2</span>¿Qué día?</h3><div class="chips" id="c-dias"></div></div>
-          <div class="paso"><h3><span>3</span>¿A qué hora?</h3><div class="chips" id="c-horas"></div><p class="nota" style="margin-top:8px">Huecos de ejemplo. En la web real se ven los libres de verdad.</p></div>
-          <div class="paso"><h3 id="t-c-nombre"><span>4</span>Tu nombre</h3><input id="c-nombre" aria-labelledby="t-c-nombre" type="text" placeholder="Nombre y apellido" autocomplete="name"></div>
-          <div class="resumen" aria-live="polite"><b>Te enviamos esto por WhatsApp</b><span id="c-resumen"></span></div>
-          <button class="btn btn-1" type="button" id="c-enviar">Mándanos tu cita por WhatsApp</button>
+          <div class="paso"><h3 id="t-c-nombre"><span>2</span>Tu nombre</h3><input id="c-nombre" aria-labelledby="t-c-nombre" type="text" placeholder="Nombre y apellido" autocomplete="name"></div>
+          <div class="resumen" aria-live="polite"><b>Nos llega esto por WhatsApp</b><span id="c-resumen"></span></div>
+          <button class="btn btn-1" type="button" id="c-enviar">Pedir cita por WhatsApp</button>
         </div>
       </div>
       <div class="lado">
@@ -389,7 +387,6 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
 (function(){
   var HORARIO={1:["09:00-14:00","16:00-21:00"],2:["09:00-14:00","16:00-21:00"],3:["09:00-14:00","16:00-21:00"],4:["09:00-14:00","16:00-21:00"],5:["09:00-14:00","16:00-20:00"],6:["09:30-13:30"],0:[]};
   var NOM=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
-  var CORTO=["dom","lun","mar","mié","jue","vie","sáb"];
   var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),o={};
   p.forEach(function(x){o[x.type]=x.value});
   var D={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[o.weekday],M=(+o.hour%24)*60+(+o.minute);
@@ -418,18 +415,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
   // cita
   var sel=document.getElementById("c-motivo");
   ["Primera visita y valoración","Sesión de fisioterapia (ya soy paciente)","Fisioterapia deportiva","Suelo pélvico","Rehabilitación tras una operación","Bono de 5 sesiones","Fisioterapia a domicilio"].concat(ZONAS.map(function(z){return "Dolor: "+z.n.toLowerCase()})).forEach(function(t){var op=document.createElement("option");op.value=t;op.textContent=t;sel.appendChild(op)});
-  var cont=document.getElementById("c-dias"),estado={dia:null,hora:null};
-  var base=new Date(),n=0,i=0;
-  while(n<8&&i<20){var f=new Date(base.getTime()+i*864e5),wd=f.getDay();if(HORARIO[wd].length){(function(f,wd,esHoy){var b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed","false");b.innerHTML=(esHoy?"Hoy":CORTO[wd])+"<span>"+f.getDate()+"/"+(f.getMonth()+1)+"</span>";b.addEventListener("click",function(){estado.dia={f:f,wd:wd,hoy:esHoy};cont.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});horas();pinta()});cont.appendChild(b)})(f,wd,i===0);n++}i++}
-  var hcont=document.getElementById("c-horas");
-  function horas(){
-    hcont.innerHTML="";estado.hora=null;if(!estado.dia)return;
-    var seed=estado.dia.f.getDate()*11;
-    HORARIO[estado.dia.wd].forEach(function(r){var a=r.split("-"),m=aMin(a[0]),fin=aMin(a[1])-45;for(;m<=fin;m+=45){var h=("0"+Math.floor(m/60)).slice(-2)+":"+("0"+m%60).slice(-2);var b=document.createElement("button");b.type="button";b.textContent=h;b.setAttribute("aria-pressed","false");seed=(seed*29+m)%101;if(seed%3===0||(estado.dia.hoy&&m<=M+30))b.disabled=true;b.addEventListener("click",function(){estado.hora=this.textContent;var me=this;hcont.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===me))});pinta()});hcont.appendChild(b)}});
-    if(!hcont.querySelector("button:not(:disabled)")){var pz=document.createElement("p");pz.className="nota";pz.textContent="No quedan huecos este día. Prueba con otro.";hcont.appendChild(pz)}
-  }
-  cont.querySelector("button").click();
-  function msg(){var nm=document.getElementById("c-nombre").value.trim()||"(tu nombre)";var d=estado.dia?estado.dia.f.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}):"(elige día)";return "Hola, soy "+nm+". Quería cita para "+sel.value.charAt(0).toLowerCase()+sel.value.slice(1)+" el "+d+" a las "+(estado.hora||"(elige hora)")+". ¡Gracias!"}
+  function msg(){var nm=document.getElementById("c-nombre").value.trim()||"(tu nombre)";return "Hola, soy "+nm+". Quería cita para "+sel.value.charAt(0).toLowerCase()+sel.value.slice(1)+". ¿Qué día tenéis hueco? ¡Gracias!"}
   function pinta(){document.getElementById("c-resumen").textContent=msg()}
   sel.addEventListener("change",pinta);document.getElementById("c-nombre").addEventListener("input",pinta);pinta();
   function irACita(motivo){sel.value=motivo;pinta();document.getElementById("cita").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
@@ -438,7 +424,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
   var dlg=document.getElementById("aviso");
   function aviso(t,m){document.getElementById("aviso-p").textContent=t;var pre=document.getElementById("aviso-msg");pre.hidden=!m;pre.textContent=m||"";if(dlg.showModal)dlg.showModal()}
   document.getElementById("aviso-ok").addEventListener("click",function(){dlg.close()});
-  document.getElementById("c-enviar").addEventListener("click",function(){aviso("En la web real, este botón abre WhatsApp con la cita ya escrita para la clínica. La clínica confirma y listo:",msg())});
+  document.getElementById("c-enviar").addEventListener("click",function(){aviso("En la web real, este botón abre WhatsApp con este mensaje ya escrito. El día y la hora los habláis en el chat:",msg())});
   document.getElementById("b-llamar").addEventListener("click",function(e){e.preventDefault();aviso("En la web real, este botón llama directamente a la clínica desde el móvil.")});
 })();
 </script>
