@@ -1,5 +1,5 @@
-:HL["/carta/hermandad-del-rocio/_next/static/chunks/19kio3is7hmm6.css","style"]
+:HL["/carta/hermandad-del-rocio/_next/static/chunks/17cvdrow2-rpc.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"type","t":"d","k":"alergenos","s":["admin"]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"menu","h":262240,"c":"$Q2"}]]
-0:{"b":"iN1zgRZghZ9Nfo5CIUI8h","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"WnQWYT7R4PPDCFn80mkxz","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

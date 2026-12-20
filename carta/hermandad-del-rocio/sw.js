@@ -2,7 +2,7 @@
    - Páginas: primero la red (para ver siempre lo último) y, sin conexión, la última copia guardada.
    - Archivos de la web (_next/static, iconos, alérgenos, fuentes): se guardan y se sirven al instante.
    - Firestore no se toca: los datos en vivo siguen llegando como siempre. */
-const VERSION = 'hermandad-v11' // v11 (16/12/2026, noche): precios nuevos y el variado de chacina, para que la carta abierta se ponga al día; v10 (16/12/2026, noche): comprobación de que la carta se pone al día sola en la primera visita; v9 (16/12/2026, noche): la carta se pone al día sola, sin recargar (Sergio): las páginas se piden siempre al servidor, sin la copia guardada del navegador; v8 (16/12/2026, noche): el panel también, con los colores de la Purísima; v7 (16/12/2026, noche): la carta pasa a los colores de la Purísima (Manuel la eligió), con iconos e imagen de compartir nuevos; v6 (16/12/2026, noche): temas de prueba ?tema=pavo y ?tema=purisima, y los escudos en plata y en azul; v5 (16/12/2026, tarde): escudo dorado sin marco en la carta y en los iconos; v4: iconos con el escudo. Los PNG se sirven de la caché, así que hay que cambiarla
+const VERSION = 'hermandad-v12' // v12 (20/12/2026): panel más sencillo para Manuel, con vídeo de ayuda; v11 (16/12/2026, noche): precios nuevos y el variado de chacina, para que la carta abierta se ponga al día; v10 (16/12/2026, noche): comprobación de que la carta se pone al día sola en la primera visita; v9 (16/12/2026, noche): la carta se pone al día sola, sin recargar (Sergio): las páginas se piden siempre al servidor, sin la copia guardada del navegador; v8 (16/12/2026, noche): el panel también, con los colores de la Purísima; v7 (16/12/2026, noche): la carta pasa a los colores de la Purísima (Manuel la eligió), con iconos e imagen de compartir nuevos; v6 (16/12/2026, noche): temas de prueba ?tema=pavo y ?tema=purisima, y los escudos en plata y en azul; v5 (16/12/2026, tarde): escudo dorado sin marco en la carta y en los iconos; v4: iconos con el escudo. Los PNG se sirven de la caché, así que hay que cambiarla
 // La carta vive en donmonty.es/carta/hermandad-del-rocio/ (lib/basePath.ts)
 const BASE = '/carta/hermandad-del-rocio'
 const PAGES = ['/', '/menu/admin/', '/menu/tapas/', '/menu/medias/', '/menu/alergenos/'].map((p) => BASE + p)
@@ -88,7 +88,7 @@ async function networkFirst(req, fallbackUrl) {
 
 self.addEventListener('fetch', (event) => {
   const req = event.request
-  if (req.method !== 'GET') return
+  if (req.method !== 'GET' || req.headers.has('range') || req.url.endsWith('.mp4')) return
   const url = new URL(req.url)
 
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
