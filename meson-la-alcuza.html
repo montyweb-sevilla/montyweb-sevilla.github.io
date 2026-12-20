@@ -8,8 +8,7 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Mesón La Alcuza</title>
 <link rel="canonical" href="https://donmonty.es/meson-la-alcuza.html">
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Cocina andaluza en La Algaba: guisos, pescaíto y arroces. Reserva tu mesa por WhatsApp.">
+<meta name="description" content="Cocina andaluza en La Algaba: guisos, pescaíto y arroces. Mira la carta, el horario de hoy y cómo llegar.">
 <link rel="stylesheet" href="/fonts/gloock-figtree-b988453cf0.css">
 <style>
 /* Layout: casa encalada — blanco de cal, azul de azulejo y albero; foto grande arriba, carta en dos columnas, barra de acciones fija en móvil */
@@ -128,8 +127,8 @@ section{padding-block:64px}
 .ejemplo{font-size:.8rem;color:var(--gris)}
 @media (max-width:860px){.opiniones{grid-template-columns:1fr}}
 
-/* reservas */
-.reservas .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px}
+/* visita */
+.visita .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px}
 form.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:26px;border:1px solid var(--linea);border-radius:6px}
 form.res label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.92rem}
 form.res input,form.res select{font:inherit;font-size:max(16px,1em);font-weight:400;padding:11px 12px;border:1px solid #c9d2e0;border-radius:6px;background:#fff;color:var(--tinta);min-width:0}
@@ -144,7 +143,7 @@ form.res .ancho{grid-column:1/-1}
 .horario td{padding:8px 0;border-bottom:1px solid var(--linea)}
 .horario td:last-child{text-align:right}
 .horario tr.hoy td{font-weight:700;color:var(--azul)}
-@media (max-width:860px){.reservas .wrap{grid-template-columns:1fr}form.res{grid-template-columns:1fr}}
+@media (max-width:860px){.visita .wrap{grid-template-columns:1fr}form.res{grid-template-columns:1fr}}
 
 /* dónde */
 .donde .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
@@ -176,7 +175,14 @@ dialog::backdrop{background:rgba(24,32,46,.55)}
 dialog .in{padding:24px;display:grid;gap:12px}
 dialog h3{font-size:1.5rem;color:var(--azul-osc)}
 dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;padding:12px 14px;border-radius:6px;margin:0}
+/* 20/12/2026: toques de 48 px y lo nuevo de la muestra */
+.btn,.barra .btn,.chips a,header.top .marca{min-height:48px}
+header.top .marca{justify-content:center}
+.chips a{display:inline-flex;align-items:center;padding:8px 18px}
+/* 20/12/2026, tras la revision */
+.menu-dia{margin:0 0 30px}
 </style>
+<!--og--><meta property="og:type" content="website"><meta property="og:site_name" content="Don Monty"><meta property="og:title" content="Mesón La Alcuza · web de muestra"><meta property="og:description" content="Cocina andaluza en La Algaba: guisos, pescaíto y arroces. Mira la carta, el horario de hoy y cómo llegar."><meta property="og:url" content="https://donmonty.es/meson-la-alcuza.html"><meta property="og:image" content="https://donmonty.es/og/meson-la-alcuza.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!--fin-og-->
 </head>
 <body>
 
@@ -187,9 +193,9 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
   <div class="wrap">
     <a class="marca" href="#inicio"><b>Mesón La Alcuza</b><span>La Algaba · Sevilla</span></a>
     <nav class="menu" aria-label="Secciones">
-      <a href="#carta">La carta</a><a href="#casa">De la casa</a><a href="#opiniones">Opiniones</a><a href="#donde">Dónde estamos</a>
+      <a href="#carta">La carta</a><a href="#casa">De la casa</a><a href="#donde">Dónde estamos</a>
     </nav>
-    <a class="btn btn-1 btn-sm" href="#reservar">Guárdame mesa</a>
+    <button class="btn btn-1 btn-sm" type="button" data-demo="llamar">Llámanos</button>
   </div>
 </header>
 
@@ -202,7 +208,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
         <p class="lema">Guisos de cuchara, pescaíto frito y arroces hechos al momento, en pleno centro de La Algaba.</p>
         <p class="estado" id="estado"><i></i><span>Hoy abrimos de 13:00 a 16:30 y de 20:30 a 23:30</span></p>
         <div class="acciones">
-          <a class="btn btn-1" href="#reservar">Guárdame una mesa</a>
+          <button class="btn btn-1" type="button" data-demo="llamar">Llámanos</button>
           <a class="btn btn-2" href="#carta">¿Qué hay de comer?</a>
         </div>
         <div class="datos">
@@ -212,7 +218,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
         </div>
       </div>
       <figure class="foto-hero" style="margin:0">
-        <img src="img/meson-la-alcuza-1.webp" alt="Mesa con paella, tostas, chacinas y tinto de verano" width="1400" height="1190">
+        <img src="img/meson-la-alcuza-1.webp" fetchpriority="high" alt="Mesa con paella, tostas, chacinas y tinto de verano" width="1400" height="1190">
         <figcaption>Viernes de arroz y tapeo</figcaption>
       </figure>
     </div>
@@ -224,7 +230,12 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
     <div class="wrap">
       <div class="cabeza">
         <div><p class="eyebrow">Carta</p><h2>Lo que sale de nuestra cocina</h2></div>
-        <p>Cocinamos con producto del día. Si tienes alguna alergia, dínoslo al reservar y te contamos qué puedes tomar.</p>
+        <p>Cocinamos con producto del día. Si tienes alguna alergia, dínoslo al llegar y te contamos qué puedes tomar.</p>
+      </div>
+      <div class="menu-dia">
+        <div class="precio-grande">12,50 €</div>
+        <p><b>Menú del día, de lunes a viernes al mediodía.</b><br>Primero, segundo, postre o café, pan y bebida. Cambia cada día: lo publicamos por la mañana en Instagram.</p>
+        <a class="btn btn-2" href="#donde">¿Cómo se llega?</a>
       </div>
       <div class="chips" aria-label="Ir a">
         <a href="#entrantes">Entrantes</a><a href="#pescaito">Pescaíto</a><a href="#carnes">Carnes</a><a href="#arroces">Arroces</a><a href="#postres">Postres</a>
@@ -244,7 +255,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
           <div class="plato"><b>Chocos fritos</b><span class="precio">12,00 €</span><small>Choco de Huelva, rebozado fino.</small></div>
           <div class="plato"><b>Boquerones fritos</b><span class="precio">10,00 €</span><small>Con limón y sal en escamas.</small></div>
           <div class="plato"><b>Gambas al ajillo</b><span class="precio">13,50 €</span><small>En cazuela de barro, con guindilla.</small></div>
-          <div class="plato"><b>Pescado del día a la sal</b><span class="precio">S/M</span><small>Pregunta qué ha llegado hoy de la lonja.</small></div>
+          <div class="plato"><b>Pescado del día a la sal</b><span class="precio">Según mercado</span><small>Pregunta qué ha llegado hoy de la lonja.</small></div>
         </div>
         <div class="grupo" id="carnes">
           <h3>Carnes</h3>
@@ -269,11 +280,6 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
           <div class="plato"><b>Torrijas <span class="tag">Cuaresma</span></b><span class="precio">5,00 €</span><small>De vino dulce y miel, solo en temporada.</small></div>
         </div>
       </div>
-      <div class="menu-dia">
-        <div class="precio-grande">12,50 €</div>
-        <p><b>Menú del día, de lunes a viernes al mediodía.</b><br>Primero, segundo, postre o café, pan y bebida. Cambia cada día: lo publicamos por la mañana en Instagram.</p>
-        <a class="btn btn-2" href="#reservar">Hoy como aquí</a>
-      </div>
     </div>
   </section>
 
@@ -291,33 +297,15 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
     </div>
   </section>
 
-  <section id="opiniones">
-    <div class="wrap">
-      <div class="cabeza">
-        <div><p class="eyebrow">Opiniones en Google</p><h2>Lo que dicen de nosotros</h2></div>
-        
-      </div>
-      <div class="ops"><div class="op" style="grid-column:1/-1"><p style="font-size:1.25rem;font-weight:700;line-height:1.35">Aquí salen tus reseñas de Google, con tu nota de verdad.</p><p>Las que ya te han dejado tus clientes, tal cual. En esta muestra no ponemos ninguna: no inventamos opiniones.</p></div></div>
-    </div>
-  </section>
 
   <div class="cenefa" role="presentation"></div>
 
-  <section class="reservas" id="reservar">
+  <section class="visita" id="visita">
     <div class="wrap">
       <div>
-        <p class="eyebrow">Reservas</p>
-        <h2 style="font-size:clamp(2rem,4vw,2.8rem);color:var(--azul-osc);margin:6px 0 10px">Reserva tu mesa en un minuto</h2>
-        <p style="color:var(--gris);margin-bottom:22px">Rellena esto y nos llega por WhatsApp con todo escrito. Te confirmamos enseguida.</p>
-        <form class="res" id="form-res" novalidate>
-          <label for="r-dia">Día<input id="r-dia" type="date" required></label>
-          <label for="r-hora">Hora<select id="r-hora"><option>13:30</option><option selected>14:00</option><option>14:30</option><option>15:00</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option></select></label>
-          <label for="r-pers">Personas<select id="r-pers"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>Más de 8</option></select></label>
-          <label for="r-zona">Dónde<select id="r-zona"><option>Comedor</option><option>Terraza</option><option>Me da igual</option></select></label>
-          <label class="ancho" for="r-nombre">Nombre<input id="r-nombre" type="text" placeholder="Tu nombre" autocomplete="name"></label>
-          <div class="vista" id="vista" aria-live="polite"><b>Así nos llega tu mensaje</b><span id="vista-txt"></span></div>
-          <button class="btn btn-1 ancho" type="submit">Pídenos la mesa por WhatsApp</button>
-        </form>
+        <p class="eyebrow">Ven a vernos</p>
+        <h2 style="font-size:clamp(2rem,4vw,2.8rem);color:var(--azul-osc);margin:6px 0 10px">Llámanos o pásate cuando quieras</h2>
+        <p style="color:var(--gris);margin-bottom:22px">Aquí tienes el teléfono, el horario y cómo llegar.</p>
       </div>
       <div class="lado">
         <div class="tarjeta">
@@ -351,24 +339,24 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
   </section>
 </main>
 
+<!--cta--><aside class="la-mia" style="padding:34px 18px 38px;background:#0E1B2B;color:#F3F6FA;text-align:center;font-size:1.05rem;line-height:1.45"><p style="margin:0 auto 16px;max-width:34ch;color:inherit"><b style="color:inherit;font-size:1.3rem">¿Te gusta? Te hago la tuya.</b><br>Con el nombre de tu negocio, gratis para que la veas.</p><a href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20muestra%20de%20Mes%C3%B3n%20La%20Alcuza%20y%20quiero%20una%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;background:#3DDC97;color:#06251A;font-weight:700;text-decoration:none">Quiero una así</a><p style="margin:10px 0 0"><a href="/" style="display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline">Ver más en donmonty.es</a></p></aside><!--fin-cta-->
 <footer>
   <div class="wrap">
     <div><b>Mesón La Alcuza</b> · Calle Real, 24 · La Algaba (Sevilla) · 955 00 00 00</div>
-    <div class="legal"><a href="#inicio">Aviso legal</a><a href="#inicio">Política de privacidad</a><span>Esta web no usa cookies de seguimiento.</span></div>
+    <div class="legal"><span>Esta web no usa cookies de seguimiento.</span></div>
     <div class="firma">Web de muestra diseñada por <b>Monty</b> (<a href="/aviso-legal.html">aviso legal y privacidad</a>). Hacemos webs para bares, restaurantes y tiendas de Sevilla.</div>
-    <div class="firma">Lista para Google y para los asistentes de IA (ChatGPT, Gemini, Meta AI): leen la carta, el horario y cómo reservar.</div>
   </div>
 </footer>
 
 <div class="barra" aria-label="Acciones rápidas">
   <div class="fila">
     <button class="btn btn-2" type="button" data-demo="llamar">Llámanos</button>
-    <a class="btn btn-1" href="#reservar">Una mesa</a>
-    <a class="btn btn-2" href="#donde">Vente</a>
+    <a class="btn btn-1" href="#carta">La carta</a>
+    <a class="btn btn-2" href="#donde">Cómo llegar</a>
   </div>
 </div>
 
-<dialog id="aviso">
+<dialog id="aviso" aria-labelledby="aviso-t">
   <div class="in">
     <h3 id="aviso-t">Esto es una muestra</h3>
     <p id="aviso-p"></p>
@@ -378,7 +366,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
 </dialog>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Restaurant","name":"Mesón La Alcuza","url":"https://donmonty.es/meson-la-alcuza.html","description":"Cocina andaluza en La Algaba: guisos, pescaíto y arroces. Reserva tu mesa por WhatsApp.","telephone":"+34 955 00 00 00","address":{"@type":"PostalAddress","streetAddress":"Calle Real, 24","postalCode":"41980","addressLocality":"La Algaba","addressRegion":"Sevilla","addressCountry":"ES"},"servesCuisine":"Andaluza","priceRange":"€€","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"13:00","closes":"16:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday"],"opens":"20:30","closes":"23:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"20:30","closes":"00:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday"],"opens":"13:00","closes":"17:00"}],"hasMenu":{"@type":"Menu","name":"Carta","inLanguage":"es","hasMenuSection":[{"@type":"MenuSection","name":"Entrantes","hasMenuItem":[{"@type":"MenuItem","name":"Salmorejo con jamón y huevo","description":"Tomate de la vega, aceite de oliva virgen extra y pan de pueblo.","offers":{"@type":"Offer","price":"6.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Espinacas con garbanzos","description":"Receta sevillana de toda la vida, con comino y pan frito.","offers":{"@type":"Offer","price":"7.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Croquetas caseras de puchero","description":"Con la carne del puchero del día anterior, como en casa.","offers":{"@type":"Offer","price":"9.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Ensaladilla de la casa","description":"Con atún, gambas y picos.","offers":{"@type":"Offer","price":"6.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Chacinas ibéricas","description":"Lomo, salchichón y queso curado de oveja.","offers":{"@type":"Offer","price":"14.00","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Pescaíto","hasMenuItem":[{"@type":"MenuItem","name":"Adobo de cazón","description":"Marinado desde la víspera con comino, orégano y vinagre.","offers":{"@type":"Offer","price":"11.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Chocos fritos","description":"Choco de Huelva, rebozado fino.","offers":{"@type":"Offer","price":"12.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Boquerones fritos","description":"Con limón y sal en escamas.","offers":{"@type":"Offer","price":"10.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gambas al ajillo","description":"En cazuela de barro, con guindilla.","offers":{"@type":"Offer","price":"13.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Pescado del día a la sal","description":"Pregunta qué ha llegado hoy de la lonja."}]},{"@type":"MenuSection","name":"Carnes","hasMenuItem":[{"@type":"MenuItem","name":"Carrillada ibérica al Pedro Ximénez","description":"Guisada a fuego lento, con patatas a lo pobre.","offers":{"@type":"Offer","price":"14.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Rabo de toro","description":"Deshuesado, en su salsa de vino tinto.","offers":{"@type":"Offer","price":"15.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Presa ibérica a la brasa","description":"Con pimientos asados y sal gorda.","offers":{"@type":"Offer","price":"17.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Solomillo al whisky","description":"Con ajos laminados y patatas fritas caseras.","offers":{"@type":"Offer","price":"13.50","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Arroces","hasMenuItem":[{"@type":"MenuItem","name":"Paella de marisco","description":"Gambas, mejillones, almejas y calamar.","offers":{"@type":"Offer","price":"15.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Arroz negro con alioli","description":"Con tinta de choco y su alioli casero.","offers":{"@type":"Offer","price":"14.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Arroz meloso de carrillada","description":"Con setas de temporada.","offers":{"@type":"Offer","price":"15.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Arroz caldoso de bogavante","description":"Medio bogavante por persona.","offers":{"@type":"Offer","price":"24.00","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Postres caseros","hasMenuItem":[{"@type":"MenuItem","name":"Tocino de cielo","description":"Con caramelo tostado.","offers":{"@type":"Offer","price":"5.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tarta de queso al horno","description":"Cremosa por dentro.","offers":{"@type":"Offer","price":"5.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Arroz con leche","description":"Con canela y piel de limón.","offers":{"@type":"Offer","price":"4.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Torrijas","description":"De vino dulce y miel, solo en temporada.","offers":{"@type":"Offer","price":"5.00","priceCurrency":"EUR"}}]}]},"acceptsReservations":true,"potentialAction":{"@type":"ReserveAction","name":"Reservar mesa por WhatsApp","target":{"@type":"EntryPoint","urlTemplate":"https://wa.me/34955000000","inLanguage":"es","actionPlatform":["https://schema.org/DesktopWebPlatform","https://schema.org/MobileWebPlatform"]},"result":{"@type":"FoodEstablishmentReservation","name":"Reserva de mesa"}}}
+{"@context":"https://schema.org","@type":"Restaurant","name":"Mesón La Alcuza","url":"https://donmonty.es/meson-la-alcuza.html","description":"Cocina andaluza en La Algaba: guisos, pescaíto y arroces. Mira la carta, el horario de hoy y cómo llegar.","telephone":"+34 955 00 00 00","address":{"@type":"PostalAddress","streetAddress":"Calle Real, 24","postalCode":"41980","addressLocality":"La Algaba","addressRegion":"Sevilla","addressCountry":"ES"},"servesCuisine":"Andaluza","priceRange":"€€","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"13:00","closes":"16:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday"],"opens":"20:30","closes":"23:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"20:30","closes":"00:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday"],"opens":"13:00","closes":"17:00"}],"hasMenu":{"@type":"Menu","name":"Carta","inLanguage":"es","hasMenuSection":[{"@type":"MenuSection","name":"Entrantes","hasMenuItem":[{"@type":"MenuItem","name":"Salmorejo con jamón y huevo","description":"Tomate de la vega, aceite de oliva virgen extra y pan de pueblo.","offers":{"@type":"Offer","price":"6.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Espinacas con garbanzos","description":"Receta sevillana de toda la vida, con comino y pan frito.","offers":{"@type":"Offer","price":"7.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Croquetas caseras de puchero","description":"Con la carne del puchero del día anterior, como en casa.","offers":{"@type":"Offer","price":"9.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Ensaladilla de la casa","description":"Con atún, gambas y picos.","offers":{"@type":"Offer","price":"6.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Chacinas ibéricas","description":"Lomo, salchichón y queso curado de oveja.","offers":{"@type":"Offer","price":"14.00","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Pescaíto","hasMenuItem":[{"@type":"MenuItem","name":"Adobo de cazón","description":"Marinado desde la víspera con comino, orégano y vinagre.","offers":{"@type":"Offer","price":"11.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Chocos fritos","description":"Choco de Huelva, rebozado fino.","offers":{"@type":"Offer","price":"12.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Boquerones fritos","description":"Con limón y sal en escamas.","offers":{"@type":"Offer","price":"10.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gambas al ajillo","description":"En cazuela de barro, con guindilla.","offers":{"@type":"Offer","price":"13.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Pescado del día a la sal","description":"Pregunta qué ha llegado hoy de la lonja."}]},{"@type":"MenuSection","name":"Carnes","hasMenuItem":[{"@type":"MenuItem","name":"Carrillada ibérica al Pedro Ximénez","description":"Guisada a fuego lento, con patatas a lo pobre.","offers":{"@type":"Offer","price":"14.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Rabo de toro","description":"Deshuesado, en su salsa de vino tinto.","offers":{"@type":"Offer","price":"15.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Presa ibérica a la brasa","description":"Con pimientos asados y sal gorda.","offers":{"@type":"Offer","price":"17.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Solomillo al whisky","description":"Con ajos laminados y patatas fritas caseras.","offers":{"@type":"Offer","price":"13.50","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Arroces","hasMenuItem":[{"@type":"MenuItem","name":"Paella de marisco","description":"Gambas, mejillones, almejas y calamar.","offers":{"@type":"Offer","price":"15.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Arroz negro con alioli","description":"Con tinta de choco y su alioli casero.","offers":{"@type":"Offer","price":"14.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Arroz meloso de carrillada","description":"Con setas de temporada.","offers":{"@type":"Offer","price":"15.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Arroz caldoso de bogavante","description":"Medio bogavante por persona.","offers":{"@type":"Offer","price":"24.00","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Postres caseros","hasMenuItem":[{"@type":"MenuItem","name":"Tocino de cielo","description":"Con caramelo tostado.","offers":{"@type":"Offer","price":"5.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tarta de queso al horno","description":"Cremosa por dentro.","offers":{"@type":"Offer","price":"5.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Arroz con leche","description":"Con canela y piel de limón.","offers":{"@type":"Offer","price":"4.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Torrijas","description":"De vino dulce y miel, solo en temporada.","offers":{"@type":"Offer","price":"5.00","priceCurrency":"EUR"}}]}]}}
 </script>
 <script>
 (function(){
@@ -412,16 +400,6 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
     tramos.forEach(function(r){var a=r.split("-");if(!prox&&ahora.min<aMin(a[0]))prox=a[0]});
     txt.textContent = prox ? "Cerrado ahora · abrimos hoy a las "+prox : (tramos.length? "Ya hemos cerrado por hoy · mañana te esperamos" : "Hoy descansamos · te esperamos mañana");
   }
-  // reserva
-  var f=document.getElementById("form-res"), dia=document.getElementById("r-dia");
-  var hoy=new Date(); dia.value=hoy.toISOString().slice(0,10); dia.min=dia.value;
-  function msg(){
-    var d=dia.value?new Date(dia.value+"T12:00:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}):"(elige día)";
-    var n=document.getElementById("r-nombre").value.trim()||"(tu nombre)";
-    return "Hola, soy "+n+". Quería reservar mesa para "+document.getElementById("r-pers").value+" el "+d+" a las "+document.getElementById("r-hora").value+" ("+document.getElementById("r-zona").value.toLowerCase()+"). ¡Gracias!";
-  }
-  function pinta(){document.getElementById("vista-txt").textContent=msg()}
-  f.addEventListener("input",pinta); f.addEventListener("change",pinta); pinta();
   var dlg=document.getElementById("aviso");
   function aviso(t,p,m){
     document.getElementById("aviso-t").textContent=t; document.getElementById("aviso-p").textContent=p;
@@ -429,7 +407,6 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e9f7ee;color:#1d5134;pa
     if(dlg.showModal) dlg.showModal();
   }
   document.getElementById("aviso-ok").addEventListener("click",function(){dlg.close()});
-  f.addEventListener("submit",function(e){e.preventDefault();aviso("Así funcionaría","En la web real, este botón abre WhatsApp con este mensaje ya escrito, listo para enviar al mesón:",msg())});
   document.querySelectorAll("[data-demo=llamar]").forEach(function(b){b.addEventListener("click",function(){aviso("Así funcionaría","En la web real, este botón llama directamente al restaurante con un toque.")})});
   document.querySelectorAll("[data-copiar]").forEach(function(b){b.addEventListener("click",function(){
     var v=b.getAttribute("data-copiar");

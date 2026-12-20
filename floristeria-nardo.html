@@ -163,7 +163,10 @@ dialog::backdrop{background:rgba(36,25,31,.55)}
 dialog .in{padding:22px;display:grid;gap:12px}
 dialog h3{font-size:1.5rem;color:var(--buganvilla)}
 dialog pre{white-space:pre-wrap;font:inherit;background:#e6f4ec;color:#1d5338;padding:12px;border-radius:12px;margin:0}
+.chips button:disabled{opacity:.45}
+@media (max-width:880px) and (max-height:700px){.vista svg{max-height:min(24vh,180px)}}
 </style>
+<!--og--><meta property="og:type" content="website"><meta property="og:site_name" content="Don Monty"><meta property="og:title" content="Floristería Nardo · web de muestra"><meta property="og:description" content="Floristería en Tomares: haz tu ramo en el móvil, míralo antes de pedirlo y encárgalo por WhatsApp, para recoger o a domicilio. Web de muestra de Monty."><meta property="og:url" content="https://donmonty.es/floristeria-nardo.html"><meta property="og:image" content="https://donmonty.es/og/floristeria-nardo.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!--fin-og-->
 </head>
 <body>
 
@@ -202,7 +205,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e6f4ec;color:#1d5338;pa
         <div class="opciones">
           <div class="paso"><h3><span>1</span>Las flores</h3><div class="flores" id="o-flores" role="group" aria-label="Las flores"></div><p class="ayuda">Puedes mezclar varias.</p></div>
           <div class="paso"><h3><span>2</span>El tamaño</h3><div class="chips" id="o-tam" role="group" aria-label="El tamaño"></div></div>
-          <div class="paso"><h3><span>3</span>Los colores</h3><div class="chips" id="o-tono" role="group" aria-label="Los colores"></div><p class="ayuda">Cambia el color de las rosas y los tulipanes.</p></div>
+          <div class="paso" id="paso-tono"><h3><span>3</span>Los colores</h3><div class="chips" id="o-tono" role="group" aria-label="Los colores"></div><p class="ayuda" id="ayuda-tono">Cambia el color de las rosas y los tulipanes.</p></div>
           <div class="paso"><h3><span>4</span>El papel</h3><div class="chips" id="o-papel" role="group" aria-label="El papel"></div></div>
           <div class="paso"><h3><span>5</span>¿Lo recoges o te lo llevamos?</h3><div class="chips" id="o-entrega" role="group" aria-label="La entrega"></div>
             <input id="o-dir" type="text" placeholder="Calle y pueblo. Ej.: Calle Real, 3, Castilleja" autocomplete="street-address" hidden aria-label="Dirección de entrega"><p class="ayuda" id="ayuda-entrega">Llevamos a Tomares, Castilleja, Bormujos, San Juan y Mairena.</p></div>
@@ -210,7 +213,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e6f4ec;color:#1d5338;pa
             <input id="o-fecha" type="date" hidden aria-label="Fecha de entrega"><p class="ayuda">Para el mismo día, encárgalo antes de las 13:00.</p></div>
           <div class="paso"><h3 id="t-msg"><span>7</span>La tarjeta (si quieres)</h3><input id="o-msg" type="text" maxlength="90" placeholder="Ej.: ¡Felicidades, mamá!" aria-labelledby="t-msg"></div>
           <div class="pedido">
-            <div class="resumen" aria-live="polite"><b>Tu ramo</b><span id="resumen"></span></div>
+            <div class="resumen"><b>Tu ramo</b><span id="resumen"></span></div>
             <div class="precio"><span>Precio orientativo</span><strong id="precio">38 €</strong></div>
             <button class="btn btn-1" type="button" id="pedir">Pedir este ramo por WhatsApp</button>
             <p class="nota">Precios de ejemplo. Te confirmamos el precio y la hora por WhatsApp antes de prepararlo.</p>
@@ -228,7 +231,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e6f4ec;color:#1d5338;pa
         <article class="ocasion"><h3>Cumpleaños</h3><p>Girasoles y tulipanes de colores, con su tarjeta. Si es una sorpresa, se lo llevamos a casa.</p><button class="btn btn-1" type="button" data-preset="cumple">Preparar el ramo</button></article>
         <article class="ocasion"><h3>Para mamá</h3><p>Rosas y nardos en tonos rosas, que huelen a casa. También para el Día de la Madre.</p><button class="btn btn-1" type="button" data-preset="madre">Preparar el ramo</button></article>
         <article class="ocasion"><h3>Bodas</h3><p>El ramo de novia, los prendidos y los centros de la iglesia. Eso lo hablamos en persona, con tiempo.</p><button class="btn btn-3" type="button" data-boda>Pedir cita para la boda</button></article>
-        <article class="ocasion"><h3>Navidad</h3><p>Flores de Pascua, centros de mesa y coronas para la puerta. Las tenemos hasta Reyes.</p><button class="btn btn-1" type="button" data-preset="navidad">Preparar un ramo blanco</button></article>
+        <article class="ocasion"><h3>Navidad</h3><p>Rosas y nardos blancos, con la tarjeta ya escrita. También hay flores de Pascua y coronas: pregúntanos.</p><button class="btn btn-1" type="button" data-preset="navidad">Preparar un ramo blanco</button></article>
         <article class="ocasion serena"><h3>Despedidas</h3><p>Coronas, centros y ramos de condolencia, con entrega en el tanatorio. Llámanos y nos ocupamos.</p><a class="btn btn-3" href="#llamar" data-llamar>Llamar</a></article>
       </div>
     </div>
@@ -237,7 +240,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e6f4ec;color:#1d5338;pa
   <section id="flores" style="padding-top:0">
     <div class="wrap">
       <div class="pizarra">
-        <div class="cab"><h2>Esta semana tenemos</h2><p>Flor fresca, de lunes a sábado. Si buscas una que no está, pregúntanos.</p></div>
+        <div class="cab"><h2>Esta semana tenemos</h2><p>Flor fresca todos los días que abrimos. Si buscas una que no está, pregúntanos.</p></div>
         <ul class="lista-flores">
           <li><b>Rosas</b><span>rojas, rosas, blancas y de jardín</span></li>
           <li><b>Nardos</b><span>los de siempre, por varas</span></li>
@@ -253,7 +256,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e6f4ec;color:#1d5338;pa
   <section style="padding-top:0">
     <div class="wrap">
       <div class="cab"><h2>Lo que dicen los clientes</h2></div>
-      <div class="resenas"><p><b>Aquí salen tus reseñas de Google, con tu nota de verdad.</b></p><p>Las que ya te han dejado tus clientes, tal cual. En esta muestra no ponemos ninguna: no inventamos opiniones.</p></div>
+      <div class="resenas"><p><b>Aquí salen tus reseñas de Google, con tu nota de verdad.</b></p><p>Las que ya te han dejado tus clientes, tal cual.</p></div>
     </div>
   </section>
 
@@ -279,12 +282,13 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e6f4ec;color:#1d5338;pa
         <div class="cab" style="margin-bottom:10px"><h2>La tienda</h2></div>
         <p style="font-weight:700;font-size:1.1rem">Calle de la Huerta, 9 · 41940 Tomares (Sevilla)</p>
         <p style="color:var(--gris);margin:6px 0 16px">Junto a la plaza. Para recoger un encargo, aparca un momento en la puerta.</p>
-        <a class="btn btn-2" href="https://www.google.com/maps/search/?api=1&amp;query=Tomares+Sevilla" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="btn btn-2" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+de+la+Huerta+9%2C+Tomares%2C+Sevilla" target="_blank" rel="noopener">Cómo llegar</a>
       </div>
     </div>
   </section>
 </main>
 
+<!--cta--><aside class="la-mia" style="padding:34px 18px 38px;background:#0E1B2B;color:#F3F6FA;text-align:center;font-size:1.05rem;line-height:1.45"><p style="margin:0 auto 16px;max-width:34ch;color:inherit"><b style="color:inherit;font-size:1.3rem">¿Te gusta? Te hago la tuya.</b><br>Con el nombre de tu negocio, gratis para que la veas.</p><a href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20muestra%20de%20Florister%C3%ADa%20Nardo%20y%20quiero%20una%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;background:#3DDC97;color:#06251A;font-weight:700;text-decoration:none">Quiero una así</a><p style="margin:10px 0 0"><a href="/" style="display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline">Ver más en donmonty.es</a></p></aside><!--fin-cta-->
 <footer>
   <div class="wrap">
     <div><b>Floristería Nardo</b> · Calle de la Huerta, 9 · Tomares (Sevilla) · 955 00 00 00</div>
@@ -297,7 +301,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e6f4ec;color:#1d5338;pa
   <a class="btn btn-1" href="#ramo" id="barra-wa">WhatsApp</a>
 </div></div>
 
-<dialog id="aviso"><div class="in"><h3>Así funcionaría</h3><p id="aviso-p"></p><pre id="aviso-msg" hidden></pre><button class="btn btn-2" type="button" id="aviso-ok">¡Vale!</button></div></dialog>
+<dialog id="aviso" aria-labelledby="aviso-t"><div class="in"><h3 id="aviso-t">Así funcionaría</h3><p id="aviso-p"></p><pre id="aviso-msg" hidden></pre><button class="btn btn-2" type="button" id="aviso-ok">¡Vale!</button></div></dialog>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Florist","name":"Floristería Nardo (muestra, floristería inventada)","telephone":"+34 955 00 00 00","address":{"@type":"PostalAddress","streetAddress":"Calle de la Huerta, 9","postalCode":"41940","addressLocality":"Tomares","addressRegion":"Sevilla","addressCountry":"ES"},"areaServed":["Tomares","Castilleja de la Cuesta","Bormujos","San Juan de Aznalfarache","Mairena del Aljarafe"]}
@@ -328,7 +332,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e6f4ec;color:#1d5338;pa
   document.getElementById("aviso-ok").addEventListener("click",function(){dlg.close()});
   document.querySelectorAll("[data-llamar]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();aviso("En la web real, este botón llama directamente a la floristería desde el móvil.")})});
   document.querySelector("[data-boda]").addEventListener("click",function(){aviso("En la web real, este botón abre WhatsApp con este mensaje ya escrito:","Hola, me caso el día ___ y quería pedir cita para hablar del ramo de novia y los centros. Gracias.")});
-  document.getElementById("barra-wa").addEventListener("click",function(e){e.preventDefault();aviso("En la web real, este botón abre WhatsApp con la floristería:","Hola, quería encargar un ramo.")});
+  document.getElementById("barra-wa").addEventListener("click",function(e){e.preventDefault();aviso("En la web real, este botón abre WhatsApp con la floristería:",tocado?frase().wa:"Hola, quería encargar un ramo.")});
 
   /* ---------- el ramo ---------- */
   var FLORES=[
@@ -346,7 +350,9 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e6f4ec;color:#1d5338;pa
   ];
   var PAPEL=[{id:"kraft",n:"Kraft",a:"#c59b6d",b:"#dcbc93",l:"#9a7448"},{id:"blanco",n:"Blanco",a:"#f6f2ee",b:"#ffffff",l:"#cfc5bb"},{id:"rosa",n:"Rosa palo",a:"#efc3d2",b:"#f7dde6",l:"#c98aa1"}];
   var ENTREGA=[{id:"tienda",n:"Lo recojo"},{id:"casa",n:"A domicilio",s:"+5 €"}];
+  var tocado=false;
   var DIAS=[{id:"hoy",n:"Hoy"},{id:"man",n:"Mañana"},{id:"otro",n:"Otro día"}];
+  if(M>=780||!HORARIO[D].length)DIAS.shift(); // para hoy, solo antes de las 13:00
 
   var E={flores:["rosas","nardos"],tam:"med",tono:"blancos",papel:"kraft",entrega:"tienda",dia:"man",fecha:iso(HOY+2*864e5),msg:""};
 
@@ -405,8 +411,8 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e6f4ec;color:#1d5338;pa
   var ICO={rosas:'<svg viewBox="-20 -20 40 40" aria-hidden="true">'+rosa("#e0648c")+'</svg>',girasoles:'<svg viewBox="-24 -24 48 48" aria-hidden="true">'+girasol()+'</svg>',tulipanes:'<svg viewBox="-18 -18 36 36" aria-hidden="true">'+tulipan("#f28c28")+'</svg>',nardos:'<svg viewBox="-20 -36 40 56" aria-hidden="true">'+nardo()+'</svg>'};
   function grupo(id,ops,clave,html){var c=document.getElementById(id);c.innerHTML="";
     ops.forEach(function(q){var b=document.createElement("button");b.type="button";b.setAttribute("data-v",q.id);b.innerHTML=html?html(q):q.n+(q.s?" <small>"+q.s+"</small>":"");
-      b.addEventListener("click",function(){
-        if(clave==="flores"){var i=E.flores.indexOf(q.id);if(i>-1){if(E.flores.length===1)return;E.flores.splice(i,1)}else E.flores.push(q.id);E.flores.sort(function(a,b){return orden(a)-orden(b)})}
+      b.addEventListener("click",function(){tocado=true;
+        if(clave==="flores"){var i=E.flores.indexOf(q.id);if(i>-1){if(E.flores.length===1){aviso("Tiene que quedar al menos una flor. Elige otra y después quitas esta.");return}E.flores.splice(i,1)}else E.flores.push(q.id);E.flores.sort(function(a,b){return orden(a)-orden(b)})}
         else E[clave]=q.id;
         todo(clave==="flores"||clave==="tam"||clave==="tono"?"brota":clave==="papel"?"dibuja":"no");
       });c.appendChild(b)})}
@@ -430,6 +436,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e6f4ec;color:#1d5338;pa
     fecha.hidden=E.dia!=="otro";
   }
   function pinta(){
+    document.querySelectorAll("#o-tono button").forEach(function(b){b.disabled=!llevaTono()});document.getElementById("ayuda-tono").textContent=llevaTono()?"Cambia el color de las rosas y los tulipanes.":"Añade rosas o tulipanes para elegir el color.";
     var f=frase();document.getElementById("resumen").textContent=f.res;document.getElementById("precio").textContent=precio()+" €";
     var tj=document.getElementById("tarjeta");tj.hidden=!E.msg;document.getElementById("tarjeta-p").textContent=E.msg;
   }
@@ -437,7 +444,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e6f4ec;color:#1d5338;pa
   todo("dibuja");
   if(matchMedia("(min-width:881px)").matches)dibuja(false,{flores:["rosas","girasoles","tulipanes","nardos"],tam:"gra",tono:"alegres",papel:"kraft"},"dibujo-portada");
 
-  document.getElementById("pedir").addEventListener("click",function(){aviso("En la web real, este botón abre WhatsApp con el pedido ya escrito:",frase().wa)});
+  document.getElementById("pedir").addEventListener("click",function(){var di=document.getElementById("o-dir");if(E.entrega==="casa"&&!di.value.trim()){aviso("Falta la dirección. Dinos la calle y el pueblo y te llevamos el ramo.");dlg.addEventListener("close",function(){di.focus()},{once:true});return}aviso("En la web real, este botón abre WhatsApp con el pedido ya escrito:",frase().wa)});
 
   /* ---------- ocasiones: dejan el ramo preparado ---------- */
   var PRE={

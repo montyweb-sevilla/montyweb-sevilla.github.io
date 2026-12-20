@@ -8,7 +8,6 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Obrador La Espiga</title>
 <link rel="canonical" href="https://donmonty.es/obrador-la-espiga.html">
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Panadería y confitería en La Algaba: pan de horno cada mañana, dulces de temporada y tartas por encargo.">
 <link rel="stylesheet" href="/fonts/youngserif-nunitosans-4ae8f61b84.css">
 <style>
@@ -19,7 +18,7 @@
   --corteza:#3e2616;
   --corteza-2:#6b4a33;
   --trigo:#e2ac34;
-  --oliva:#6f7d4c;
+  --oliva:#5a6a38;
   --linea:#eadfce;
   --display:"Young Serif", Georgia, "Times New Roman", serif;
   --texto:"Nunito Sans", "Segoe UI", system-ui, sans-serif;
@@ -163,7 +162,12 @@ dialog::backdrop{background:rgba(62,38,22,.5)}
 dialog .in{padding:24px;display:grid;gap:12px}
 dialog h3{font-size:1.8rem}
 dialog pre{white-space:pre-wrap;font:inherit;background:#eaf3e2;color:#33461d;padding:12px 14px;border-radius:12px;margin:0}
+/* 20/12/2026: toques de 48 px y lo nuevo de la muestra */
+.btn,.barra .btn,header.top .marca{min-height:48px}
+/* 20/12/2026, tras la revision */
+.eti{font-size:.88rem;letter-spacing:.08em}.hornadas li small,.mes small,.tamanos th,.vista b{font-size:.9rem;letter-spacing:.02em}.aviso48{font-size:1rem}.marca span{font-size:.8rem;letter-spacing:.06em}
 </style>
+<!--og--><meta property="og:type" content="website"><meta property="og:site_name" content="Don Monty"><meta property="og:title" content="Obrador La Espiga · web de muestra"><meta property="og:description" content="Panadería y confitería en La Algaba: pan de horno cada mañana, dulces de temporada y tartas por encargo."><meta property="og:url" content="https://donmonty.es/obrador-la-espiga.html"><meta property="og:image" content="https://donmonty.es/og/obrador-la-espiga.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!--fin-og-->
 </head>
 <body>
 
@@ -204,7 +208,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf3e2;color:#33461d;pa
 
   <section id="pan">
     <div class="wrap">
-      <div class="cab"><div><p class="eti">Nuestro pan</p><h2>Lo de cada día</h2></div><p>Te lo guardamos si nos escribes antes de las 11. Los domingos, mejor encargarlo el sábado.</p></div>
+      <div class="cab"><div><p class="eti">Nuestro pan</p><h2>Lo de cada día</h2></div><p>Te lo guardamos si nos escribes antes de las 11. Los domingos, mejor encargarlo el sábado. Si tienes alguna alergia o intolerancia, pregúntanos y te decimos qué puedes tomar.</p></div>
       <div class="fichas">
         <article class="ficha"><img src="img/obrador-la-espiga-2.webp" alt="Hogazas de centeno con espigas de trigo" loading="lazy" decoding="async"><div class="cuerpo"><h3>Pan de pueblo</h3><ul><li><span>Hogaza de 1/2 kg</span><span>1,80 €</span></li><li><span>Pan de centeno <span class="tag">Masa madre</span></span><span>2,40 €</span></li><li><span>Integral con semillas</span><span>2,20 €</span></li></ul></div></article>
         <article class="ficha"><img src="img/obrador-la-espiga-3.webp" alt="Dos barras de pan con greña sobre madera" loading="lazy" decoding="async"><div class="cuerpo"><h3>Barras y teleras</h3><ul><li><span>Telera sevillana</span><span>1,10 €</span></li><li><span>Barra de viena</span><span>0,90 €</span></li><li><span>Pan cateto</span><span>1,30 €</span></li></ul></div></article>
@@ -249,7 +253,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf3e2;color:#33461d;pa
         <label class="ancho" for="t-texto">Texto en la tarta<input id="t-texto" type="text" placeholder="Ej.: ¡Felices 7, Lucía!" maxlength="40"></label>
         <label class="ancho" for="t-nombre">Tu nombre<input id="t-nombre" type="text" placeholder="Nombre" autocomplete="name"></label>
         <p class="aviso48">Encárgala con al menos 48 horas. Para dos pisos, con una semana.</p>
-        <div class="vista" aria-live="polite"><b>Así nos llega tu encargo</b><span id="t-vista"></span></div>
+        <div class="vista"><b>Así nos llega tu encargo</b><span id="t-vista"></span></div>
         <button class="btn btn-1 ancho" type="submit">Encárgala por WhatsApp</button>
       </form>
     </div>
@@ -270,7 +274,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf3e2;color:#33461d;pa
   <section>
     <div class="wrap">
       <div class="cab"><div><p class="eti">Opiniones en Google</p><h2>Lo que dicen los vecinos</h2></div></div>
-      <div class="ops"><div class="op" style="grid-column:1/-1"><p style="font-size:1.25rem;font-weight:700;line-height:1.35">Aquí salen tus reseñas de Google, con tu nota de verdad.</p><p>Las que ya te han dejado tus clientes, tal cual. En esta muestra no ponemos ninguna: no inventamos opiniones.</p></div></div>
+      <div class="ops"><div class="op" style="grid-column:1/-1"><p style="font-size:1.25rem;font-weight:700;line-height:1.35">Aquí salen tus reseñas de Google, con tu nota de verdad.</p><p>Las que ya te han dejado tus clientes, tal cual.</p></div></div>
     </div>
   </section>
 
@@ -282,10 +286,11 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf3e2;color:#33461d;pa
   </section>
 </main>
 
+<!--cta--><aside class="la-mia" style="padding:34px 18px 38px;background:#0E1B2B;color:#F3F6FA;text-align:center;font-size:1.05rem;line-height:1.45"><p style="margin:0 auto 16px;max-width:34ch;color:inherit"><b style="color:inherit;font-size:1.3rem">¿Te gusta? Te hago la tuya.</b><br>Con el nombre de tu negocio, gratis para que la veas.</p><a href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20muestra%20de%20Obrador%20La%20Espiga%20y%20quiero%20una%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;background:#3DDC97;color:#06251A;font-weight:700;text-decoration:none">Quiero una así</a><p style="margin:10px 0 0"><a href="/" style="display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline">Ver más en donmonty.es</a></p></aside><!--fin-cta-->
 <footer>
   <div class="wrap">
     <div><b>Obrador La Espiga</b> · Calle Larga, 41 · La Algaba (Sevilla) · 955 00 00 00</div>
-    <div class="legal"><span>Aviso legal</span><span>Política de privacidad</span><span>Sin cookies de seguimiento</span></div>
+    <div class="legal"><span>Esta web no usa cookies de seguimiento</span></div>
     <div class="firma">Web de muestra diseñada por <b>Monty</b> (<a href="/aviso-legal.html">aviso legal y privacidad</a>). Hacemos webs para panaderías, bares y tiendas de Sevilla.</div>
   </div>
 </footer>
@@ -293,13 +298,13 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf3e2;color:#33461d;pa
 <div class="barra" aria-label="Acciones rápidas"><div class="fila">
   <a class="btn btn-2" href="#pan">El pan</a>
   <a class="btn btn-1" href="#tartas">Tu tarta</a>
-  <a class="btn btn-2" href="#donde">Vente</a>
+  <a class="btn btn-2" href="#donde">Cómo llegar</a>
 </div></div>
 
-<dialog id="aviso"><div class="in"><h3>Así funcionaría</h3><p id="aviso-p"></p><pre id="aviso-msg" hidden></pre><button class="btn btn-1" type="button" id="aviso-ok">¡Vale!</button></div></dialog>
+<dialog id="aviso" aria-labelledby="aviso-t"><div class="in"><h3 id="aviso-t">Así funcionaría</h3><p id="aviso-p"></p><pre id="aviso-msg" hidden></pre><button class="btn btn-1" type="button" id="aviso-ok">¡Vale!</button></div></dialog>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Bakery","name":"Obrador La Espiga","priceRange":"€","telephone":"+34 955 00 00 00","address":{"@type":"PostalAddress","streetAddress":"Calle Larga, 41","postalCode":"41980","addressLocality":"La Algaba","addressRegion":"Sevilla","addressCountry":"ES"}}
+{"@context":"https://schema.org","@type":"Bakery","name":"Obrador La Espiga","priceRange":"€","telephone":"+34 955 00 00 00","address":{"@type":"PostalAddress","streetAddress":"Calle Larga, 41","postalCode":"41980","addressLocality":"La Algaba","addressRegion":"Sevilla","addressCountry":"ES"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"07:00","closes":"14:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"17:30","closes":"20:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"08:00","closes":"14:00"}]}
 </script>
 <script>
 (function(){
@@ -313,18 +318,20 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf3e2;color:#33461d;pa
   [1,2,3,4,5,6,0].forEach(function(d){var tr=document.createElement("tr");if(d===D)tr.className="hoy";tr.innerHTML="<td>"+NOM[d]+(d===D?" (hoy)":"")+"</td><td>"+HORARIO[d].join(" y ").replace(/-/g," – ")+"</td>";tb.appendChild(tr)});
   // hornadas
   var items=[].slice.call(document.querySelectorAll("#h-lista li")),prox=null;
-  if(D===0){items[2].classList.add("pasada");items[2].querySelector("small").textContent="Domingo: no hay"}
-  items.forEach(function(li){var m=aMin(li.getAttribute("data-h"));if(m+30<=M)li.classList.add("pasada");else if(!prox&&!(D===0&&li===items[2])){prox=li}});
+  // solo las hornadas que caen con la tienda abierta
+  if(HORARIO[D]&&HORARIO[D].length)items=items.filter(function(li){var m=aMin(li.getAttribute("data-h")),si=HORARIO[D].some(function(r){var a=r.split("-");return m>=aMin(a[0])&&m<aMin(a[1])});li.hidden=!si;return si});
+  document.getElementById("h-lista").style.gridTemplateColumns="repeat("+Math.max(items.length,1)+",minmax(0,1fr))";
+  items.forEach(function(li){var m=aMin(li.getAttribute("data-h"));if(m+30<=M)li.classList.add("pasada");else if(!prox){prox=li}});
   var est=document.getElementById("h-estado");
   if(prox){prox.classList.add("proxima");var m=aMin(prox.getAttribute("data-h"));est.textContent=(M>=m)?"Saliendo del horno ahora":"Próxima a las "+prox.getAttribute("data-h")}
-  else est.textContent="Mañana a las 7:00, la primera";
+  else est.textContent="Mañana, más";
   // temporada
   document.querySelectorAll(".mes").forEach(function(m){if(m.getAttribute("data-meses").split(",").map(Number).indexOf(MES)>-1)m.classList.add("ahora")});
   // encargo
   var dia=document.getElementById("t-dia"),min=new Date(Date.now()+2*864e5);dia.value=min.toISOString().slice(0,10);dia.min=dia.value;
   function v(id){return document.getElementById(id).value}
   function msg(){var d=dia.value?new Date(dia.value+"T12:00:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}):"(elige día)";var t=v("t-texto").trim();var n=v("t-nombre").trim()||"(tu nombre)";return "Hola, soy "+n+". Quería encargar una tarta de "+v("t-sabor").toLowerCase()+" de "+v("t-rac")+" raciones para recoger el "+d+" "+v("t-hora").toLowerCase()+"."+(t?" Con el texto: «"+t+"».":"")+" ¡Gracias!"}
-  var f=document.getElementById("form-enc");function pinta(){document.getElementById("t-vista").textContent=msg()}
+  var f=document.getElementById("form-enc");function pinta(){var g=v("t-rac")==="25",mi=new Date(Date.now()+(g?7:2)*864e5).toISOString().slice(0,10);dia.min=mi;if(dia.value&&dia.value<mi)dia.value=mi;var wd=dia.value?new Date(dia.value+"T12:00:00").getDay():1,h=document.getElementById("t-hora"),no=HORARIO[wd]&&HORARIO[wd].length===1;h.options[1].disabled=no;if(no)h.selectedIndex=0;document.getElementById("t-vista").textContent=msg()}
   f.addEventListener("input",pinta);f.addEventListener("change",pinta);pinta();
   var dlg=document.getElementById("aviso");document.getElementById("aviso-ok").addEventListener("click",function(){dlg.close()});
   f.addEventListener("submit",function(e){e.preventDefault();document.getElementById("aviso-p").textContent="En la web real, este botón abre WhatsApp con el encargo ya escrito para el obrador:";var pre=document.getElementById("aviso-msg");pre.hidden=false;pre.textContent=msg();if(dlg.showModal)dlg.showModal()});

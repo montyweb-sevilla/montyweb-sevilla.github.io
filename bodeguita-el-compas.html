@@ -8,8 +8,7 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bodeguita El Compás</title>
 <link rel="canonical" href="https://donmonty.es/bodeguita-el-compas.html">
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Bar de tapas en Sevilla: tapas, medias y raciones, cerveza bien fría y terraza. Reservas para grupos por WhatsApp.">
+<meta name="description" content="Bar de tapas en Sevilla: tapas, medias y raciones, cerveza bien fría y terraza. Mira la carta y llámanos con un toque.">
 <link rel="stylesheet" href="/fonts/bigshouldersdisplay-caveat-worksans-a7f13ddba8.css">
 <style>
 /* Layout: pizarra de bar — fondo verde pizarra, letra de tiza para lo del día, carta en tabla tapa/media/ración, barra de acciones fija en móvil */
@@ -102,7 +101,7 @@ table.precios th:first-child{text-align:left;padding-left:0}
 table.precios td{padding:11px 10px;border-bottom:1px solid var(--linea);text-align:right;white-space:nowrap}
 table.precios td:first-child{text-align:left;white-space:normal;padding-left:0}
 table.precios td small{display:block;color:var(--tiza-2);font-size:.85rem}
-table.precios td.no{color:#5c6a61}
+table.precios td.no{color:#a3aea6}
 .bebidas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:34px}
 .bebida{padding:16px;border-radius:8px;background:var(--pizarra-3);display:flex;flex-direction:column;gap:2px}
 .bebida b{font-family:var(--rotulo);font-size:1.8rem;color:var(--cerveza);line-height:1}
@@ -164,7 +163,13 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 dialog .in{padding:24px;display:grid;gap:12px}
 dialog h3{font-size:2rem;color:var(--cerveza)}
 dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;padding:12px 14px;border-radius:6px;margin:0}
+/* 20/12/2026: toques de 48 px y lo nuevo de la muestra */
+.btn,.barra .btn,.chips a{min-height:48px}
+header.top .marca{min-height:48px;display:grid;align-content:center}
+.chips a{display:inline-flex;align-items:center;padding:8px 16px}
+@media (max-width:600px){table.precios{min-width:0}table.precios th{padding:8px 0 8px 10px}table.precios td{padding:11px 0 11px 10px}}
 </style>
+<!--og--><meta property="og:type" content="website"><meta property="og:site_name" content="Don Monty"><meta property="og:title" content="Bodeguita El Compás · web de muestra"><meta property="og:description" content="Bar de tapas en Sevilla: tapas, medias y raciones, cerveza bien fría y terraza. Mira la carta y llámanos con un toque."><meta property="og:url" content="https://donmonty.es/bodeguita-el-compas.html"><meta property="og:image" content="https://donmonty.es/og/bodeguita-el-compas.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!--fin-og-->
 </head>
 <body>
 
@@ -175,19 +180,19 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;pa
   <div class="wrap">
     <a class="marca" href="#inicio"><b>El Compás</b><span>Bodeguita · Sevilla</span></a>
     <nav class="menu" aria-label="Secciones"><a href="#hoy">Hoy</a><a href="#carta">Tapas</a><a href="#bar">El bar</a><a href="#grupos">Grupos</a></nav>
-    <a class="btn btn-1 btn-sm" href="#carta">¿Qué hay hoy?</a>
+    <a class="btn btn-1 btn-sm" href="#hoy">¿Qué hay hoy?</a>
   </div>
 </header>
 
 <main id="inicio">
   <div class="hero">
-    <img class="fondo" src="img/bodeguita-el-compas-1.webp" alt="Patatas bravas con su salsa y un vermut en la barra">
+    <img class="fondo" fetchpriority="high" src="img/bodeguita-el-compas-1.webp" alt="Patatas bravas con su salsa y un vermut en la barra">
     <div class="wrap">
       <p class="eti">Bar de tapas · Desde 1994</p>
       <h1>Bodeguita El Compás</h1>
       <p class="lema">Tapas de las de siempre y la cerveza más fría del barrio.</p>
       <p class="estado" id="estado"><i></i><span>Hoy abrimos de 12:00 a 16:30 y de 20:00 a 00:30</span></p>
-      <div class="acciones"><a class="btn btn-1" href="#carta">Mira qué tapas hay hoy</a><a class="btn btn-2" href="#grupos">Venimos en pandilla</a></div>
+      <div class="acciones"><a class="btn btn-1" href="#hoy">Mira qué tapas hay hoy</a><a class="btn btn-2" href="#grupos">Venimos en pandilla</a></div>
       <div class="datos"><span>Tapas desde 2,50 €</span><span>Terraza con sombra</span><span>Ponemos el fútbol</span></div>
     </div>
   </div>
@@ -211,11 +216,11 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;pa
 
   <section class="carta" id="carta">
     <div class="wrap">
-      <div class="cab"><div><p class="eti">La carta</p><h2>Tapa, media o ración</h2></div><p>Pide una tapa para probar, una media para compartir o la ración entera. Lo que tenga un guion no se sirve en ese tamaño.</p></div>
+      <div class="cab"><div><p class="eti">La carta</p><h2>Tapa, media o ración</h2></div><p>Pide una tapa para probar, una media para compartir o la ración entera. Lo que tenga un guion no se sirve en ese tamaño. Si tienes alguna alergia o intolerancia, pregúntanos y te decimos qué puedes tomar.</p></div>
       <div class="chips"><a href="#frias">Frías</a><a href="#calientes">Calientes</a><a href="#fritos">Fritos</a><a href="#montaditos">Montaditos</a><a href="#bebida">Para beber</a></div>
       <div class="tabla-wrap">
         <table class="precios" id="frias"><caption>Frías</caption>
-          <thead><tr><th scope="col">Tapa</th><th scope="col">Tapa</th><th scope="col">Media</th><th scope="col">Ración</th></tr></thead>
+          <thead><tr><th scope="col">Plato</th><th scope="col">Tapa</th><th scope="col">Media</th><th scope="col">Ración</th></tr></thead>
           <tbody>
             <tr><td>Ensaladilla de la casa<small>Con gambas y picos</small></td><td>2,50 €</td><td>6,00 €</td><td>9,00 €</td></tr>
             <tr><td>Salmorejo<small>Con jamón y huevo duro</small></td><td>2,50 €</td><td class="no">–</td><td>7,00 €</td></tr>
@@ -224,7 +229,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;pa
           </tbody>
         </table>
         <table class="precios" id="calientes"><caption>Calientes</caption>
-          <thead><tr><th scope="col">Tapa</th><th scope="col">Tapa</th><th scope="col">Media</th><th scope="col">Ración</th></tr></thead>
+          <thead><tr><th scope="col">Plato</th><th scope="col">Tapa</th><th scope="col">Media</th><th scope="col">Ración</th></tr></thead>
           <tbody>
             <tr><td>Espinacas con garbanzos</td><td>2,80 €</td><td>6,50 €</td><td class="no">–</td></tr>
             <tr><td>Solomillo al whisky<small>Con patatas fritas caseras</small></td><td>3,50 €</td><td>8,00 €</td><td>13,00 €</td></tr>
@@ -233,7 +238,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;pa
           </tbody>
         </table>
         <table class="precios" id="fritos"><caption>Fritos</caption>
-          <thead><tr><th scope="col">Tapa</th><th scope="col">Tapa</th><th scope="col">Media</th><th scope="col">Ración</th></tr></thead>
+          <thead><tr><th scope="col">Plato</th><th scope="col">Tapa</th><th scope="col">Media</th><th scope="col">Ración</th></tr></thead>
           <tbody>
             <tr><td>Croquetas de puchero<small>La tapa son dos</small></td><td>2,50 €</td><td>6,00 €</td><td>10,00 €</td></tr>
             <tr><td>Adobo de cazón</td><td>3,00 €</td><td>7,50 €</td><td>12,00 €</td></tr>
@@ -242,7 +247,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;pa
           </tbody>
         </table>
         <table class="precios" id="montaditos"><caption>Montaditos y bocatas</caption>
-          <thead><tr><th scope="col">Tapa</th><th scope="col">Montadito</th><th scope="col">Bocata</th><th scope="col">&nbsp;</th></tr></thead>
+          <thead><tr><th scope="col">Plato</th><th scope="col">Montadito</th><th scope="col">Bocata</th><th scope="col">&nbsp;</th></tr></thead>
           <tbody>
             <tr><td>Pringá de la casa</td><td>2,50 €</td><td>5,50 €</td><td class="no"></td></tr>
             <tr><td>Serranito<small>Lomo, jamón y pimiento frito</small></td><td>3,00 €</td><td>6,00 €</td><td class="no"></td></tr>
@@ -278,28 +283,14 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;pa
     </div>
   </section>
 
-  <section style="padding-top:0">
-    <div class="wrap">
-      <div class="cab"><div><p class="eti">Opiniones en Google</p><h2>Lo que dice el barrio</h2></div></div>
-      <div class="ops"><div class="op" style="grid-column:1/-1"><p style="font-size:1.25rem;font-weight:700;line-height:1.35">Aquí salen tus reseñas de Google, con tu nota de verdad.</p><p>Las que ya te han dejado tus clientes, tal cual. En esta muestra no ponemos ninguna: no inventamos opiniones.</p></div></div>
-    </div>
-  </section>
 
   <section class="grupos" id="grupos" style="background:var(--pizarra-2)">
     <div class="wrap">
       <div>
         <p class="eti">Grupos y celebraciones</p>
         <h2 style="font-size:clamp(2.4rem,6vw,3.6rem);margin:6px 0 10px">¿Venís muchos?</h2>
-        <p style="color:var(--tiza-2);margin-bottom:20px">Dinos cuántos sois y os guardamos la mesa. Para grupos de más de 8, mejor avisar con un día.</p>
-        <form class="res" id="form-res" novalidate style="background:var(--pizarra)">
-          <label for="r-dia">Día<input id="r-dia" type="date"></label>
-          <label for="r-hora">Hora<select id="r-hora"><option>13:30</option><option selected>14:00</option><option>14:30</option><option>21:00</option><option>21:30</option><option>22:00</option></select></label>
-          <label for="r-pers">Personas<select id="r-pers"><option>4</option><option>6</option><option selected>8</option><option>10</option><option>12</option><option>15</option><option>20</option><option>Más de 20</option></select></label>
-          <label for="r-motivo">Motivo<select id="r-motivo"><option>Cumpleaños</option><option>Comida de empresa</option><option>Ver el fútbol</option><option>Despedida</option><option>Otro</option></select></label>
-          <label class="ancho" for="r-nombre">Nombre<input id="r-nombre" type="text" placeholder="Tu nombre" autocomplete="name"></label>
-          <div class="vista"><b>Así nos llega tu mensaje</b><span id="vista-txt"></span></div>
-          <button class="btn btn-1 ancho" type="submit">Mándanoslo por WhatsApp</button>
-        </form>
+        <p style="color:var(--tiza-2);margin-bottom:20px">Llamadnos y os lo preparamos.</p>
+        <button class="btn btn-1" type="button" data-demo="llamar">Llámanos</button>
       </div>
       <div class="lado">
         <div class="caja"><p class="eti">Llámanos</p><div class="tel"><output id="tel">954 00 00 00</output><button class="btn btn-2 btn-sm" type="button" data-copiar="954 00 00 00">Copiar</button></div></div>
@@ -310,25 +301,25 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;pa
   </section>
 </main>
 
+<!--cta--><aside class="la-mia" style="padding:34px 18px 38px;background:#0E1B2B;color:#F3F6FA;text-align:center;font-size:1.05rem;line-height:1.45"><p style="margin:0 auto 16px;max-width:34ch;color:inherit"><b style="color:inherit;font-size:1.3rem">¿Te gusta? Te hago la tuya.</b><br>Con el nombre de tu negocio, gratis para que la veas.</p><a href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20muestra%20de%20Bodeguita%20El%20Comp%C3%A1s%20y%20quiero%20una%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;background:#3DDC97;color:#06251A;font-weight:700;text-decoration:none">Quiero una así</a><p style="margin:10px 0 0"><a href="/" style="display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline">Ver más en donmonty.es</a></p></aside><!--fin-cta-->
 <footer>
   <div class="wrap">
     <div><b>Bodeguita El Compás</b> · Plaza del Compás, 3 · Sevilla · 954 00 00 00</div>
-    <div class="legal"><span>Aviso legal</span><span>Política de privacidad</span><span>Sin cookies de seguimiento</span></div>
+    <div class="legal"><span>Esta web no usa cookies de seguimiento</span></div>
     <div class="firma">Web de muestra diseñada por <b>Monty</b> (<a href="/aviso-legal.html">aviso legal y privacidad</a>). Hacemos webs para bares, restaurantes y tiendas de Sevilla.</div>
-    <div class="firma">Lista para Google y para los asistentes de IA (ChatGPT, Gemini, Meta AI): leen la carta, el horario y cómo reservar.</div>
   </div>
 </footer>
 
 <div class="barra" aria-label="Acciones rápidas"><div class="fila">
   <button class="btn btn-2" type="button" data-demo="llamar">Llámanos</button>
   <a class="btn btn-1" href="#carta">Las tapas</a>
-  <a class="btn btn-2" href="#donde">Vente</a>
+  <a class="btn btn-2" href="#donde">Cómo llegar</a>
 </div></div>
 
-<dialog id="aviso"><div class="in"><h3 id="aviso-t">Así funcionaría</h3><p id="aviso-p"></p><pre id="aviso-msg" hidden></pre><button class="btn btn-1" type="button" id="aviso-ok">¡Vale!</button></div></dialog>
+<dialog id="aviso" aria-labelledby="aviso-t"><div class="in"><h3 id="aviso-t">Así funcionaría</h3><p id="aviso-p"></p><pre id="aviso-msg" hidden></pre><button class="btn btn-1" type="button" id="aviso-ok">¡Vale!</button></div></dialog>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BarOrPub","name":"Bodeguita El Compás","url":"https://donmonty.es/bodeguita-el-compas.html","description":"Bar de tapas en Sevilla: tapas, medias y raciones, cerveza bien fría y terraza. Reservas para grupos por WhatsApp.","telephone":"+34 954 00 00 00","address":{"@type":"PostalAddress","streetAddress":"Plaza del Compás, 3","postalCode":"41010","addressLocality":"Sevilla","addressCountry":"ES"},"servesCuisine":"Tapas","priceRange":"€","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday"],"opens":"12:00","closes":"16:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday"],"opens":"20:00","closes":"00:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"20:00","closes":"01:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"12:00","closes":"17:00"}],"hasMenu":{"@type":"Menu","name":"Carta","inLanguage":"es","hasMenuSection":[{"@type":"MenuSection","name":"Frías","hasMenuItem":[{"@type":"MenuItem","name":"Ensaladilla de la casa","description":"Con gambas y picos","offers":[{"@type":"Offer","price":"2.50","priceCurrency":"EUR","name":"Tapa"},{"@type":"Offer","price":"6.00","priceCurrency":"EUR","name":"Media"},{"@type":"Offer","price":"9.00","priceCurrency":"EUR","name":"Ración"}]},{"@type":"MenuItem","name":"Salmorejo","description":"Con jamón y huevo duro","offers":[{"@type":"Offer","price":"2.50","priceCurrency":"EUR","name":"Tapa"},{"@type":"Offer","price":"7.00","priceCurrency":"EUR","name":"Ración"}]},{"@type":"MenuItem","name":"Queso viejo de oveja","offers":[{"@type":"Offer","price":"3.00","priceCurrency":"EUR","name":"Tapa"},{"@type":"Offer","price":"7.00","priceCurrency":"EUR","name":"Media"},{"@type":"Offer","price":"12.00","priceCurrency":"EUR","name":"Ración"}]},{"@type":"MenuItem","name":"Chicharrones de Cádiz","description":"Con limón y comino","offers":[{"@type":"Offer","price":"3.00","priceCurrency":"EUR","name":"Tapa"},{"@type":"Offer","price":"9.00","priceCurrency":"EUR","name":"Ración"}]}]},{"@type":"MenuSection","name":"Calientes","hasMenuItem":[{"@type":"MenuItem","name":"Espinacas con garbanzos","offers":[{"@type":"Offer","price":"2.80","priceCurrency":"EUR","name":"Tapa"},{"@type":"Offer","price":"6.50","priceCurrency":"EUR","name":"Media"}]},{"@type":"MenuItem","name":"Solomillo al whisky","description":"Con patatas fritas caseras","offers":[{"@type":"Offer","price":"3.50","priceCurrency":"EUR","name":"Tapa"},{"@type":"Offer","price":"8.00","priceCurrency":"EUR","name":"Media"},{"@type":"Offer","price":"13.00","priceCurrency":"EUR","name":"Ración"}]},{"@type":"MenuItem","name":"Albóndigas en salsa de tomate","offers":[{"@type":"Offer","price":"3.00","priceCurrency":"EUR","name":"Tapa"},{"@type":"Offer","price":"7.00","priceCurrency":"EUR","name":"Media"},{"@type":"Offer","price":"11.00","priceCurrency":"EUR","name":"Ración"}]},{"@type":"MenuItem","name":"Patatas bravas","offers":[{"@type":"Offer","price":"2.50","priceCurrency":"EUR","name":"Tapa"},{"@type":"Offer","price":"5.00","priceCurrency":"EUR","name":"Media"},{"@type":"Offer","price":"8.00","priceCurrency":"EUR","name":"Ración"}]}]},{"@type":"MenuSection","name":"Fritos","hasMenuItem":[{"@type":"MenuItem","name":"Croquetas de puchero","description":"La tapa son dos","offers":[{"@type":"Offer","price":"2.50","priceCurrency":"EUR","name":"Tapa"},{"@type":"Offer","price":"6.00","priceCurrency":"EUR","name":"Media"},{"@type":"Offer","price":"10.00","priceCurrency":"EUR","name":"Ración"}]},{"@type":"MenuItem","name":"Adobo de cazón","offers":[{"@type":"Offer","price":"3.00","priceCurrency":"EUR","name":"Tapa"},{"@type":"Offer","price":"7.50","priceCurrency":"EUR","name":"Media"},{"@type":"Offer","price":"12.00","priceCurrency":"EUR","name":"Ración"}]},{"@type":"MenuItem","name":"Pavía de bacalao","offers":{"@type":"Offer","price":"3.00","priceCurrency":"EUR","name":"Tapa"}},{"@type":"MenuItem","name":"Boquerones en vinagre fritos","offers":[{"@type":"Offer","price":"2.80","priceCurrency":"EUR","name":"Tapa"},{"@type":"Offer","price":"6.50","priceCurrency":"EUR","name":"Media"},{"@type":"Offer","price":"10.00","priceCurrency":"EUR","name":"Ración"}]}]},{"@type":"MenuSection","name":"Montaditos y bocatas","hasMenuItem":[{"@type":"MenuItem","name":"Pringá de la casa","offers":[{"@type":"Offer","price":"2.50","priceCurrency":"EUR","name":"Montadito"},{"@type":"Offer","price":"5.50","priceCurrency":"EUR","name":"Bocata"}]},{"@type":"MenuItem","name":"Serranito","description":"Lomo, jamón y pimiento frito","offers":[{"@type":"Offer","price":"3.00","priceCurrency":"EUR","name":"Montadito"},{"@type":"Offer","price":"6.00","priceCurrency":"EUR","name":"Bocata"}]},{"@type":"MenuItem","name":"Lomo con roquefort","offers":[{"@type":"Offer","price":"2.80","priceCurrency":"EUR","name":"Montadito"},{"@type":"Offer","price":"5.50","priceCurrency":"EUR","name":"Bocata"}]}]}]},"acceptsReservations":true,"potentialAction":{"@type":"ReserveAction","name":"Reservar mesa por WhatsApp","target":{"@type":"EntryPoint","urlTemplate":"https://wa.me/34954000000","inLanguage":"es","actionPlatform":["https://schema.org/DesktopWebPlatform","https://schema.org/MobileWebPlatform"]},"result":{"@type":"FoodEstablishmentReservation","name":"Reserva de mesa"}}}
+{"@context":"https://schema.org","@type":"BarOrPub","name":"Bodeguita El Compás","url":"https://donmonty.es/bodeguita-el-compas.html","description":"Bar de tapas en Sevilla: tapas, medias y raciones, cerveza bien fría y terraza. Mira la carta y llámanos con un toque.","telephone":"+34 954 00 00 00","address":{"@type":"PostalAddress","streetAddress":"Plaza del Compás, 3","postalCode":"41010","addressLocality":"Sevilla","addressCountry":"ES"},"servesCuisine":"Tapas","priceRange":"€","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday"],"opens":"12:00","closes":"16:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday"],"opens":"20:00","closes":"00:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"20:00","closes":"01:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"12:00","closes":"17:00"}],"hasMenu":{"@type":"Menu","name":"Carta","inLanguage":"es","hasMenuSection":[{"@type":"MenuSection","name":"Frías","hasMenuItem":[{"@type":"MenuItem","name":"Ensaladilla de la casa","description":"Con gambas y picos","offers":[{"@type":"Offer","price":"2.50","priceCurrency":"EUR","name":"Tapa"},{"@type":"Offer","price":"6.00","priceCurrency":"EUR","name":"Media"},{"@type":"Offer","price":"9.00","priceCurrency":"EUR","name":"Ración"}]},{"@type":"MenuItem","name":"Salmorejo","description":"Con jamón y huevo duro","offers":[{"@type":"Offer","price":"2.50","priceCurrency":"EUR","name":"Tapa"},{"@type":"Offer","price":"7.00","priceCurrency":"EUR","name":"Ración"}]},{"@type":"MenuItem","name":"Queso viejo de oveja","offers":[{"@type":"Offer","price":"3.00","priceCurrency":"EUR","name":"Tapa"},{"@type":"Offer","price":"7.00","priceCurrency":"EUR","name":"Media"},{"@type":"Offer","price":"12.00","priceCurrency":"EUR","name":"Ración"}]},{"@type":"MenuItem","name":"Chicharrones de Cádiz","description":"Con limón y comino","offers":[{"@type":"Offer","price":"3.00","priceCurrency":"EUR","name":"Tapa"},{"@type":"Offer","price":"9.00","priceCurrency":"EUR","name":"Ración"}]}]},{"@type":"MenuSection","name":"Calientes","hasMenuItem":[{"@type":"MenuItem","name":"Espinacas con garbanzos","offers":[{"@type":"Offer","price":"2.80","priceCurrency":"EUR","name":"Tapa"},{"@type":"Offer","price":"6.50","priceCurrency":"EUR","name":"Media"}]},{"@type":"MenuItem","name":"Solomillo al whisky","description":"Con patatas fritas caseras","offers":[{"@type":"Offer","price":"3.50","priceCurrency":"EUR","name":"Tapa"},{"@type":"Offer","price":"8.00","priceCurrency":"EUR","name":"Media"},{"@type":"Offer","price":"13.00","priceCurrency":"EUR","name":"Ración"}]},{"@type":"MenuItem","name":"Albóndigas en salsa de tomate","offers":[{"@type":"Offer","price":"3.00","priceCurrency":"EUR","name":"Tapa"},{"@type":"Offer","price":"7.00","priceCurrency":"EUR","name":"Media"},{"@type":"Offer","price":"11.00","priceCurrency":"EUR","name":"Ración"}]},{"@type":"MenuItem","name":"Patatas bravas","offers":[{"@type":"Offer","price":"2.50","priceCurrency":"EUR","name":"Tapa"},{"@type":"Offer","price":"5.00","priceCurrency":"EUR","name":"Media"},{"@type":"Offer","price":"8.00","priceCurrency":"EUR","name":"Ración"}]}]},{"@type":"MenuSection","name":"Fritos","hasMenuItem":[{"@type":"MenuItem","name":"Croquetas de puchero","description":"La tapa son dos","offers":[{"@type":"Offer","price":"2.50","priceCurrency":"EUR","name":"Tapa"},{"@type":"Offer","price":"6.00","priceCurrency":"EUR","name":"Media"},{"@type":"Offer","price":"10.00","priceCurrency":"EUR","name":"Ración"}]},{"@type":"MenuItem","name":"Adobo de cazón","offers":[{"@type":"Offer","price":"3.00","priceCurrency":"EUR","name":"Tapa"},{"@type":"Offer","price":"7.50","priceCurrency":"EUR","name":"Media"},{"@type":"Offer","price":"12.00","priceCurrency":"EUR","name":"Ración"}]},{"@type":"MenuItem","name":"Pavía de bacalao","offers":{"@type":"Offer","price":"3.00","priceCurrency":"EUR","name":"Tapa"}},{"@type":"MenuItem","name":"Boquerones en vinagre fritos","offers":[{"@type":"Offer","price":"2.80","priceCurrency":"EUR","name":"Tapa"},{"@type":"Offer","price":"6.50","priceCurrency":"EUR","name":"Media"},{"@type":"Offer","price":"10.00","priceCurrency":"EUR","name":"Ración"}]}]},{"@type":"MenuSection","name":"Montaditos y bocatas","hasMenuItem":[{"@type":"MenuItem","name":"Pringá de la casa","offers":[{"@type":"Offer","price":"2.50","priceCurrency":"EUR","name":"Montadito"},{"@type":"Offer","price":"5.50","priceCurrency":"EUR","name":"Bocata"}]},{"@type":"MenuItem","name":"Serranito","description":"Lomo, jamón y pimiento frito","offers":[{"@type":"Offer","price":"3.00","priceCurrency":"EUR","name":"Montadito"},{"@type":"Offer","price":"6.00","priceCurrency":"EUR","name":"Bocata"}]},{"@type":"MenuItem","name":"Lomo con roquefort","offers":[{"@type":"Offer","price":"2.80","priceCurrency":"EUR","name":"Montadito"},{"@type":"Offer","price":"5.50","priceCurrency":"EUR","name":"Bocata"}]}]}]}}
 </script>
 <script>
 (function(){
@@ -341,20 +332,15 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#1f3a2b;color:#cfeedd;pa
   function aMin(t,cierre){var a=t.split(":"),m=+a[0]*60+(+a[1]);return (cierre&&m<300)?m+1440:m}
   document.getElementById("fecha").textContent="Hoy, "+NOM[D].toLowerCase();
   document.getElementById("guiso").textContent=GUISO[D];
+  if(!HORARIO[D].length&&/descansamos/.test(GUISO[D])){var li=document.getElementById("guiso").parentNode;li.parentNode.removeChild(li);document.querySelector(".tablero h3").textContent="Hoy descansamos. Mañana, fuera de carta:"}
   var tb=document.querySelector("#horario tbody");tb.innerHTML="";
   [1,2,3,4,5,6,0].forEach(function(d){var tr=document.createElement("tr");if(d===D)tr.className="hoy";tr.innerHTML="<td>"+NOM[d]+(d===D?" (hoy)":"")+"</td><td>"+(HORARIO[d].length?HORARIO[d].join(" y ").replace(/-/g," – "):"Cerrado")+"</td>";tb.appendChild(tr)});
   var est=document.getElementById("estado"),txt=est.querySelector("span"),t=HORARIO[D],cierra=null,prox=null;
   t.forEach(function(r){var a=r.split("-");if(M>=aMin(a[0])&&M<aMin(a[1],true))cierra=a[1];if(!prox&&M<aMin(a[0]))prox=a[0]});if(!cierra)(HORARIO[(D+6)%7]||[]).forEach(function(r){var a=r.split("-"),c=aMin(a[1],true);if(c>1440&&M+1440<c)cierra=a[1]});
   if(cierra){txt.textContent="Abierto ahora · cerramos a las "+cierra}else{est.classList.add("cerrado");txt.textContent=prox?"Cerrado ahora · abrimos hoy a las "+prox:(t.length?"Ya hemos cerrado · mañana más":"Hoy lunes descansamos")}
-  var dia=document.getElementById("r-dia");dia.value=new Date().toISOString().slice(0,10);dia.min=dia.value;
-  function v(id){return document.getElementById(id).value}
-  function msg(){var d=dia.value?new Date(dia.value+"T12:00:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}):"(elige día)";var n=v("r-nombre").trim()||"(tu nombre)";return "Hola, soy "+n+". Queremos mesa para "+v("r-pers")+" el "+d+" a las "+v("r-hora")+" ("+v("r-motivo").toLowerCase()+"). ¿Tenéis hueco?"}
-  var f=document.getElementById("form-res");function pinta(){document.getElementById("vista-txt").textContent=msg()}
-  f.addEventListener("input",pinta);f.addEventListener("change",pinta);pinta();
   var dlg=document.getElementById("aviso");
   function aviso(p,m){document.getElementById("aviso-p").textContent=p;var pre=document.getElementById("aviso-msg");pre.hidden=!m;pre.textContent=m||"";if(dlg.showModal)dlg.showModal()}
   document.getElementById("aviso-ok").addEventListener("click",function(){dlg.close()});
-  f.addEventListener("submit",function(e){e.preventDefault();aviso("En la web real, este botón abre WhatsApp con este mensaje ya escrito para el bar:",msg())});
   document.querySelectorAll("[data-demo=llamar]").forEach(function(b){b.addEventListener("click",function(){aviso("En la web real, este botón llama directamente al bar con un toque.")})});
   document.querySelectorAll("[data-copiar]").forEach(function(b){b.addEventListener("click",function(){var val=b.getAttribute("data-copiar");function ok(){b.textContent="Copiado";setTimeout(function(){b.textContent="Copiar"},1600)}function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById("tel"));var s=getSelection();s.removeAllRanges();s.addRange(r)}if(navigator.clipboard){navigator.clipboard.writeText(val).then(ok,sel)}else sel()})});
 })();

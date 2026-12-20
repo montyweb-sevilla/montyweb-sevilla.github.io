@@ -8,7 +8,6 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Boutique Albero</title>
 <link rel="canonical" href="https://donmonty.es/boutique-albero.html">
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Moda de mujer en La Algaba: vestidos de invitada, fiesta y día a día. Pregunta por tu talla por WhatsApp.">
 <link rel="stylesheet" href="/fonts/bodonimoda-jost-d85e2097f4.css">
 <style>
@@ -149,7 +148,28 @@ dialog::backdrop{background:rgba(20,20,20,.55)}
 dialog .in{padding:26px;display:grid;gap:12px}
 dialog h3{font-size:1.9rem}
 dialog pre{white-space:pre-wrap;font:inherit;background:#eaf6ef;color:#1f5236;padding:12px 14px;margin:0}
+/* 20/12/2026: toques de 48 px y lo nuevo de la muestra */
+.btn,.filtros button,.tallas button,header.top .marca{min-height:48px}
+header.top .marca{display:grid;align-content:center}
+.tallas button{min-width:48px;font-size:.95rem}
+.prenda .preg{align-self:stretch}
+.prenda .precio{white-space:nowrap}
+@media (max-width:480px){.prenda .fila{flex-direction:column;gap:2px}.prenda .preg{font-size:.78rem;letter-spacing:.06em}}
+#guardar label,#guardar .l{display:grid;gap:6px;font-weight:600}
+#guardar input{font:inherit;font-size:16px;min-height:48px;padding:10px 12px;border:1px solid #bdb8ae;background:#fff;color:var(--negro);width:100%}
+#guardar .tique{position:relative;padding:18px 16px;background:var(--papel);border:1px dashed var(--negro);display:grid;gap:3px}
+#guardar .tique b{font-family:var(--display);font-weight:400;font-size:1.5rem;line-height:1.1}
+#guardar .tique strong{color:#8a5d0c}
+#guardar .cerrar{justify-self:center;background:none;border:0;min-height:48px;padding:0 16px;font:500 1rem var(--texto);text-decoration:underline;text-underline-offset:4px;color:var(--negro);cursor:pointer}
+/* 20/12/2026: letra más grande en lo que se toca y ámbar oscuro para leer */
+:focus-visible{outline-color:#141414}
+.horario tr.hoy td,.hero h1 em,.paso b::before{color:#8a5d0c}
+.tallas button:disabled{color:#6f6f6f}
+.barra .btn{font-size:.82rem;letter-spacing:.02em}.filtros button,.prenda .preg{font-size:.88rem;letter-spacing:.04em}
+@media (min-width:861px){.hero .wrap{grid-template-columns:1fr 1fr}.hero h1{font-size:clamp(2.6rem,4.6vw,4.2rem)}}
+@media (max-width:480px){.prenda .preg{font-size:.86rem;letter-spacing:.02em}}
 </style>
+<!--og--><meta property="og:type" content="website"><meta property="og:site_name" content="Don Monty"><meta property="og:title" content="Boutique Albero · web de muestra"><meta property="og:description" content="Moda de mujer en La Algaba: vestidos de invitada, fiesta y día a día. Pregunta por tu talla por WhatsApp."><meta property="og:url" content="https://donmonty.es/boutique-albero.html"><meta property="og:image" content="https://donmonty.es/og/boutique-albero.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!--fin-og-->
 </head>
 <body>
 
@@ -167,7 +187,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf6ef;color:#1f5236;pa
 <main id="inicio">
   <div class="hero">
     <div class="wrap">
-      <div class="foto"><img src="img/boutique-albero-1.webp" alt="Perchero con vestidos y blusas en tonos claros" width="1400" height="1100"></div>
+      <div class="foto"><img src="img/boutique-albero-1.webp" alt="Perchero con vestidos y blusas en tonos claros" width="1400" height="2100" fetchpriority="high"></div>
       <div class="texto">
         <p class="eti">Primavera · Verano</p>
         <h1>Vestidos para <em>invitada</em> y para cada día</h1>
@@ -180,7 +200,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf6ef;color:#1f5236;pa
 
   <section id="novedades">
     <div class="wrap">
-      <div class="cab"><div><p class="eti">Recién llegado</p><h2>Novedades</h2></div><p>Elige tu talla y pregúntanos. Si te gusta, te lo guardamos 24 horas sin compromiso.</p></div>
+      <div class="cab"><div><p class="eti">Recién llegado</p><h2>Novedades</h2></div><p>Elige tu talla y toca «¿Me lo guardas?». Te lo apartamos hasta el día siguiente, sin compromiso.</p></div>
       <div class="filtros" role="group" aria-label="Filtrar">
         <button type="button" aria-pressed="true" data-f="todo">Todo</button>
         <button type="button" aria-pressed="false" data-f="invitada">Invitada</button>
@@ -233,7 +253,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf6ef;color:#1f5236;pa
       <div class="pasos">
         <div class="paso"><b>Elige</b><p>Mira las novedades y marca tu talla. Si no la ves, pregúntanos igualmente: entra género nuevo cada semana.</p></div>
         <div class="paso"><b>Escríbenos</b><p>Con un toque nos llega por WhatsApp qué prenda y qué talla quieres. Te contestamos en el día.</p></div>
-        <div class="paso"><b>Recógelo o te lo llevamos</b><p>Te lo guardamos 24 horas para que vengas a probártelo. En La Algaba te lo acercamos a casa gratis.</p></div>
+        <div class="paso"><b>Recógelo o te lo llevamos</b><p>Te lo guardamos hasta el día siguiente para que vengas a probártelo. En La Algaba te lo acercamos a casa gratis.</p></div>
       </div>
     </div>
   </section>
@@ -267,26 +287,36 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf6ef;color:#1f5236;pa
   <section style="padding-top:0">
     <div class="wrap">
       <div class="cab"><div><p class="eti">Opiniones en Google</p><h2>Clientas</h2></div></div>
-      <div class="ops"><div class="op" style="grid-column:1/-1"><p style="font-size:1.25rem;font-weight:700;line-height:1.35">Aquí salen tus reseñas de Google, con tu nota de verdad.</p><p>Las que ya te han dejado tus clientes, tal cual. En esta muestra no ponemos ninguna: no inventamos opiniones.</p></div></div>
+      <div class="ops"><div class="op" style="grid-column:1/-1"><p style="font-size:1.25rem;font-weight:700;line-height:1.35">Aquí salen tus reseñas de Google, con tu nota de verdad.</p><p>Las que ya te han dejado tus clientes, tal cual.</p></div></div>
     </div>
   </section>
 </main>
 
+<!--cta--><aside class="la-mia" style="padding:34px 18px 38px;background:#0E1B2B;color:#F3F6FA;text-align:center;font-size:1.05rem;line-height:1.45"><p style="margin:0 auto 16px;max-width:34ch;color:inherit"><b style="color:inherit;font-size:1.3rem">¿Te gusta? Te hago la tuya.</b><br>Con el nombre de tu negocio, gratis para que la veas.</p><a href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20muestra%20de%20Boutique%20Albero%20y%20quiero%20una%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;background:#3DDC97;color:#06251A;font-weight:700;text-decoration:none">Quiero una así</a><p style="margin:10px 0 0"><a href="/" style="display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline">Ver más en donmonty.es</a></p></aside><!--fin-cta-->
 <footer>
   <div class="wrap">
     <div><b>Boutique Albero</b> · Avenida de la Libertad, 9 · La Algaba (Sevilla) · 655 00 00 00</div>
-    <div class="legal"><span>Aviso legal</span><span>Política de privacidad</span><span>Sin cookies de seguimiento</span></div>
+    <div class="legal"><span>Esta web no usa cookies de seguimiento</span></div>
     <div class="firma">Web de muestra diseñada por <b>Monty</b> (<a href="/aviso-legal.html">aviso legal y privacidad</a>). Hacemos webs para tiendas, bares y peluquerías de Sevilla.</div>
   </div>
 </footer>
 
 <div class="barra" aria-label="Acciones rápidas"><div class="fila">
-  <a class="btn" href="#tienda">Vente</a>
+  <button class="btn" type="button" id="b-llamar">Llamar</button>
   <a class="btn btn-1" href="#novedades">Lo nuevo</a>
   <button class="btn" type="button" id="b-wa">Escríbenos</button>
 </div></div>
 
-<dialog id="aviso"><div class="in"><h3>Así funcionaría</h3><p id="aviso-p"></p><pre id="aviso-msg" hidden></pre><button class="btn btn-1" type="button" id="aviso-ok">¡Vale!</button></div></dialog>
+<dialog id="guardar" aria-labelledby="g-tit"><div class="in">
+  <h3 id="g-tit">¿Te lo guardo?</h3>
+  <div class="l"><span>Tu talla</span><div class="tallas" id="g-tallas"></div></div>
+  <label>Tu nombre<input id="g-nombre" type="text" placeholder="Nombre" autocomplete="name"></label>
+  <div class="tique" aria-live="polite"><span>Apartado para <span id="g-quien">ti</span></span><b id="g-prenda"></b><span id="g-talla"></span><span>Te espera en la tienda <strong id="g-hasta"></strong></span></div>
+  <button class="btn btn-1" type="button" id="g-enviar">Guárdamelo por WhatsApp</button>
+  <button class="cerrar" type="button" id="g-cerrar">Seguir mirando</button>
+</div></dialog>
+
+<dialog id="aviso" aria-labelledby="aviso-t"><div class="in"><h3 id="aviso-t">Así funcionaría</h3><p id="aviso-p"></p><pre id="aviso-msg" hidden></pre><button class="btn btn-1" type="button" id="aviso-ok">¡Vale!</button></div></dialog>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ClothingStore","name":"Boutique Albero","priceRange":"€€","telephone":"+34 655 00 00 00","address":{"@type":"PostalAddress","streetAddress":"Avenida de la Libertad, 9","postalCode":"41980","addressLocality":"La Algaba","addressRegion":"Sevilla","addressCountry":"ES"}}
@@ -305,9 +335,9 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf6ef;color:#1f5236;pa
   HORARIO[D].forEach(function(r){var a=r.split("-");if(M>=aMin(a[0])&&M<aMin(a[1]))c=a[1];if(!pr&&M<aMin(a[0]))pr=a[0]});
   if(c)txt.textContent="Abierto ahora · hasta las "+c;else{est.classList.add("cerrado");txt.textContent=pr?"Cerrado ahora · abrimos a las "+pr:"Cerrado ahora · te esperamos de lunes a sábado"}
   // tallas
-  document.querySelectorAll(".tallas").forEach(function(t){
+  document.querySelectorAll(".tallas[data-t]").forEach(function(t){
     var ag=t.getAttribute("data-agotada");
-    t.getAttribute("data-t").split(",").forEach(function(s){var b=document.createElement("button");b.type="button";b.textContent=s;b.setAttribute("aria-pressed","false");if(s===ag){b.disabled=true;b.title="Agotada"}b.addEventListener("click",function(){t.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))})});t.appendChild(b)});
+    t.getAttribute("data-t").split(",").forEach(function(s){var b=document.createElement("button");b.type="button";b.textContent=s;b.setAttribute("aria-pressed","false");if(s===ag){b.disabled=true;b.title="Agotada";b.setAttribute("aria-label",s+", agotada")}b.addEventListener("click",function(){t.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))})});t.appendChild(b)});
   });
   // filtros
   document.querySelectorAll(".filtros button").forEach(function(b){b.addEventListener("click",function(){var f=b.getAttribute("data-f");document.querySelectorAll(".filtros button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});document.querySelectorAll(".prenda").forEach(function(p){p.hidden=!(f==="todo"||p.getAttribute("data-cat")===f)})})});
@@ -317,7 +347,19 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf6ef;color:#1f5236;pa
   var dlg=document.getElementById("aviso");
   function aviso(t,m){document.getElementById("aviso-p").textContent=t;var pre=document.getElementById("aviso-msg");pre.hidden=!m;pre.textContent=m||"";if(dlg.showModal)dlg.showModal()}
   document.getElementById("aviso-ok").addEventListener("click",function(){dlg.close()});
-  document.querySelectorAll(".preg").forEach(function(b){b.addEventListener("click",function(){var art=b.closest(".prenda"),n=art.querySelector("h3").textContent,pre=art.querySelector(".precio").textContent,t=art.querySelector('.tallas [aria-pressed="true"]');aviso("En la web real, este botón abre WhatsApp con la pregunta ya escrita para la tienda:","Hola, me gusta el "+n+" ("+pre+"). ¿Lo tenéis en talla "+(t?t.textContent:"(elige talla)")+"? ¡Gracias!")})});
+  // «¿Me lo guardas?»: aparta la prenda hasta el cierre del siguiente día que abre la tienda
+  var gd=document.getElementById("guardar"),G={},$=function(i){return document.getElementById(i)};
+  function hasta(){for(var i=1;i<10;i++){var f=new Date(Date.now()+i*864e5),h=HORARIO[f.getDay()],dm=f.getDate()+"/"+(f.getMonth()+1);if(h.length&&["25/12","1/1","6/1"].indexOf(dm)<0)return "hasta "+(i===1?"mañana, ":"el ")+f.toLocaleDateString("es-ES",{weekday:"long",day:"numeric"})+", a las "+h[h.length-1].split("-")[1]}return "hasta el día siguiente"}
+  function tique(){$("g-prenda").textContent=G.n+" · "+G.p;$("g-talla").textContent=G.t?"Talla "+G.t:"Elige tu talla";$("g-quien").textContent=$("g-nombre").value.trim()||"ti";$("g-hasta").textContent=hasta()}
+  document.querySelectorAll(".preg").forEach(function(b){b.setAttribute("aria-label","¿Me lo guardas? "+b.closest(".prenda").querySelector("h3").textContent);b.addEventListener("click",function(){
+    var art=b.closest(".prenda"),m=art.querySelector('.tallas [aria-pressed="true"]'),c=$("g-tallas");
+    G={n:art.querySelector("h3").textContent,p:art.querySelector(".precio").textContent,t:m?m.textContent:""};c.innerHTML="";
+    art.querySelectorAll(".tallas button").forEach(function(o){var x=document.createElement("button");x.type="button";x.textContent=o.textContent;x.disabled=o.disabled;x.setAttribute("aria-pressed",String(o===m));x.addEventListener("click",function(){o.click();G.t=x.textContent;c.querySelectorAll("button").forEach(function(y){y.setAttribute("aria-pressed",String(y===x))});tique()});c.appendChild(x)});
+    tique();if(gd.showModal)gd.showModal()})});
+  $("g-nombre").addEventListener("input",tique);
+  $("g-cerrar").addEventListener("click",function(){gd.close()});
+  $("g-enviar").addEventListener("click",function(){if(!G.t){$("g-talla").textContent="Elige primero tu talla, arriba";return}var q=$("g-nombre").value.trim();gd.close();aviso("En la web real, este botón abre WhatsApp con el mensaje ya escrito para la tienda:","Hola"+(q?", soy "+q:"")+". ¿Me guardáis el "+G.n+" ("+G.p+"), talla "+G.t+", "+hasta()+"? Voy a probármelo. ¡Gracias!")});
+  /*llamar*/$("b-llamar").addEventListener("click",function(){aviso("En la web real, este botón llama directamente a la tienda desde el móvil.")});/*fin-llamar*/
   document.getElementById("b-wa").addEventListener("click",function(){aviso("En la web real, este botón abre un chat de WhatsApp con la tienda.")});
 })();
 </script>

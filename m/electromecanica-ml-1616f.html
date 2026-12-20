@@ -379,10 +379,10 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
     var q=QUE.filter(function(x){return sel[x]}).map(function(x){return x.toLowerCase()}).join(", ")||"(qué necesitas)";
     var det=document.getElementById("p-detalle").value.trim();
     var d=dia?dia.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}):"(elige día)";
-    return "Hola, soy "+nm+". Tengo un "+coche+" y necesito: "+q+"."+(det?" "+det+".":"")+" Podría llevarlo el "+d+". ¿Me dais precio? Gracias."}
+    return "Hola, soy "+nm+". Tengo un "+coche+" y necesito: "+q+"."+(det?" "+det+".":"")+(dc.querySelector("button")?" Podría llevarlo el "+d+". ¿Me dais precio?":" ¿Me dais precio y me decís cuándo puedo llevarlo?")+" Gracias."}
   function pinta(){document.getElementById("p-resumen").textContent=msg()}
   ["p-nombre","p-coche","p-detalle"].forEach(function(id){document.getElementById(id).addEventListener("input",pinta)});
-  dc.querySelector("button").click();
+  var b1=dc.querySelector("button");if(b1)b1.click();else{dc.parentNode.hidden=true;pinta()}
 
   // ITV
   var fi=document.getElementById("itv-fecha");

@@ -8,7 +8,6 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Celosía Fisioterapia</title>
 <link rel="canonical" href="https://donmonty.es/celosia-fisioterapia.html">
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Clínica de fisioterapia en Mairena del Aljarafe. Dinos qué te duele, mira precios y pide cita en un minuto.">
 <link rel="stylesheet" href="/fonts/fraunces-figtree-e4602ff427.css">
 <style>
@@ -17,10 +16,10 @@
   --fondo:#f6f8f6;
   --blanco:#ffffff;
   --tinta:#12343b;
-  --verde:#2f7d6d;
+  --verde:#256b5c;
   --verde-2:#e3f0ec;
   --arena:#f1e9dc;
-  --gris:#5b6f72;
+  --gris:#4f6366;
   --linea:#dde6e3;
   --display:"Fraunces", Georgia, serif;
   --texto:"Figtree", "Segoe UI", system-ui, sans-serif;
@@ -202,7 +201,15 @@ dialog::backdrop{background:rgba(18,52,59,.5)}
 dialog .in{padding:24px;display:grid;gap:12px}
 dialog h3{font-size:1.7rem}
 dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;padding:12px 14px;border-radius:10px;margin:0}
+/* 20/12/2026: toques de 48 px y lo nuevo de la muestra */
+.btn,.barra .btn,.zonas button,.faq summary,header.top .marca{min-height:48px}
+.faq summary{display:flex;align-items:center}
+.faq details{padding:4px 18px}.faq details[open]{padding-bottom:16px}.faq details p{margin-top:0}
+/* 20/12/2026: el botón, en la primera pantalla; letra más grande */
+@media (max-width:900px){.foto img{aspect-ratio:auto;height:210px}.foto .chip{display:none}.hero .wrap{gap:18px}}
+.marca small{font-size:.8rem;letter-spacing:.1em}.panel .bloque b,.resumen b,.chips button span{font-size:.88rem;letter-spacing:.03em}.panel .lado-p small,.nota,.persona small{font-size:.92rem}
 </style>
+<!--og--><meta property="og:type" content="website"><meta property="og:site_name" content="Don Monty"><meta property="og:title" content="Celosía Fisioterapia · web de muestra"><meta property="og:description" content="Clínica de fisioterapia en Mairena del Aljarafe. Dinos qué te duele, mira precios y pide cita en un minuto."><meta property="og:url" content="https://donmonty.es/celosia-fisioterapia.html"><meta property="og:image" content="https://donmonty.es/og/celosia-fisioterapia.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!--fin-og-->
 </head>
 <body>
 
@@ -245,7 +252,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
           <div class="bloque"><b>Cómo lo trabajamos</b><p id="z-como"></p></div>
         </div>
         <div class="lado-p">
-          <small>Sesiones orientativas</small>
+          <small>Lo habitual, sin compromiso</small>
           <p class="num" id="z-ses"></p>
           <small id="z-nota"></small>
           <button class="btn btn-1" type="button" id="z-cita">Quiero que me lo miréis</button>
@@ -296,8 +303,9 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
             <select id="c-motivo" aria-label="Motivo de la cita"></select>
           </div>
           <div class="paso"><h3 id="t-c-nombre"><span>2</span>Tu nombre</h3><input id="c-nombre" aria-labelledby="t-c-nombre" type="text" placeholder="Nombre y apellido" autocomplete="name"></div>
-          <div class="resumen" aria-live="polite"><b>Nos llega esto por WhatsApp</b><span id="c-resumen"></span></div>
+          <div class="resumen"><b>Nos llega esto por WhatsApp</b><span id="c-resumen"></span></div>
           <button class="btn btn-1" type="button" id="c-enviar">Pedir cita por WhatsApp</button>
+          <p class="nota">Lo que nos cuentes lo usamos solo para darte la cita.</p>
         </div>
       </div>
       <div class="lado">
@@ -334,7 +342,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
   <section style="padding-top:0">
     <div class="wrap">
       <div class="cab"><div><p class="eti">Opiniones en Google</p><h2>Lo que dicen los pacientes</h2></div></div>
-      <div class="ops"><div class="op" style="grid-column:1/-1"><p style="font-size:1.25rem;font-weight:700;line-height:1.35">Aquí salen tus reseñas de Google, con tu nota de verdad.</p><p>Las que ya te han dejado tus clientes, tal cual. En esta muestra no ponemos ninguna: no inventamos opiniones.</p></div></div>
+      <div class="ops"><div class="op" style="grid-column:1/-1"><p style="font-size:1.25rem;font-weight:700;line-height:1.35">Aquí salen tus reseñas de Google, con tu nota de verdad.</p><p>Las que ya te han dejado tus clientes, tal cual.</p></div></div>
     </div>
   </section>
 
@@ -358,16 +366,17 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
         <h2 style="font-size:clamp(2rem,4.4vw,3rem);margin:8px 0 12px">Ven a vernos</h2>
         <p style="font-weight:700;font-size:1.15rem">Calle Nueva, 12 · 41927 Mairena del Aljarafe (Sevilla)</p>
         <p style="color:var(--gris);margin:8px 0 22px">Local a pie de calle, sin escalones y con aparcamiento en la puerta. Parada de autobús a 100 metros.</p>
-        <a class="btn btn-1" href="https://www.google.com/maps/search/?api=1&amp;query=Mairena+del+Aljarafe+Sevilla" target="_blank" rel="noopener">¿Cómo llego?</a>
+        <a class="btn btn-1" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Nueva+12%2C+Mairena+del+Aljarafe%2C+Sevilla" target="_blank" rel="noopener">¿Cómo llego?</a>
       </div>
     </div>
   </section>
 </main>
 
+<!--cta--><aside class="la-mia" style="padding:34px 18px 38px;background:#0E1B2B;color:#F3F6FA;text-align:center;font-size:1.05rem;line-height:1.45"><p style="margin:0 auto 16px;max-width:34ch;color:inherit"><b style="color:inherit;font-size:1.3rem">¿Te gusta? Te hago la tuya.</b><br>Con el nombre de tu negocio, gratis para que la veas.</p><a href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20muestra%20de%20Celos%C3%ADa%20Fisioterapia%20y%20quiero%20una%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;background:#3DDC97;color:#06251A;font-weight:700;text-decoration:none">Quiero una así</a><p style="margin:10px 0 0"><a href="/" style="display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline">Ver más en donmonty.es</a></p></aside><!--fin-cta-->
 <footer>
   <div class="wrap">
     <div><b>Celosía Fisioterapia</b> · Calle Nueva, 12 · Mairena del Aljarafe (Sevilla) · 955 00 00 00</div>
-    <div class="legal"><span>Aviso legal</span><span>Política de privacidad</span><span>Sin cookies de seguimiento</span></div>
+    <div class="legal"><span>Esta web no usa cookies de seguimiento</span></div>
     <div>Web de muestra diseñada por <b>Monty</b> (<a href="/aviso-legal.html">aviso legal y privacidad</a>). Hacemos webs para clínicas, academias, talleres y comercios.</div>
   </div>
 </footer>
@@ -378,10 +387,10 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
   <a class="btn btn-2" href="#donde">Llegar</a>
 </div></div>
 
-<dialog id="aviso"><div class="in"><h3>Así funcionaría</h3><p id="aviso-p"></p><pre id="aviso-msg" hidden></pre><button class="btn btn-1" type="button" id="aviso-ok">¡Vale!</button></div></dialog>
+<dialog id="aviso" aria-labelledby="aviso-t"><div class="in"><h3 id="aviso-t">Así funcionaría</h3><p id="aviso-p"></p><pre id="aviso-msg" hidden></pre><button class="btn btn-1" type="button" id="aviso-ok">¡Vale!</button></div></dialog>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Physiotherapy","name":"Celosía Fisioterapia","priceRange":"€€","telephone":"+34 955 00 00 00","address":{"@type":"PostalAddress","streetAddress":"Calle Nueva, 12","postalCode":"41927","addressLocality":"Mairena del Aljarafe","addressRegion":"Sevilla","addressCountry":"ES"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:30","closes":"13:30"}]}
+{"@context":"https://schema.org","@type":"Physiotherapy","name":"Celosía Fisioterapia","priceRange":"€€","telephone":"+34 955 00 00 00","address":{"@type":"PostalAddress","streetAddress":"Calle Nueva, 12","postalCode":"41927","addressLocality":"Mairena del Aljarafe","addressRegion":"Sevilla","addressCountry":"ES"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"14:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"16:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"16:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:30","closes":"13:30"}]}
 </script>
 <script>
 (function(){
@@ -395,20 +404,21 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
   [1,2,3,4,5,6,0].forEach(function(d){var tr=document.createElement("tr");if(d===D)tr.className="hoy";tr.innerHTML="<td>"+NOM[d]+(d===D?" (hoy)":"")+"</td><td>"+(HORARIO[d].length?HORARIO[d].join(" y ").replace(/-/g," – "):"Cerrado")+"</td>";tb.appendChild(tr)});
   var est=document.getElementById("estado"),txt=est.querySelector("span"),cierra=null,prox=null;
   HORARIO[D].forEach(function(r){var a=r.split("-");if(M>=aMin(a[0])&&M<aMin(a[1]))cierra=a[1];if(!prox&&M<aMin(a[0]))prox=a[0]});
-  if(cierra)txt.textContent="Abierto ahora · hasta las "+cierra;else{est.classList.add("cerrado");txt.textContent=prox?"Abrimos hoy a las "+prox:(D===6||D===0?"Cerrado ahora · abrimos el lunes a las 9:00":"Cerrado ahora · mañana abrimos a las 9:00")}
+  function sig(){for(var i=1;i<8;i++){var h=HORARIO[(D+i)%7];if(h.length)return " · "+(i===1?"mañana abrimos":"abrimos el "+NOM[(D+i)%7].toLowerCase())+" a las "+h[0].split("-")[0].replace(/^0/,"")}return ""}
+  if(cierra)txt.textContent="Abierto ahora · hasta las "+cierra;else{est.classList.add("cerrado");txt.textContent=prox?"Abrimos hoy a las "+prox:"Cerrado ahora"+sig()}
 
   // ¿qué te duele?
   var ZONAS=[
     {n:"Cuello y cervicales",c:["Dolor al girar la cabeza","Cefaleas que empiezan en la nuca","Hormigueo hacia el brazo"],t:"Terapia manual suave para recuperar el movimiento, ejercicios de control postural y pautas para el ordenador y el móvil.",s:"3 a 5",x:"Si el dolor baja por el brazo, lo valoramos antes de tratar."},
-    {n:"Espalda baja",c:["Lumbago al agacharte o al levantarte","Dolor que baja por la pierna (ciática)","Rigidez por las mañanas"],t:"Movilización, ejercicio terapéutico progresivo y consejos para cargar peso sin hacerte daño.",s:"4 a 6",x:"La mayoría de lumbalgias mejoran mucho en pocas semanas con ejercicio."},
+    {n:"Espalda baja",c:["Lumbago al agacharte o al levantarte","Dolor que baja por la pierna (ciática)","Rigidez por las mañanas"],t:"Movilización, ejercicio terapéutico progresivo y consejos para cargar peso sin hacerte daño.",s:"4 a 6",x:"Cada espalda es distinta: en la primera visita lo valoramos y te decimos qué hacer."},
     {n:"Hombro",c:["Dolor al levantar el brazo","No puedes dormir sobre ese lado","Tendinitis del manguito rotador"],t:"Terapia manual, ejercicios con banda elástica y, si hace falta, ondas de choque.",s:"5 a 8",x:"Los hombros piden constancia: los ejercicios de casa son la mitad del tratamiento."},
     {n:"Rodilla",c:["Dolor al subir o bajar escaleras","Esguinces y lesiones de menisco","Rehabilitación tras prótesis o ligamento"],t:"Fortalecimiento progresivo, trabajo de equilibrio y vuelta poco a poco a tu actividad.",s:"6 a 10",x:"Tras una operación, el número de sesiones depende del informe del cirujano."},
     {n:"Tobillo y pie",c:["Esguince de tobillo","Fascitis plantar","Dolor en el tendón de Aquiles"],t:"Ejercicio, terapia manual y ondas de choque en fascitis y tendinopatías.",s:"4 a 6",x:"Un esguince mal curado se repite: merece la pena terminar el tratamiento."},
-    {n:"Suelo pélvico",c:["Pérdidas de orina al toser o correr","Recuperación del posparto","Preparación al parto"],t:"Valoración en sala privada, ejercicios adaptados a ti y seguimiento cercano con Laura.",s:"4 a 8",x:"Muy frecuente y muy tratable. No es algo que haya que aguantar."},
+    {n:"Suelo pélvico",c:["Pérdidas de orina al toser o correr","Recuperación del posparto","Preparación al parto"],t:"Valoración en sala privada, ejercicios adaptados a ti y seguimiento cercano con Laura.",s:"4 a 8",x:"Es muy frecuente y se puede trabajar. Cuéntanoslo con toda confianza."},
     {n:"Lesión deportiva",c:["Rotura fibrilar","Sobrecargas por correr o jugar al pádel","Vuelta al deporte tras una lesión"],t:"Tratamiento de la lesión y plan de vuelta al deporte por fases, con pruebas antes de darte el alta.",s:"3 a 6",x:"Te decimos cuándo puedes volver a entrenar y cómo hacerlo sin recaer."}
   ];
   var zc=document.getElementById("zonas"),actual=ZONAS[1];
-  function pintaZona(z){actual=z;document.getElementById("z-titulo").textContent=z.n;var ul=document.getElementById("z-casos");ul.innerHTML="";z.c.forEach(function(c){var li=document.createElement("li");li.textContent=c;ul.appendChild(li)});document.getElementById("z-como").textContent=z.t;document.getElementById("z-ses").textContent=z.s+" sesiones";document.getElementById("z-nota").textContent=z.x;zc.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b.textContent===z.n))})}
+  function pintaZona(z){actual=z;document.getElementById("z-titulo").textContent=z.n;var ul=document.getElementById("z-casos");ul.innerHTML="";z.c.forEach(function(c){var li=document.createElement("li");li.textContent=c;ul.appendChild(li)});document.getElementById("z-como").textContent=z.t;document.getElementById("z-ses").textContent="De "+z.s.replace(" a "," a ")+" sesiones";document.getElementById("z-nota").textContent=z.x;zc.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b.textContent===z.n))})}
   ZONAS.forEach(function(z){var b=document.createElement("button");b.type="button";b.textContent=z.n;b.setAttribute("aria-pressed","false");b.addEventListener("click",function(){pintaZona(z)});zc.appendChild(b)});
   pintaZona(actual);
 

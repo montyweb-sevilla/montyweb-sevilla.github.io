@@ -68,7 +68,14 @@ dialog.dlg p{font-size:.95rem}
 dialog.dlg button{justify-self:start;font:700 .95rem var(--texto);padding:10px 18px;border-radius:999px;border:0;background:var(--azul);color:#fff;cursor:pointer}
 footer{padding-block:26px 40px;color:var(--gris);font-size:.86rem;text-align:center}
 footer b{color:var(--azul)}
+/* 20/12/2026: toques de 48 px y lo nuevo de la muestra */
+.idiomas button{min-height:48px;padding:10px 16px}
+.cats a{display:inline-flex;align-items:center;min-height:48px}
+/* 20/12/2026, tras la revision */
+.cat{scroll-margin-top:84px}.plato .al span{font-size:.9rem;padding:3px 10px}
+@media (max-width:480px){.idiomas .wrap{gap:6px;padding-inline:10px}.idiomas button{flex:1 1 auto;padding:10px 6px;font-size:.9rem}}
 </style>
+<!--og--><meta property="og:type" content="website"><meta property="og:site_name" content="Don Monty"><meta property="og:title" content="Taberna La Azulejera · web de muestra"><meta property="og:description" content="Carta en español, inglés, francés y alemán, con alérgenos. Ejemplo de carta con QR para bares con turistas."><meta property="og:url" content="https://donmonty.es/carta-la-azulejera.html"><meta property="og:image" content="https://donmonty.es/og/carta-la-azulejera.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!--fin-og-->
 </head>
 <body>
 <div class="demo">Web de muestra hecha por <b>Monty</b>. El bar, los platos y los precios son de ejemplo.</div>
@@ -79,10 +86,10 @@ footer b{color:var(--azul)}
 </header>
 
 <div class="idiomas" role="group" aria-label="Idioma / Language"><div class="wrap">
-  <button type="button" data-l="es">🇪🇸 Español</button>
-  <button type="button" data-l="en">🇬🇧 English</button>
-  <button type="button" data-l="fr">🇫🇷 Français</button>
-  <button type="button" data-l="de">🇩🇪 Deutsch</button>
+  <button type="button" data-l="es">Español</button>
+  <button type="button" data-l="en">English</button>
+  <button type="button" data-l="fr">Français</button>
+  <button type="button" data-l="de">Deutsch</button>
 </div></div>
 
 <main class="wrap">
@@ -117,6 +124,7 @@ footer b{color:var(--azul)}
 
 <dialog id="demo-res" class="dlg"><div class="in"><h3>Así funcionaría</h3><p>En la carta de tu bar, este botón abre directamente la ventana de Google para dejar una reseña en vuestra ficha, con las estrellas listas para elegir.</p><p>Sale igual para todos los clientes, sin preguntar antes si les ha gustado: Google no permite pedir reseñas solo a los contentos.</p><button type="button" id="demo-res-ok">Entendido</button></div></dialog>
 
+<!--cta--><aside class="la-mia" style="padding:34px 18px 38px;background:#0E1B2B;color:#F3F6FA;text-align:center;font-size:1.05rem;line-height:1.45"><p style="margin:0 auto 16px;max-width:34ch;color:inherit"><b style="color:inherit;font-size:1.3rem">¿Te gusta? Te hago la tuya.</b><br>Con el nombre de tu negocio, gratis para que la veas.</p><a href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20muestra%20de%20La%20Azulejera%20y%20quiero%20una%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;background:#3DDC97;color:#06251A;font-weight:700;text-decoration:none">Quiero una así</a><p style="margin:10px 0 0"><a href="/" style="display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline">Ver más en donmonty.es</a></p></aside><!--fin-cta-->
 <footer>Web de muestra diseñada por <b>Monty</b> (<a href="/aviso-legal.html">aviso legal y privacidad</a>). Cartas en varios idiomas con QR para bares y restaurantes.</footer>
 
 <script src="/js/qrcode.min.js"></script>
@@ -133,7 +141,7 @@ footer b{color:var(--azul)}
     [0,"3,50 €","t",["g"],{es:["Espinacas con garbanzos","La receta sevillana de siempre, con comino y pan frito."],en:["Spinach with chickpeas","The classic Seville recipe, with cumin and fried bread."],fr:["Épinards aux pois chiches","La recette sévillane traditionnelle, au cumin et pain frit."],de:["Spinat mit Kichererbsen","Das klassische Rezept aus Sevilla, mit Kreuzkümmel und Röstbrot."]}],
     [0,"2,80 €","t",["g"],{es:["Montadito de pringá","Pan caliente con la carne del puchero, deshecha a fuego lento."],en:["Pringá slider","Warm bread filled with slow-cooked stew meats."],fr:["Montadito de pringá","Petit pain chaud garni des viandes du pot-au-feu."],de:["Montadito de pringá","Warmes Brötchen mit langsam geschmortem Eintopffleisch."]}],
     [1,"16 €","p",["c","m"],{es:["Paella de mariscos","Mínimo dos personas. La hacemos al momento: unos 25 minutos."],en:["Seafood paella","Minimum two people. Cooked to order: about 25 minutes."],fr:["Paella aux fruits de mer","Pour deux personnes minimum. Préparée à la minute : environ 25 minutes."],de:["Meeresfrüchte-Paella","Ab zwei Personen. Frisch zubereitet: etwa 25 Minuten."]}],
-    [1,"14 €","",["p","g"],{es:["Pescaíto frito","Adobo, boquerones y calamares, fritos como se hace en Andalucía."],en:["Andalusian fried fish","Marinated dogfish, anchovies and squid, fried the Andalusian way."],fr:["Friture andalouse","Poisson mariné, anchois et calamars, frits à l'andalouse."],de:["Andalusischer Backfisch","Marinierter Fisch, Sardellen und Tintenfisch, nach andalusischer Art frittiert."]}],
+    [1,"14 €","",["p","m","g"],{es:["Pescaíto frito","Adobo, boquerones y calamares, fritos como se hace en Andalucía."],en:["Andalusian fried fish","Marinated dogfish, anchovies and squid, fried the Andalusian way."],fr:["Friture andalouse","Poisson mariné, anchois et calamars, frits à l'andalouse."],de:["Andalusischer Backfisch","Marinierter Fisch, Sardellen und Tintenfisch, nach andalusischer Art frittiert."]}],
     [1,"12 €","",[],{es:["Costillas a la miel","Costillas de cerdo al horno con miel de caña."],en:["Honey pork ribs","Oven-roasted pork ribs glazed with cane honey."],fr:["Travers de porc au miel","Travers de porc rôtis au four, laqués au miel de canne."],de:["Schweinerippchen mit Honig","Im Ofen gebackene Rippchen mit Zuckerrohrhonig."]}],
     [2,"4,50 €","",["g","h","l"],{es:["Torrijas","Pan empapado en leche, frito y bañado en miel."],en:["Torrijas","Bread soaked in milk, fried and drizzled with honey."],fr:["Torrijas","Pain trempé dans le lait, frit et nappé de miel."],de:["Torrijas","In Milch getränktes Brot, frittiert und mit Honig übergossen."]}],
     [2,"4 €","",["h"],{es:["Tocino de cielo","Flan de yema y caramelo, receta de convento."],en:["Tocino de cielo","Egg-yolk caramel custard, an old convent recipe."],fr:["Tocino de cielo","Flan aux jaunes d'œufs et caramel, recette de couvent."],de:["Tocino de cielo","Eigelb-Karamellpudding nach altem Klosterrezept."]}],

@@ -181,7 +181,9 @@ dialog::backdrop{background:rgba(20,22,26,.55)}
 dialog .in{padding:22px;display:grid;gap:12px}
 dialog h3{font-size:1.4rem;color:var(--cobalto)}
 dialog pre{white-space:pre-wrap;font:inherit;background:#e6f4ec;color:#1d5338;padding:12px;border-radius:10px;margin:0}
+.pre small{font-size:.95rem}
 </style>
+<!--og--><meta property="og:type" content="website"><meta property="og:site_name" content="Don Monty"><meta property="og:title" content="Reformas Zócalo · web de muestra"><meta property="og:description" content="Fontanería, electricidad y reformas en Dos Hermanas y alrededores: urgencias el mismo día y presupuesto por WhatsApp con una foto. Web de muestra de Monty."><meta property="og:url" content="https://donmonty.es/reformas-zocalo.html"><meta property="og:image" content="https://donmonty.es/og/reformas-zocalo.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!--fin-og-->
 </head>
 <body>
 
@@ -203,7 +205,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e6f4ec;color:#1d5338;pa
         <h1>¿Una fuga, un enchufe que salta o un baño entero?</h1>
         <p class="lema">Somos fontaneros y electricistas de la zona. Si es urgente, vamos el mismo día. Si es una reforma, te damos el presupuesto cerrado y por escrito.</p>
         <p class="estado" id="estado"><i></i><span>De lunes a sábado</span></p>
-        <div class="acciones"><a class="btn btn-1" href="#llamar" data-llamar>Llamar ahora</a><a class="btn btn-2" href="#presupuesto">Mandar una foto por WhatsApp</a></div>
+        <div class="acciones"><a class="btn btn-1" href="#llamar" data-llamar>Llamar ahora</a><a class="btn btn-2" href="#presupuesto" data-foto>Mandar una foto por WhatsApp</a></div>
         <p class="sello"><span>Urgencias el mismo día</span><span>Presupuesto sin compromiso</span><span>Factura y garantía</span></p>
       </div>
       <div class="panel-azulejo" aria-hidden="true">
@@ -242,7 +244,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e6f4ec;color:#1d5338;pa
           <div class="fila-p"><div><b>Urgencia fuera de horario</b><small>Noches, domingos y festivos.</small></div><span class="pre"><small>suplemento </small>30 €</span></div>
         </div>
       </div>
-      <p class="aviso-p">Si vamos y al final no hacemos nada, solo se paga la salida. Te lo decimos antes de ir.</p>
+      <p class="aviso-p">En una avería, si vamos y al final no hacemos nada, solo se paga la salida: 25 €. Ir a ver una reforma es gratis.</p>
     </div>
   </section>
 
@@ -255,7 +257,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e6f4ec;color:#1d5338;pa
           <div class="paso"><h3><span>2</span>¿Para cuándo?</h3><div class="chips" id="p-cuando" role="group" aria-label="Para cuándo"></div></div>
           <div class="paso"><h3 id="t-p-pueblo"><span>3</span>¿En qué pueblo o barrio?</h3><input id="p-pueblo" aria-labelledby="t-p-pueblo" type="text" placeholder="Ej.: Montequinto" autocomplete="address-level2"></div>
           <div class="paso"><h3 id="t-p-det"><span>4</span>Cuéntanos un poco</h3><textarea id="p-det" aria-labelledby="t-p-det" placeholder="Ej.: gotea el grifo de la cocina desde ayer"></textarea></div>
-          <div class="resumen" aria-live="polite"><b>Nos llega esto por WhatsApp</b><span id="p-resumen"></span></div>
+          <div class="resumen"><b>Nos llega esto por WhatsApp</b><span id="p-resumen"></span></div>
           <button class="btn btn-1" type="button" id="p-enviar">Enviar y adjuntar la foto</button>
           <p class="nota">Se abre WhatsApp con el mensaje ya escrito. Solo te queda añadir la foto.</p>
         </div>
@@ -298,7 +300,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e6f4ec;color:#1d5338;pa
   <section style="padding-top:0">
     <div class="wrap">
       <div class="cab"><h2>Lo que dicen los clientes</h2></div>
-      <div class="resenas"><p><b>Aquí salen tus reseñas de Google, con tu nota de verdad.</b></p><p>Las que ya te han dejado tus clientes, tal cual. En esta muestra no ponemos ninguna: no inventamos opiniones.</p></div>
+      <div class="resenas"><p><b>Aquí salen tus reseñas de Google, con tu nota de verdad.</b></p><p>Las que ya te han dejado tus clientes, tal cual.</p></div>
     </div>
   </section>
 
@@ -324,13 +326,14 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e6f4ec;color:#1d5338;pa
         <div class="cab" style="margin-bottom:10px"><h2>El almacén</h2></div>
         <p style="font-weight:700;font-size:1.1rem">Calle de la Cal, 12 · 41701 Dos Hermanas (Sevilla)</p>
         <p style="color:var(--gris);margin:6px 0 16px">Casi siempre vamos nosotros a tu casa. Si prefieres pasarte, te esperamos aquí.</p>
-        <a class="btn btn-2" href="https://www.google.com/maps/search/?api=1&amp;query=Dos+Hermanas+Sevilla" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="btn btn-2" href="https://www.google.com/maps/search/?api=1&amp;query=Dos+Hermanas%2C+Sevilla" target="_blank" rel="noopener">Cómo llegar</a>
       </div>
     </div>
   </section>
 </main>
 
 <div class="zocalo" aria-hidden="true"></div>
+<!--cta--><aside class="la-mia" style="padding:34px 18px 38px;background:#0E1B2B;color:#F3F6FA;text-align:center;font-size:1.05rem;line-height:1.45"><p style="margin:0 auto 16px;max-width:34ch;color:inherit"><b style="color:inherit;font-size:1.3rem">¿Te gusta? Te hago la tuya.</b><br>Con el nombre de tu negocio, gratis para que la veas.</p><a href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20muestra%20de%20Reformas%20Z%C3%B3calo%20y%20quiero%20una%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;background:#3DDC97;color:#06251A;font-weight:700;text-decoration:none">Quiero una así</a><p style="margin:10px 0 0"><a href="/" style="display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline">Ver más en donmonty.es</a></p></aside><!--fin-cta-->
 <footer>
   <div class="wrap">
     <div><b>Reformas Zócalo</b> · Calle de la Cal, 12 · Dos Hermanas (Sevilla) · 955 00 00 00</div>
@@ -340,10 +343,10 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e6f4ec;color:#1d5338;pa
 
 <div class="barra" aria-label="Acciones rápidas"><div class="fila">
   <a class="btn btn-1" href="#llamar" data-llamar>Llamar</a>
-  <a class="btn btn-2" href="#presupuesto">WhatsApp con foto</a>
+  <a class="btn btn-2" href="#presupuesto" data-foto>WhatsApp con foto</a>
 </div></div>
 
-<dialog id="aviso"><div class="in"><h3>Así funcionaría</h3><p id="aviso-p"></p><pre id="aviso-msg" hidden></pre><button class="btn btn-2" type="button" id="aviso-ok">¡Vale!</button></div></dialog>
+<dialog id="aviso" aria-labelledby="aviso-t"><div class="in"><h3 id="aviso-t">Así funcionaría</h3><p id="aviso-p"></p><pre id="aviso-msg" hidden></pre><button class="btn btn-2" type="button" id="aviso-ok">¡Vale!</button></div></dialog>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Reformas Zócalo (muestra, empresa inventada)","telephone":"+34 955 00 00 00","address":{"@type":"PostalAddress","streetAddress":"Calle de la Cal, 12","postalCode":"41701","addressLocality":"Dos Hermanas","addressRegion":"Sevilla","addressCountry":"ES"},"areaServed":["Dos Hermanas","Alcalá de Guadaíra","Sevilla","Utrera","Los Palacios","Coria del Río"]}
@@ -369,8 +372,8 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e6f4ec;color:#1d5338;pa
 
   // ¿es urgente?
   var C={
-    agua:{t:"Mientras llegamos",l:["Cierra la llave de paso de la casa. Suele estar junto al contador o debajo del fregadero.","Si el agua llega a enchufes o aparatos, baja el interruptor general de la luz.","Haz una foto de dónde sale el agua: nos ayuda a llevar la pieza."]},
-    luz:{t:"Antes de llamarnos",l:["Mira el cuadro eléctrico: si ha saltado un interruptor, bájalos todos y sube primero el general.","Después ve subiendo los demás uno a uno. Si uno vuelve a saltar, déjalo bajado.","Si salta el general o huele a quemado, no lo toques más y llámanos."]},
+    agua:{t:"Mientras llegamos",l:["Cierra la llave de paso de la casa. Suele estar junto al contador o debajo del fregadero.","Si el agua llega a enchufes o aparatos, baja el interruptor general. Si tienes que pisar agua para llegar, no lo toques y llama al 112.","Haz una foto de dónde sale el agua: nos ayuda a llevar la pieza."]},
+    luz:{t:"Antes de llamarnos",l:["Mira el cuadro eléctrico: si ha saltado un interruptor, bájalos todos y sube primero el general.","Después ve subiendo los demás uno a uno. Si uno vuelve a saltar, déjalo bajado.","Si salta el general, no lo toques más y llámanos. Si huele a quemado o ves chispas, sal de casa y llama al 112."]},
     atasco:{t:"Mientras llegamos",l:["No tires más agua por ese desagüe.","No eches productos fuertes: pueden dañar la tubería y quemarnos al desatascar.","Si es el váter y tienes otro, usa el otro hasta que lleguemos."]}
   };
   var cons=document.getElementById("consejo");
@@ -393,6 +396,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e6f4ec;color:#1d5338;pa
     var pu=document.getElementById("p-pueblo").value.trim()||"(pueblo o barrio)";
     var d=document.getElementById("p-det").value.trim();
     return "Hola, necesito "+q+" en "+pu+", "+(cuando()[0]||"").toLowerCase()+"."+(d?" "+d+".":"")+" Os mando una foto. ¿Me decís más o menos cuánto sería? Gracias."}
+  document.querySelectorAll("[data-foto]").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();aviso("En la web real, este botón abre WhatsApp con este mensaje y adjuntas la foto:","Hola, necesito que me miréis una cosa en casa. Os mando una foto.")})});
   function pinta(){document.getElementById("p-resumen").textContent=msg()}
   ["p-pueblo","p-det"].forEach(function(id){document.getElementById(id).addEventListener("input",pinta)});
   pinta();

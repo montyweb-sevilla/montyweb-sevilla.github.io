@@ -8,7 +8,6 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Academia Candil</title>
 <link rel="canonical" href="https://donmonty.es/academia-candil.html">
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Academia en Dos Hermanas: refuerzo de Primaria a Bachillerato, inglés y Selectividad en grupos de 6. Encuentra tu grupo y prueba una clase gratis.">
 <link rel="stylesheet" href="/fonts/bricolagegrotesque-nunitosans-eb8b06879c.css">
 <style>
@@ -19,7 +18,7 @@
   --tinta:#1d2a44;
   --ambar:#e3a21a;
   --ambar-2:#fbecc8;
-  --teja:#c4553b;
+  --teja:#b3472f;
   --gris:#5d6577;
   --linea:#eadfca;
   --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
@@ -186,7 +185,30 @@ dialog::backdrop{background:rgba(29,42,68,.5)}
 dialog .in{padding:24px;display:grid;gap:12px}
 dialog h3{font-size:1.6rem}
 dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;padding:12px 14px;border-radius:10px;margin:0}
+/* 20/12/2026: toques de 48 px y lo nuevo de la muestra */
+.btn,.barra .btn,.faq summary,.filtros select,.filtros input,header.top .marca{min-height:48px}
+.faq summary{display:flex;align-items:center}
+.faq details{padding:4px 18px}.faq details[open]{padding-bottom:16px}.faq details p{margin-top:0}
+.reto{padding-bottom:0}
+.rt{padding:22px;border-radius:18px;border:1px solid var(--linea);background:#fff;display:grid;gap:16px}
+.rt-c,.rt-o{display:grid;gap:8px}
+.rt-c{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rt-o{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rt button{min-height:48px;font:800 1rem var(--texto);padding:10px 12px;border-radius:12px;border:2px solid var(--linea);background:#fff;color:var(--tinta);cursor:pointer}
+.rt-c button[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.rt-p{font-family:var(--display);font-weight:800;font-size:1.45rem;line-height:1.25}
+.rt-o button.bien{background:#dff3e6;border-color:#2c7a4b;color:#1b5133}
+.rt-o button.mal{background:#fbe3df;border-color:#b8432f;color:#7d2616}
+.rt-r{display:grid;gap:12px;justify-items:start;padding:16px;border-radius:12px;background:#fdf3d9}
+.rt-r .btn{border:0;background:var(--tinta);color:#fff}
+@media (max-width:640px){.rt{padding:16px}.rt-c{grid-template-columns:1fr 1fr}.rt-o{grid-template-columns:1fr}}
+/* 20/12/2026 */
+.hero .wrap+.wrap{display:block}
+.grupo{width:100%;min-height:56px;border:2px solid transparent;cursor:pointer}.grupo[aria-pressed="true"]{border-color:var(--ambar);background:#fdf3d9}.grupo:disabled{cursor:not-allowed}
+.plazas,.curso .precio small{font-size:.92rem}.marca small{font-size:.8rem}
+:focus-visible{outline-color:#1d2a44}
 </style>
+<!--og--><meta property="og:type" content="website"><meta property="og:site_name" content="Don Monty"><meta property="og:title" content="Academia Candil · web de muestra"><meta property="og:description" content="Academia en Dos Hermanas: refuerzo de Primaria a Bachillerato, inglés y Selectividad en grupos de 6. Encuentra tu grupo y prueba una clase gratis."><meta property="og:url" content="https://donmonty.es/academia-candil.html"><meta property="og:image" content="https://donmonty.es/og/academia-candil.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!--fin-og-->
 </head>
 <body>
 
@@ -224,13 +246,25 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
     </div>
   </div>
 
+  <section class="reto" id="reto">
+    <div class="wrap">
+      <div class="cab"><div><p class="eti">La pregunta de hoy</p><h2>¿Te la sabes?</h2></div><p>Elige tu curso y prueba. Si fallas, te lo explicamos como en clase.</p></div>
+      <div class="rt">
+        <div class="rt-c" id="rt-cursos" role="group" aria-label="Curso"></div>
+        <p class="rt-p" id="rt-p"></p>
+        <div class="rt-o" id="rt-o" role="group" aria-label="Respuestas"></div>
+        <div class="rt-r" id="rt-r" aria-live="polite" hidden></div>
+      </div>
+    </div>
+  </section>
+
   <section id="cursos">
     <div class="wrap">
       <div class="cab"><div><p class="eti">Cursos y precios</p><h2>Para cada etapa, su forma de estudiar</h2></div><p>Precios al mes. Sin matrícula y sin permanencia: si un mes no lo necesitas, nos avisas y listo.</p></div>
       <div class="cursos">
         <article class="curso"><span class="plazas">Plazas libres</span><h3>Primaria</h3><p>Refuerzo de Lengua y Mates, comprensión lectora y técnicas de estudio. Hacemos los deberes con ellos.</p><div class="pie"><span class="precio">55 € <small>/ mes · 2 días</small></span></div></article>
-        <article class="curso"><span class="plazas pocas">Quedan 3 plazas</span><h3>ESO</h3><p>Todas las asignaturas, con un profe por materia. Repasamos antes de cada examen y organizamos la semana.</p><div class="pie"><span class="precio">65 € <small>/ mes · 3 días</small></span></div></article>
-        <article class="curso"><span class="plazas pocas">Quedan 2 plazas</span><h3>Bachillerato</h3><p>Matemáticas, Física, Química, Lengua, Historia e Inglés. Por asignatura, en grupos de su mismo curso.</p><div class="pie"><span class="precio">40 € <small>/ mes · por asignatura</small></span></div></article>
+        <article class="curso"><span class="plazas pocas">3 plazas libres</span><h3>ESO</h3><p>Todas las asignaturas, con un profe por materia. Repasamos antes de cada examen y organizamos la semana.</p><div class="pie"><span class="precio">65 € <small>/ mes · 3 días</small></span></div></article>
+        <article class="curso"><span class="plazas pocas">2 plazas libres</span><h3>Bachillerato</h3><p>Matemáticas, Física, Química, Lengua, Historia e Inglés. Por asignatura, en grupos de su mismo curso.</p><div class="pie"><span class="precio">40 € <small>/ mes · por asignatura</small></span></div></article>
         <article class="curso"><span class="plazas">Empieza en febrero</span><h3>Selectividad</h3><p>Intensivo de febrero a junio con simulacros de examen reales cada mes y corrección como en la prueba.</p><div class="pie"><span class="precio">90 € <small>/ mes</small></span></div></article>
         <article class="curso"><span class="plazas">Plazas libres</span><h3>Inglés B1, B2 y C1</h3><p>Preparación de certificados oficiales con speaking cada semana. Para adolescentes y adultos.</p><div class="pie"><span class="precio">60 € <small>/ mes · 2 h a la semana</small></span></div></article>
         <article class="curso"><span class="plazas llena">Lista de espera</span><h3>Clases particulares</h3><p>Una hora a solas con el profe, para recuperar una asignatura o preparar un examen concreto.</p><div class="pie"><span class="precio">20 € <small>/ hora</small></span></div></article>
@@ -246,11 +280,11 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
           <label>Curso<select id="g-curso"></select></label>
           <label>Asignatura<select id="g-asig"></select></label>
           <label>Nombre del alumno<input id="g-nombre" type="text" placeholder="Nombre" autocomplete="off"></label>
-          <div class="resumen" aria-live="polite"><b>Nos llega esto por WhatsApp</b><span id="g-resumen"></span></div>
+          <div class="resumen"><b>Nos llega esto por WhatsApp</b><span id="g-resumen"></span></div>
           <button class="btn btn-am" type="button" id="g-enviar">Pedir la clase de prueba</button>
         </div>
         <div>
-          <div class="grupos" id="g-lista" role="list" aria-label="Grupos de esa asignatura"></div>
+          <div class="grupos" id="g-lista"  aria-label="Grupos de esa asignatura"></div>
           <p class="nota" style="margin-top:10px">Horarios y plazas de ejemplo. En la web real se actualizan cada vez que se llena un grupo.</p>
         </div>
       </div>
@@ -278,7 +312,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
       <div class="cab"><div><p class="eti">Durante el curso</p><h2>Fechas que conviene apuntar</h2></div></div>
       <div class="fechas">
         <div class="fecha"><b>Diciembre</b><p>Repaso intensivo antes de los exámenes de la primera evaluación.</p></div>
-        <div class="fecha"><b>Febrero</b><p>Arranca el grupo de Selectividad. Las plazas se cubren pronto.</p></div>
+        <div class="fecha"><b>Febrero</b><p>Arranca el grupo de Selectividad. Apúntate cuando quieras y te guardamos el sitio.</p></div>
         <div class="fecha"><b>Mayo</b><p>Simulacros de Selectividad los sábados por la mañana.</p></div>
         <div class="fecha"><b>Julio</b><p>Escuela de verano y preparación de las recuperaciones.</p></div>
       </div>
@@ -299,7 +333,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
   <section style="padding-top:0">
     <div class="wrap">
       <div class="cab"><div><p class="eti">Opiniones en Google</p><h2>Lo que dicen las familias</h2></div></div>
-      <div class="ops"><div class="op" style="grid-column:1/-1"><p style="font-size:1.25rem;font-weight:700;line-height:1.35">Aquí salen tus reseñas de Google, con tu nota de verdad.</p><p>Las que ya te han dejado tus clientes, tal cual. En esta muestra no ponemos ninguna: no inventamos opiniones.</p></div></div>
+      <div class="ops"><div class="op" style="grid-column:1/-1"><p style="font-size:1.25rem;font-weight:700;line-height:1.35">Aquí salen tus reseñas de Google, con tu nota de verdad.</p><p>Las que ya te han dejado tus clientes, tal cual.</p></div></div>
     </div>
   </section>
 
@@ -329,10 +363,11 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
   </section>
 </main>
 
+<!--cta--><aside class="la-mia" style="padding:34px 18px 38px;background:#0E1B2B;color:#F3F6FA;text-align:center;font-size:1.05rem;line-height:1.45"><p style="margin:0 auto 16px;max-width:34ch;color:inherit"><b style="color:inherit;font-size:1.3rem">¿Te gusta? Te hago la tuya.</b><br>Con el nombre de tu negocio, gratis para que la veas.</p><a href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20muestra%20de%20Academia%20Candil%20y%20quiero%20una%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;background:#3DDC97;color:#06251A;font-weight:700;text-decoration:none">Quiero una así</a><p style="margin:10px 0 0"><a href="/" style="display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline">Ver más en donmonty.es</a></p></aside><!--fin-cta-->
 <footer>
   <div class="wrap">
     <div><b>Academia Candil</b> · Avenida de España, 25 · Dos Hermanas (Sevilla) · 955 00 00 00</div>
-    <div class="legal"><span>Aviso legal</span><span>Política de privacidad</span><span>Sin cookies de seguimiento</span></div>
+    <div class="legal"><span>Esta web no usa cookies de seguimiento</span></div>
     <div>Web de muestra diseñada por <b>Monty</b> (<a href="/aviso-legal.html">aviso legal y privacidad</a>). Hacemos webs para academias, clínicas, talleres y comercios.</div>
   </div>
 </footer>
@@ -343,7 +378,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
   <a class="btn btn-2" href="#cursos">Precios</a>
 </div></div>
 
-<dialog id="aviso"><div class="in"><h3>Así funcionaría</h3><p id="aviso-p"></p><pre id="aviso-msg" hidden></pre><button class="btn btn-1" type="button" id="aviso-ok">¡Vale!</button></div></dialog>
+<dialog id="aviso" aria-labelledby="aviso-t"><div class="in"><h3 id="aviso-t">Así funcionaría</h3><p id="aviso-p"></p><pre id="aviso-msg" hidden></pre><button class="btn btn-1" type="button" id="aviso-ok">¡Vale!</button></div></dialog>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"EducationalOrganization","name":"Academia Candil","telephone":"+34 955 00 00 00","address":{"@type":"PostalAddress","streetAddress":"Avenida de España, 25","postalCode":"41700","addressLocality":"Dos Hermanas","addressRegion":"Sevilla","addressCountry":"ES"}}
@@ -375,19 +410,21 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
   Object.keys(CURSOS).forEach(function(c){var op=document.createElement("option");op.value=c;op.textContent=c;sc.appendChild(op)});
   sc.value="3.º y 4.º de ESO";
   function asigs(){sa.innerHTML="";Object.keys(CURSOS[sc.value]).forEach(function(a){var op=document.createElement("option");op.value=a;op.textContent=a;sa.appendChild(op)});grupos()}
+  var elegido=null;
   function grupos(){
-    lista.innerHTML="";
+    elegido=null;lista.innerHTML="";
     CURSOS[sc.value][sa.value].forEach(function(g){
-      var b=document.createElement("div");b.className="grupo";b.setAttribute("role","listitem");
-      var pl=g[2]===0?"Completo":(g[2]===1?"Queda 1 plaza":"Quedan "+g[2]+" plazas");
+      var b=document.createElement("button");b.type="button";b.className="grupo";b.setAttribute("aria-pressed","false");
+      var pl=g[2]===0?"Completo":(g[2]===1?"1 plaza libre":g[2]+" plazas libres");
       b.innerHTML="<b></b><span class='plazas "+(g[2]===0?"llena":(g[2]<=2?"pocas":""))+"'>"+pl+"</span><small></small>";
       b.querySelector("b").textContent=g[0];b.querySelector("small").textContent=g[1]+" · máximo 6 alumnos";
-      if(g[2]===0)b.className="grupo completo";
+      if(g[2]===0){b.className="grupo completo";b.disabled=true}
+      b.addEventListener("click",function(){var ya=elegido===g;elegido=ya?null:g;lista.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(!ya&&x===b))});pinta()});
       lista.appendChild(b);
     });
     pinta();
   }
-  function msg(){var nm=document.getElementById("g-nombre").value.trim()||"(nombre del alumno)";return "Hola, quería una clase de prueba para "+nm+", de "+sc.value+", en "+sa.value+". ¿Qué grupo le vendría bien? ¡Gracias!"}
+  function msg(){var nm=document.getElementById("g-nombre").value.trim()||"(nombre del alumno)";return "Hola, quería una clase de prueba para "+nm+", de "+sc.value+", en "+sa.value+(elegido?". Nos viene bien el grupo de "+elegido[0].toLowerCase()+", "+elegido[1].replace(" – "," a ")+". ¡Gracias!":". ¿Qué grupo le vendría bien? ¡Gracias!")}
   function pinta(){document.getElementById("g-resumen").textContent=msg()}
   sc.addEventListener("change",asigs);sa.addEventListener("change",grupos);document.getElementById("g-nombre").addEventListener("input",pinta);
   asigs();
@@ -397,6 +434,19 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
   document.getElementById("aviso-ok").addEventListener("click",function(){dlg.close()});
   document.getElementById("g-enviar").addEventListener("click",function(){aviso("En la web real, este botón abre WhatsApp con este mensaje ya escrito. El grupo y el horario los habláis en el chat:",msg())});
   document.getElementById("b-llamar").addEventListener("click",function(e){e.preventDefault();aviso("En la web real, este botón llama directamente a la academia desde el móvil.")});
+  // la pregunta de hoy, una por curso
+  (function(){
+    var Q=[["Primaria","Si 3 cuadernos cuestan 6 €, ¿cuánto cuestan 5?",["8 €","10 €","12 €"],1,"Primero, cuánto vale uno: 6 entre 3 son 2 €. Después, 5 por 2: 10 €."],
+     ["ESO","2x + 3 = 11. ¿Cuánto vale x?",["x = 4","x = 7","x = 5,5"],0,"Quita el 3 de los dos lados y queda 2x = 8. Parte entre 2: x = 4."],
+     ["Bachillerato","¿Cuál es la derivada de 3x²?",["3x","6x","6x²"],1,"El 2 baja multiplicando al 3 y el exponente pierde uno: 2 · 3x = 6x."],
+     ["Inglés","I ___ here since 2019.",["live","am living","have lived"],2,"Con «since» la acción empezó antes y sigue ahora: present perfect, «have lived»."]];
+    var $=function(i){return document.getElementById(i)},cs=$("rt-cursos");
+    function pon(k){var q=Q[k];cs.querySelectorAll("button").forEach(function(b,i){b.setAttribute("aria-pressed",String(i===k))});$("rt-p").textContent=q[1];$("rt-o").innerHTML="";$("rt-r").hidden=true;
+      q[2].forEach(function(t,i){var b=document.createElement("button");b.type="button";b.textContent=t;b.addEventListener("click",function(){
+        $("rt-o").querySelectorAll("button").forEach(function(x,j){x.className=j===q[3]?"bien":(x===b?"mal":"")});
+        $("rt-r").innerHTML="<p><b>"+(i===q[3]?"¡Bien!":"Casi.")+"</b> "+q[4]+'</p><a class="btn" href="#grupo">Pedir una clase gratis</a>';$("rt-r").hidden=false});$("rt-o").appendChild(b)})}
+    Q.forEach(function(q,k){var b=document.createElement("button");b.type="button";b.textContent=q[0];b.addEventListener("click",function(){pon(k)});cs.appendChild(b)});pon(1);
+  })();
 })();
 </script>
 

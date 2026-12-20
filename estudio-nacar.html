@@ -8,7 +8,6 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Estudio Nácar</title>
 <link rel="canonical" href="https://donmonty.es/estudio-nacar.html">
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Peluquería y estética en La Algaba. Consulta precios y pide tu cita en un minuto.">
 <link rel="stylesheet" href="/fonts/italiana-manrope-0b1652fe49.css">
 <style>
@@ -160,7 +159,30 @@ dialog::backdrop{background:rgba(61,31,54,.5)}
 dialog .in{padding:24px;display:grid;gap:12px}
 dialog h3{font-size:2rem}
 dialog pre{white-space:pre-wrap;font:inherit;background:#eaf6ef;color:#1f5236;padding:12px 14px;border-radius:10px;margin:0}
+/* 20/12/2026: toques de 48 px y lo nuevo de la muestra */
+.btn,.barra .btn,.paso select,.paso input{min-height:48px}
+header.top .marca{min-height:48px;display:grid;align-content:center}
+.srv button{min-height:48px;padding:0 16px 0 0;margin:0;font-size:.95rem}
+.srv{padding:10px 0 4px}
+.ad{position:relative;max-width:560px;margin-inline:auto;border-radius:18px;overflow:hidden;aspect-ratio:1;background:var(--rosa-2)}
+.ad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ad .a{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ad i{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.500px;background:#fff;box-shadow:0 0 10px rgba(0,0,0,.35)}
+.ad i::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--berenjena);font:800 1.2rem var(--texto);white-space:nowrap;box-shadow:0 4px 16px rgba(61,31,54,.3)}
+.ad input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.ad:focus-within{outline:3px solid var(--malva);outline-offset:3px}
+.ad .et{position:absolute;bottom:14px;padding:5px 12px;border-radius:999px;background:rgba(61,31,54,.82);color:#fff;font-weight:700;font-size:.92rem}
+.ad .iz{left:14px}.ad .de{right:14px}
+.ad-pie{display:grid;justify-items:center;gap:14px;margin-top:14px;text-align:center}
+.ad-pie .nota{font-size:.9rem}
+/* 20/12/2026: en el móvil, título y botón en la primera pantalla; precio y «Pedir» en la misma línea */
+@media (max-width:860px){.foto img{aspect-ratio:auto;height:250px;object-position:50% 22%;border-radius:125px 125px 10px 10px}.hero .wrap{gap:20px}}
+.srv{grid-template-columns:1fr auto auto auto;padding:6px 0}
+.srv small{grid-row:2;margin-top:-10px;padding-bottom:6px}
+.srv button{grid-column:4;grid-row:1;justify-self:end;margin:0;padding:0 0 0 6px}
+.marca span{font-size:.82rem}.resumen b{font-size:.85rem}
 </style>
+<!--og--><meta property="og:type" content="website"><meta property="og:site_name" content="Don Monty"><meta property="og:title" content="Estudio Nácar · web de muestra"><meta property="og:description" content="Peluquería y estética en La Algaba. Consulta precios y pide tu cita en un minuto."><meta property="og:url" content="https://donmonty.es/estudio-nacar.html"><meta property="og:image" content="https://donmonty.es/og/estudio-nacar.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!--fin-og-->
 </head>
 <body>
 
@@ -198,24 +220,24 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf6ef;color:#1f5236;pa
       <div class="cab"><div><p class="eti">Servicios y precios</p><h2>Sin sorpresas al pagar</h2></div><p>Precios orientativos para pelo medio. Si tienes el pelo muy largo o es tu primera vez con nosotras, te lo confirmamos antes de empezar.</p></div>
       <div class="cats" id="lista-servicios">
         <div class="cat"><h3>Corte y peinado</h3>
-          <div class="srv"><b>Corte de mujer</b><span class="dur">45 min</span><span class="pre">22 €</span><small>Lavado, corte y secado incluidos.</small><button type="button" data-srv="Corte de mujer">Pedir cita</button></div>
-          <div class="srv"><b>Corte de caballero</b><span class="dur">30 min</span><span class="pre">12 €</span><button type="button" data-srv="Corte de caballero">Pedir cita</button></div>
-          <div class="srv"><b>Lavar y peinar</b><span class="dur">30 min</span><span class="pre">15 €</span><small>Ondas, liso o con volumen.</small><button type="button" data-srv="Lavar y peinar">Pedir cita</button></div>
-          <div class="srv"><b>Corte infantil</b><span class="dur">20 min</span><span class="pre">10 €</span><small>Hasta 10 años.</small><button type="button" data-srv="Corte infantil">Pedir cita</button></div>
+          <div class="srv"><b>Corte de mujer</b><span class="dur">45 min</span><span class="pre">22 €</span><small>Lavado, corte y secado incluidos.</small><button type="button" data-srv="Corte de mujer" aria-label="Pedir cita: Corte de mujer">Pedir</button></div>
+          <div class="srv"><b>Corte de caballero</b><span class="dur">30 min</span><span class="pre">12 €</span><button type="button" data-srv="Corte de caballero" aria-label="Pedir cita: Corte de caballero">Pedir</button></div>
+          <div class="srv"><b>Lavar y peinar</b><span class="dur">30 min</span><span class="pre">15 €</span><small>Ondas, liso o con volumen.</small><button type="button" data-srv="Lavar y peinar" aria-label="Pedir cita: Lavar y peinar">Pedir</button></div>
+          <div class="srv"><b>Corte infantil</b><span class="dur">20 min</span><span class="pre">10 €</span><small>Hasta 10 años.</small><button type="button" data-srv="Corte infantil" aria-label="Pedir cita: Corte infantil">Pedir</button></div>
         </div>
         <div class="cat"><h3>Color</h3>
-          <div class="srv"><b>Tinte de raíz</b><span class="dur">1 h 15</span><span class="pre">30 €</span><small>Incluye lavado y secado.</small><button type="button" data-srv="Tinte de raíz">Pedir cita</button></div>
-          <div class="srv"><b>Mechas balayage</b><span class="dur">2 h 30</span><span class="pre">desde 65 €</span><small>Te damos el precio exacto en el diagnóstico.</small><button type="button" data-srv="Mechas balayage">Pedir cita</button></div>
-          <div class="srv"><b>Baño de color</b><span class="dur">45 min</span><span class="pre">25 €</span><button type="button" data-srv="Baño de color">Pedir cita</button></div>
+          <div class="srv"><b>Tinte de raíz</b><span class="dur">1 h 15</span><span class="pre">30 €</span><small>Incluye lavado y secado.</small><button type="button" data-srv="Tinte de raíz" aria-label="Pedir cita: Tinte de raíz">Pedir</button></div>
+          <div class="srv"><b>Mechas balayage</b><span class="dur">2 h 30</span><span class="pre">desde 65 €</span><small>Te damos el precio exacto en el diagnóstico.</small><button type="button" data-srv="Mechas balayage" aria-label="Pedir cita: Mechas balayage">Pedir</button></div>
+          <div class="srv"><b>Baño de color</b><span class="dur">45 min</span><span class="pre">25 €</span><button type="button" data-srv="Baño de color" aria-label="Pedir cita: Baño de color">Pedir</button></div>
         </div>
         <div class="cat"><h3>Tratamientos</h3>
-          <div class="srv"><b>Hidratación profunda</b><span class="dur">30 min</span><span class="pre">20 €</span><button type="button" data-srv="Hidratación profunda">Pedir cita</button></div>
-          <div class="srv"><b>Alisado de keratina</b><span class="dur">2 h</span><span class="pre">desde 90 €</span><small>Dura entre 3 y 4 meses.</small><button type="button" data-srv="Alisado de keratina">Pedir cita</button></div>
+          <div class="srv"><b>Hidratación profunda</b><span class="dur">30 min</span><span class="pre">20 €</span><button type="button" data-srv="Hidratación profunda" aria-label="Pedir cita: Hidratación profunda">Pedir</button></div>
+          <div class="srv"><b>Alisado de keratina</b><span class="dur">2 h</span><span class="pre">desde 90 €</span><small>Dura entre 3 y 4 meses.</small><button type="button" data-srv="Alisado de keratina" aria-label="Pedir cita: Alisado de keratina">Pedir</button></div>
         </div>
         <div class="cat"><h3>Estética</h3>
-          <div class="srv"><b>Diseño de cejas</b><span class="dur">15 min</span><span class="pre">8 €</span><button type="button" data-srv="Diseño de cejas">Pedir cita</button></div>
-          <div class="srv"><b>Manicura semipermanente</b><span class="dur">45 min</span><span class="pre">18 €</span><button type="button" data-srv="Manicura semipermanente">Pedir cita</button></div>
-          <div class="srv"><b>Depilación de labio</b><span class="dur">10 min</span><span class="pre">5 €</span><button type="button" data-srv="Depilación de labio">Pedir cita</button></div>
+          <div class="srv"><b>Diseño de cejas</b><span class="dur">15 min</span><span class="pre">8 €</span><button type="button" data-srv="Diseño de cejas" aria-label="Pedir cita: Diseño de cejas">Pedir</button></div>
+          <div class="srv"><b>Manicura semipermanente</b><span class="dur">45 min</span><span class="pre">18 €</span><button type="button" data-srv="Manicura semipermanente" aria-label="Pedir cita: Manicura semipermanente">Pedir</button></div>
+          <div class="srv"><b>Depilación de labio</b><span class="dur">10 min</span><span class="pre">5 €</span><button type="button" data-srv="Depilación de labio" aria-label="Pedir cita: Depilación de labio">Pedir</button></div>
         </div>
       </div>
       <div class="fiesta">
@@ -235,7 +257,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf6ef;color:#1f5236;pa
             <select id="c-srv" aria-label="Servicio"></select>
           </div>
           <div class="paso"><h3 id="t-c-nombre"><span>2</span>Tu nombre</h3><input id="c-nombre" aria-labelledby="t-c-nombre" type="text" placeholder="Nombre y apellido" autocomplete="name"></div>
-          <div class="resumen" aria-live="polite"><b>Nos llega esto por WhatsApp</b><span id="c-resumen"></span></div>
+          <div class="resumen"><b>Nos llega esto por WhatsApp</b><span id="c-resumen"></span></div>
           <button class="btn btn-1" type="button" id="c-enviar">Pedir cita por WhatsApp</button>
         </div>
       </div>
@@ -248,6 +270,16 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf6ef;color:#1f5236;pa
 
   <section class="trabajos" id="trabajos">
     <div class="wrap">
+      <div class="cab"><div><p class="eti">Antes y después</p><h2>Desliza con el dedo</h2></div><p>Mechas balayage sobre una melena castaña.</p></div>
+      <div class="ad" id="ad" style="--x:50%">
+        <img src="img/estudio-nacar-despues.webp" alt="Después: melena con mechas balayage claras" width="540" height="540" loading="lazy" decoding="async">
+        <img class="a" src="img/estudio-nacar-antes.webp" alt="Antes: la misma melena en castaño apagado" width="540" height="540" loading="lazy" decoding="async">
+        <span class="et iz">Antes</span><span class="et de">Después</span><i aria-hidden="true"></i>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparar el antes y el después">
+      </div>
+      <div class="ad-pie"><p class="nota">Foto de ejemplo, retocada para la muestra. En tu web van las de tus trabajos.</p><button class="btn btn-1" type="button" data-srv="Mechas balayage">Quiero unas mechas así</button></div>
+    </div>
+    <div class="wrap" style="margin-top:56px">
       <div class="cab"><div><p class="eti">Trabajos recientes</p><h2>Salido de nuestras manos</h2></div><p>Subimos más cada semana a Instagram.</p></div>
       <div class="galeria">
         <figure><img src="img/estudio-nacar-2.webp" alt="Melena con mechas balayage en tonos miel" loading="lazy" decoding="async"><figcaption>Balayage miel</figcaption></figure>
@@ -272,7 +304,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf6ef;color:#1f5236;pa
   <section style="padding-top:0">
     <div class="wrap">
       <div class="cab"><div><p class="eti">Opiniones en Google</p><h2>Lo que dicen las clientas</h2></div></div>
-      <div class="ops"><div class="op" style="grid-column:1/-1"><p style="font-size:1.25rem;font-weight:700;line-height:1.35">Aquí salen tus reseñas de Google, con tu nota de verdad.</p><p>Las que ya te han dejado tus clientes, tal cual. En esta muestra no ponemos ninguna: no inventamos opiniones.</p></div></div>
+      <div class="ops"><div class="op" style="grid-column:1/-1"><p style="font-size:1.25rem;font-weight:700;line-height:1.35">Aquí salen tus reseñas de Google, con tu nota de verdad.</p><p>Las que ya te han dejado tus clientes, tal cual.</p></div></div>
     </div>
   </section>
 
@@ -290,10 +322,11 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf6ef;color:#1f5236;pa
   </section>
 </main>
 
+<!--cta--><aside class="la-mia" style="padding:34px 18px 38px;background:#0E1B2B;color:#F3F6FA;text-align:center;font-size:1.05rem;line-height:1.45"><p style="margin:0 auto 16px;max-width:34ch;color:inherit"><b style="color:inherit;font-size:1.3rem">¿Te gusta? Te hago la tuya.</b><br>Con el nombre de tu negocio, gratis para que la veas.</p><a href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20muestra%20de%20Estudio%20N%C3%A1car%20y%20quiero%20una%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;background:#3DDC97;color:#06251A;font-weight:700;text-decoration:none">Quiero una así</a><p style="margin:10px 0 0"><a href="/" style="display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline">Ver más en donmonty.es</a></p></aside><!--fin-cta-->
 <footer>
   <div class="wrap">
     <div><b>Estudio Nácar</b> · Avenida de Andalucía, 18 · La Algaba (Sevilla) · 955 00 00 00</div>
-    <div class="legal"><span>Aviso legal</span><span>Política de privacidad</span><span>Sin cookies de seguimiento</span></div>
+    <div class="legal"><span>Esta web no usa cookies de seguimiento</span></div>
     <div class="firma">Web de muestra diseñada por <b>Monty</b> (<a href="/aviso-legal.html">aviso legal y privacidad</a>). Hacemos webs para peluquerías, bares y tiendas de Sevilla.</div>
   </div>
 </footer>
@@ -301,10 +334,10 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf6ef;color:#1f5236;pa
 <div class="barra" aria-label="Acciones rápidas"><div class="fila">
   <a class="btn btn-2" href="#servicios">Precios</a>
   <a class="btn btn-1" href="#cita">Mi cita</a>
-  <a class="btn btn-2" href="#donde">Vente</a>
+  <button class="btn btn-2" type="button" id="b-llamar">Llamar</button>
 </div></div>
 
-<dialog id="aviso"><div class="in"><h3>Así funcionaría</h3><p id="aviso-p"></p><pre id="aviso-msg" hidden></pre><button class="btn btn-1" type="button" id="aviso-ok">¡Vale!</button></div></dialog>
+<dialog id="aviso" aria-labelledby="aviso-t"><div class="in"><h3 id="aviso-t">Así funcionaría</h3><p id="aviso-p"></p><pre id="aviso-msg" hidden></pre><button class="btn btn-1" type="button" id="aviso-ok">¡Vale!</button></div></dialog>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HairSalon","name":"Estudio Nácar","priceRange":"€€","telephone":"+34 955 00 00 00","address":{"@type":"PostalAddress","streetAddress":"Avenida de Andalucía, 18","postalCode":"41980","addressLocality":"La Algaba","addressRegion":"Sevilla","addressCountry":"ES"}}
@@ -330,7 +363,9 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#eaf6ef;color:#1f5236;pa
   function pinta(){document.getElementById("c-resumen").textContent=msg()}
   sel.addEventListener("change",pinta);document.getElementById("c-nombre").addEventListener("input",pinta);pinta();
   document.querySelectorAll("[data-srv]").forEach(function(b){b.addEventListener("click",function(){sel.value=b.getAttribute("data-srv");pinta();document.getElementById("cita").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})})});
+  var ad=document.getElementById("ad");ad.querySelector("input").addEventListener("input",function(){ad.style.setProperty("--x",this.value+"%")});
   var dlg=document.getElementById("aviso");
+  /*llamar*/document.getElementById("b-llamar").addEventListener("click",function(){document.getElementById("aviso-p").textContent="En la web real, este botón llama directamente al salón desde el móvil.";document.getElementById("aviso-msg").hidden=true;if(dlg.showModal)dlg.showModal()});/*fin-llamar*/
   document.getElementById("aviso-ok").addEventListener("click",function(){dlg.close()});
   document.getElementById("c-enviar").addEventListener("click",function(){document.getElementById("aviso-p").textContent="En la web real, este botón abre WhatsApp con este mensaje ya escrito. El día y la hora los habláis en el chat:";var pre=document.getElementById("aviso-msg");pre.hidden=false;pre.textContent=msg();if(dlg.showModal)dlg.showModal()});
 })();

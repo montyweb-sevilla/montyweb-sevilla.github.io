@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="es">
+<head>
+<script>if(location.hostname.endsWith('github.io'))location.replace('https://donmonty.es'+location.pathname+location.search+location.hash)</script>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Piezas en 3D para bares · Don Monty</title>
+<meta name="description" content="Posavasos con tu logo, letreros con luz, números de mesa, tacos para las sillas y tarjetas con el QR de tu carta, impresos en 3D para bares de Sevilla.">
+<link rel="canonical" href="https://donmonty.es/piezas-3d.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/img/marca/icono-192.png">
+<link rel="apple-touch-icon" href="/img/marca/apple-touch-icon.png">
+<meta name="theme-color" content="#0E1B2B">
+<meta property="og:title" content="Piezas en 3D para bares · Don Monty">
+<meta property="og:description" content="Posavasos, letreros, tacos para las sillas y tarjetas con el QR de tu carta, con tu logo.">
+<meta property="og:image" content="https://donmonty.es/img/marca/don-monty-compartir.jpg">
+<meta property="og:url" content="https://donmonty.es/piezas-3d.html">
+<meta property="og:type" content="website">
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/js/don-monty.js"></script>
+<style>
+/* Don Monty: azul noche, menta y verde (guía del logo K). Space Grotesk y Space Mono. Modo día y modo noche.
+   El detalle propio: los nodos del cubo del logo (cuadraditos unidos por una línea) marcan lo que hacemos. */
+@font-face{font-family:"Space Grotesk";src:url(/fonts/space-grotesk.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Space Mono";src:url(/fonts/space-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Space Mono";src:url(/fonts/space-mono-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --fondo:#F2F6F4;--fondo-2:#E4ECE8;--superficie:#FFFFFF;--linea:rgba(14,27,43,.15);
+  --texto:#0E1B2B;--apagado:#475566;--acento:#0B6E4B;--nodo:#0F8A5F;
+  --noche:#0E1B2B;--menta:#3DDC97;--verde:#0F8A5F;
+  --g:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --mono:"Space Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+[data-tema="noche"]{--fondo:#0E1B2B;--fondo-2:#13243A;--superficie:#1A2F48;--linea:rgba(234,242,238,.15);--texto:#EEF3F0;--apagado:#AAB8C4;--acento:#3DDC97;--nodo:#3DDC97;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-tema]){--fondo:#0E1B2B;--fondo-2:#13243A;--superficie:#1A2F48;--linea:rgba(234,242,238,.15);--texto:#EEF3F0;--apagado:#AAB8C4;--acento:#3DDC97;--nodo:#3DDC97;color-scheme:dark}}
+/* Las bandas van siempre en azul noche, también de día */
+.banda{--fondo:#0E1B2B;--fondo-2:#13243A;--superficie:#1A2F48;--linea:rgba(234,242,238,.15);--texto:#EEF3F0;--apagado:#AAB8C4;--acento:#3DDC97;--nodo:#3DDC97;color-scheme:dark}
+[data-tema="noche"] .banda{--fondo:#09141F;--fondo-2:#0F1E30}
+@media (prefers-color-scheme:dark){:root:not([data-tema]) .banda{--fondo:#09141F;--fondo-2:#0F1E30}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:112px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--fondo);color:var(--texto);font:400 1.0625rem/1.6 var(--g);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--g);font-weight:700;line-height:1.04;letter-spacing:-.035em;margin:0;text-wrap:balance}
+p,ul,ol,figure,dl{margin:0}
+.wrap{width:min(1140px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--menta);outline-offset:3px;border-radius:6px}
+.salta{position:absolute;left:12px;top:-60px;z-index:50;background:var(--menta);color:var(--noche);padding:10px 14px;border-radius:10px;font-weight:700}
+.salta:focus{top:12px}
+h2{font-size:clamp(2.1rem,6.4vw,3.4rem);margin-bottom:14px}
+h3{font-size:1.55rem;letter-spacing:-.025em}
+.lead{color:var(--apagado);max-width:54ch;font-size:1.1rem}
+.sec{padding-block:clamp(60px,9vw,104px);background:var(--fondo);color:var(--texto)}
+.sec.alt{background:var(--fondo-2)}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--menta);color:#06251A;font:700 1.1rem/1.2 var(--g);padding:18px 28px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px -12px rgba(61,220,151,.6);transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px);background:#5CE9AB}
+.btn svg{width:22px;height:22px;flex:none}
+.btn-2{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 22px;border-radius:999px;border:2px solid var(--acento);color:var(--texto);font:700 1rem/1.2 var(--g);text-decoration:none}
+.btn-2:hover{background:color-mix(in srgb,var(--acento) 14%,transparent)}
+.btn-2 svg{width:20px;height:20px;flex:none}
+.riesgo{font:400 1rem/1.45 var(--g);color:var(--apagado);margin-top:12px}
+.papel-foto{margin-top:8px;color:var(--apagado);font-size:.96rem}
+.enl{color:var(--acento);font-weight:700;text-underline-offset:4px}
+.enl-s{color:var(--apagado);font-size:.96rem;text-underline-offset:4px}
+
+/* Cabecera */
+.top{position:sticky;top:0;z-index:30;background:rgba(14,27,43,.95);border-bottom:1px solid rgba(234,242,238,.12);color:#EEF3F0}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:64px}
+.top .marca{margin-right:auto;display:block;line-height:0}
+.top .marca img{height:38px;width:auto}
+.menu{display:flex;gap:2px}
+.menu a{text-decoration:none;color:#C3CFD8;font-size:.95rem;padding:8px 10px;border-radius:8px}
+.menu a:hover{color:#fff;background:rgba(234,242,238,.08)}
+.tema{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;justify-content:center;padding:0 12px;border-radius:12px;border:1px solid rgba(234,242,238,.24);background:transparent;color:#EEF3F0;font:600 .9rem var(--g);cursor:pointer}
+.tema:hover{border-color:var(--menta)}
+.tema svg{width:19px;height:19px}
+.tema .sol{display:none}
+[data-tema="noche"] .tema .luna{display:none}
+[data-tema="noche"] .tema .sol{display:block}
+@media (max-width:900px){.top .wrap{flex-wrap:wrap;gap:0 14px;padding-bottom:0}.top .marca{height:56px;display:flex;align-items:center}.tema{height:56px}.menu{order:3;flex:0 0 100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -4px;padding-bottom:6px}.menu::-webkit-scrollbar{display:none}.menu a{flex:0 0 auto;white-space:nowrap;padding:7px 11px}.tema .tema-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.tema{padding:0}}
+
+/* ARRIBA: lo que hacemos */
+.hero{padding:clamp(34px,6vw,72px) 0 clamp(56px,8vw,96px);background:var(--fondo);color:var(--texto)}
+.hero .wrap{display:grid;gap:34px}
+.hero h1{font-size:clamp(2.3rem,9.4vw,4.4rem);max-width:15ch}
+.hero .sub{color:var(--apagado);max-width:42ch;font-size:1.12rem}
+.cta{margin-top:24px}
+
+/* Los nodos del cubo: cada servicio cuelga de la misma línea */
+.rail{list-style:none;padding:0;margin:0;display:grid}
+.rail li{position:relative;padding:0 0 26px 36px}
+.rail li:last-child{padding-bottom:0}
+.rail li::before{content:"";position:absolute;left:6px;top:20px;bottom:-2px;width:2px;background:color-mix(in srgb,var(--nodo) 55%,transparent)}
+.rail li:last-child::before{display:none}
+.rail li::after{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;background:var(--fondo);border:2px solid var(--nodo);border-radius:2px}
+.rail a{display:block;text-decoration:none;color:inherit}
+.rail b{display:block;font:700 1.45rem/1.1 var(--g);letter-spacing:-.025em}
+.rail span{display:block;margin-top:6px;color:var(--apagado);font-size:1rem;max-width:40ch}
+.rail a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.rail .principal b{font-size:clamp(1.9rem,7vw,2.5rem)}
+.rail .principal::after{width:20px;height:20px;left:-3px;top:8px;background:var(--nodo)}
+.rail .principal::before{top:28px}
+.rail .ver{margin-top:8px;font:400 .82rem/1.3 var(--mono);color:var(--acento)}
+
+/* SERVICIOS */
+.serv{display:grid;gap:30px;margin-top:44px;padding-top:40px;border-top:1px solid var(--linea)}
+.serv:first-of-type{margin-top:36px}
+.serv .txt p{color:var(--apagado);margin-top:10px;max-width:52ch}
+.serv h3{font-size:clamp(1.8rem,5.6vw,2.4rem)}
+.serv ul{list-style:none;padding:0;display:grid;gap:8px;margin-top:18px;color:var(--apagado);font-size:1rem;max-width:52ch}
+.serv li{display:flex;gap:12px}
+.serv li::before{content:"";flex:none;width:9px;height:9px;margin-top:.55em;border:2px solid var(--nodo);border-radius:2px}
+.serv .mas{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px}
+.principal-s h3{font-size:clamp(2.1rem,7vw,3rem)}
+
+/* La web: ordenador y móvil */
+.compo{position:relative;padding:0 0 34px}
+.compo .pc{border-radius:12px;overflow:hidden;border:1px solid var(--linea);box-shadow:0 30px 60px -34px rgba(14,27,43,.55)}
+.compo .tlf{position:absolute;right:3%;bottom:0;width:25%;border-radius:14px;border:4px solid #05101C;box-shadow:0 24px 40px -20px rgba(0,0,0,.6);background:#05101C}
+
+/* Google: dibujo de una ficha */
+.ficha{border-radius:14px;overflow:hidden;background:#fff;color:#1d2530;border:1px solid var(--linea);max-width:440px;box-shadow:0 30px 60px -36px rgba(14,27,43,.5)}
+.ficha img{height:120px;width:100%;object-fit:cover}
+.ficha div{padding:12px 16px 14px;font-size:.9rem;line-height:1.4}
+.ficha b{font-size:1.1rem}
+.ficha .ab{color:#188038;font-weight:700}
+.ficha .bt{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.ficha .bt span{border:1px solid #c7ccd3;border-radius:99px;padding:3px 10px;font-size:.8rem;color:#1a5fb4}
+.ficha small{display:block;color:#6b7480;font-size:.72rem;margin-top:8px}
+
+.video30{max-width:360px;margin:28px auto 0}.video30 video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:22px;background:#0E1B2B;box-shadow:0 30px 60px -34px rgba(14,27,43,.55)}
+/* BARES */
+.bares .wrap{display:grid;gap:40px}
+.bares .wrap>div{min-width:0}
+.incluye{list-style:none;padding:0;margin-top:22px;display:grid}
+.incluye li{position:relative;padding:0 0 16px 30px;color:var(--apagado)}
+.incluye li b{color:var(--texto);font-weight:700}
+.incluye li::before{content:"";position:absolute;left:5px;top:16px;bottom:-2px;width:2px;background:color-mix(in srgb,var(--nodo) 55%,transparent)}
+.incluye li:last-child::before{display:none}
+.incluye li::after{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;background:var(--fondo);border:2px solid var(--nodo);border-radius:2px}
+.pack{background:#F7FAF8;color:#14202F;border-radius:6px;padding:30px 24px 24px;position:relative;box-shadow:0 30px 60px -30px #000;margin-top:10px}
+.pack::before,.pack::after{content:"";position:absolute;left:0;right:0;height:10px;background:radial-gradient(circle at 8px 0,var(--fondo) 6px,transparent 7px) 0 0/16px 10px repeat-x}
+.pack::before{top:-1px}
+.pack::after{bottom:-1px;transform:scaleY(-1)}
+.pack .nombre{font:700 .86rem/1.45 var(--mono);color:#4B5665}
+.pack .cifra{font:700 clamp(4.6rem,22vw,6.6rem)/.95 var(--mono);letter-spacing:-.06em;margin-top:6px}
+.pack .cifra sup{font-size:.38em;vertical-align:top;position:relative;top:.16em;margin-left:6px;letter-spacing:0}
+.pack .mes{margin-top:14px;font:700 1.25rem/1.3 var(--g);color:#0B6E4B;letter-spacing:-.01em}
+.pack .mes small{display:block;font:400 .86rem/1.45 var(--mono);color:#4B5665;margin-top:4px;letter-spacing:0}
+.pack ul{list-style:none;padding:0;margin-top:18px;border-top:1px dashed #9AA5A0}
+.pack li{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed #9AA5A0;font-size:1rem}
+.pack li::before{content:"";flex:none;width:9px;height:9px;margin-top:.5em;border:2px solid #0F8A5F;border-radius:2px}
+.pack .garantia{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px}
+.pack .garantia span{font-size:13px;font-weight:600;line-height:1.2;padding:6px 11px;border-radius:999px;border:1px solid rgba(15,138,95,.45);background:rgba(61,220,151,.14)}
+.bares .pedir{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+
+/* PRECIOS */
+.precios .wrap{display:grid;gap:52px}
+.precios .wrap>div{min-width:0}
+.tarifa{list-style:none;padding:0;margin-top:28px;border-top:2px solid var(--texto)}
+.tarifa li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:15px 0;border-bottom:1px solid var(--linea)}
+.tarifa span{font-weight:600}
+.tarifa small{display:block;font-weight:400;color:var(--apagado);font-size:.9rem;margin-top:2px}
+.tarifa b{flex:none;font:700 1.15rem/1 var(--mono);white-space:nowrap}
+.precios .dominio{margin-top:18px;color:var(--apagado);font-size:.98rem}
+.solo-pago{font:700 clamp(1.5rem,5vw,1.9rem)/1.15 var(--g);letter-spacing:-.03em;color:var(--acento);margin:-2px 0 10px}
+.precios h3{margin-bottom:6px}
+.precios .comp p{color:var(--apagado)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:16px}
+th,td{padding:12px 6px;text-align:left;vertical-align:top;border-bottom:1px solid var(--linea);font-size:.88rem;line-height:1.35;overflow-wrap:break-word;hyphens:auto}
+th{font:700 .8rem/1.3 var(--g);color:var(--texto)}
+th:first-child,td:first-child{width:25%;padding-left:0}
+td{color:var(--apagado)}
+td:first-child{color:var(--texto);font-weight:600}
+th:last-child,td:last-child{background:color-mix(in srgb,var(--menta) 16%,transparent);color:var(--texto);font-weight:700;padding-left:8px}
+.tabla-nota{font-size:.92rem;color:var(--apagado);margin-top:14px}
+
+/* MUESTRAS */
+.grid{display:grid;gap:14px;margin-top:34px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.m{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:var(--superficie);border:1px solid var(--linea);text-decoration:none;min-width:0}
+.m:hover{border-color:var(--acento)}
+.m img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.m .c{display:flex;flex-direction:column;gap:4px;flex:1;padding:12px 12px 14px}
+.m .tipo{font:400 .74rem/1.3 var(--mono);color:var(--acento)}
+.m h3{font-size:1.1rem;letter-spacing:-.02em}
+.m p{color:var(--apagado);font-size:.86rem;line-height:1.45}
+.nota{margin-top:20px;font-size:.88rem;color:var(--apagado)}
+.otros{margin-top:12px;font-size:.98rem}
+
+/* CÓMO FUNCIONA */
+.pasos{list-style:none;padding:0;display:grid;gap:6px;margin-top:34px;counter-reset:paso}
+.pasos li{padding:22px 0 18px;border-top:2px solid var(--texto);counter-increment:paso}
+.pasos li::before{content:counter(paso);display:block;font:700 .9rem var(--mono);color:var(--acento);margin-bottom:8px}
+.pasos h3{font-size:1.45rem;margin-bottom:6px}
+.pasos p{color:var(--apagado)}
+
+/* PREGUNTAS */
+.faq{max-width:780px;margin-top:28px}
+details{border-bottom:1px solid var(--linea)}
+summary{cursor:pointer;list-style:none;padding:18px 40px 18px 0;font:600 1.22rem/1.3 var(--g);letter-spacing:-.015em;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:13px;font:400 1.7rem var(--mono);color:var(--acento);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 20px;color:var(--apagado);max-width:62ch}
+
+/* FINAL */
+.final{text-align:center}
+.final h2{font-size:clamp(2.2rem,7vw,4rem);max-width:17ch;margin-inline:auto}
+.final .lead{margin-inline:auto}
+.final .btn{margin-top:24px}
+.final .otras{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;font-size:.96rem}
+.final .otras a{color:var(--apagado);text-underline-offset:4px}
+.final .correo-nota{margin-top:10px;color:var(--texto);font-size:.95rem;overflow-wrap:anywhere}
+.final .correo-nota:empty{display:none}
+
+footer{background:var(--fondo);color:var(--apagado);padding-block:36px 110px;font-size:.92rem;border-top:1px solid var(--linea)}
+footer .wrap{display:grid;gap:8px}
+footer b{color:var(--texto)}
+@media (min-width:901px){footer{padding-bottom:40px}footer .wrap{display:flex;justify-content:space-between;gap:28px}}
+
+/* Barra fija del móvil */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;background:rgba(14,27,43,.97);border-top:1px solid rgba(234,242,238,.14);padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+.barra .btn{width:100%;padding:14px 16px;font-size:1.02rem;box-shadow:none}
+@media (max-width:900px){.barra{display:block}}
+
+/* ORDENADOR */
+@media (min-width:901px){
+  body{font-size:1.125rem}
+  .hero .wrap{grid-template-columns:1.05fr .95fr;grid-template-areas:"t r" "x r";column-gap:64px;row-gap:26px}
+  .hero h1{grid-area:t;align-self:end}
+  .hero .resto{grid-area:x}
+  .hero .rail{grid-area:r;align-self:center;padding:34px 0 34px 34px;border-left:1px solid var(--linea)}
+  .serv{grid-template-columns:1fr 1fr;align-items:center;gap:56px}
+  .bares .wrap{grid-template-columns:1fr .9fr;gap:64px;align-items:start}
+  .precios .wrap{grid-template-columns:.9fr 1.1fr;gap:72px;align-items:start}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .m .c{padding:14px 16px 18px}
+  .m h3{font-size:1.3rem}
+  .m p{font-size:.93rem}
+  .pasos{grid-template-columns:repeat(3,1fr);gap:28px}
+  .pasos li{padding-right:18px}
+}
+.neg{margin-top:12px;font-size:.95rem}.ejs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}.ej{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:12px;background:var(--superficie);border:1px solid var(--linea);text-decoration:none;min-width:0}.ej:hover{border-color:var(--acento)}.ej span{font:400 .74rem/1.3 var(--mono);color:var(--acento)}.ej b{font-size:1rem;letter-spacing:-.01em;color:var(--texto)}@media (min-width:700px){.ejs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Estudio de móvil (14/12/2026): botón de llamar, toques de 44 px y nada de texto por debajo de 14 px */
+.menu a{display:inline-flex;align-items:center;min-height:44px}
+.ficha .bt span,.ficha small,.pack .garantia span,.m p,.rail .ver,.pack .nombre,.pack .mes small,th,.m .tipo,.ej span{font-size:.875rem}
+@media (max-width:900px){.barra{display:flex;gap:10px;background:#0E1B2B}.barra .btn{width:auto;flex:1 1 0;min-width:0}.barra .btn{font-size:.95rem;gap:8px;padding:14px 12px}.barra .btn.llamar{flex:0 0 auto;padding:14px 14px;background:#0E1B2B;color:#EEF3F0;border:1.5px solid rgba(234,242,238,.4)}}
+/* Las 7 propuestas del estudio de móvil (14/12/2026): clientes reales, precio claro, portada más corta y menú de 4 */
+@media (max-width:900px){.menu{justify-content:space-between}}
+.enl{display:inline-flex;align-items:center;min-height:44px}
+.cli{display:grid;gap:14px;margin-top:26px}
+.cliente{display:flex;align-items:center;gap:16px;padding:14px;border-radius:16px;background:var(--superficie);border:1px solid var(--linea);text-decoration:none;color:inherit;min-width:0}
+.cliente:hover{border-color:var(--acento)}
+.cliente img{flex:none;width:96px;height:144px;object-fit:cover;object-position:top;border-radius:14px;border:4px solid #05101C;background:#05101C}
+.cliente .c{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cliente b{font:700 1.25rem/1.15 var(--g);letter-spacing:-.02em}
+.cliente .donde{color:var(--apagado);font-size:1rem;line-height:1.35}
+.cliente .ver{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;margin-top:8px;padding:0 18px;border-radius:999px;background:var(--menta);color:#06251A;font-weight:700;font-size:1rem}
+.firma-cli{margin-top:20px;color:var(--apagado);font-size:1rem}
+.firma-cli a{display:inline-flex;align-items:center;min-height:44px;color:var(--texto);font-weight:700;text-underline-offset:4px}
+.pack .cifra{margin-top:18px}
+.al-final{font:700 1.08rem/1.35 var(--g);letter-spacing:-.01em;margin-top:8px}
+.pack .al-final{color:#14202F}
+.precios .al-final{color:var(--texto);margin:0 0 12px}
+.otros-neg{margin-top:20px;border-top:1px solid var(--linea)}
+.otros-neg summary{font-size:1.1rem}
+/* Las webs grandes, plegadas (20/12/2026) */
+.mas-grande summary{font-size:1.1rem}
+.mas-grande .tarifa{margin-top:0;border-top:0}
+.otros-neg .ejs{margin:0 0 20px}
+@media (min-width:700px){.cli{grid-template-columns:1fr 1fr}}
+@media (min-width:901px){.serv.solo{grid-template-columns:1fr}}
+/* Tarjetas con QR impresas en 3D, con fotos (16/12/2026) */
+.tarjetas{margin-top:28px}
+.tarjetas h4{font:700 1.2rem/1.25 var(--g);letter-spacing:-.01em;margin:0}
+.serv .tarjetas>p{margin-top:6px}
+.tj-fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;max-width:780px}
+.tj-fotos figure{margin:0;min-width:0}
+.tj-fotos img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--linea);background:var(--fondo-2)}
+.tj-fotos figcaption{font-size:1rem;line-height:1.35;color:var(--apagado);margin-top:6px}
+.tj-fotos .ancha{grid-column:1/-1}
+@media (min-width:901px){.tj-fotos{grid-template-columns:1fr 1fr 1.7fr;align-items:start}.tj-fotos .ancha{grid-column:auto}}
+.final .otras a,.final .riesgo a,footer a{display:inline-flex;align-items:center;min-height:44px}
+/* Para tu negocio (16/12/2026): un nicho por tarjeta, marcado con el nodo del logo, y su muestra */
+.nicho-lista{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
+.nicho-lista li{position:relative;padding:18px 18px 10px 46px;border-radius:16px;background:var(--superficie);border:1px solid var(--linea);min-width:0}
+.nicho-lista li::before{content:"";position:absolute;left:18px;top:25px;width:12px;height:12px;border-radius:3px;background:var(--nodo)}
+.nicho-lista h3{font-size:1.2rem;line-height:1.25;letter-spacing:-.01em}
+.nicho-lista p{color:var(--apagado);margin-top:6px;font-size:1rem}
+.otro-neg{margin-top:18px;font-size:1.05rem}
+@media (min-width:760px){.nicho-lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Piezas en 3D para bares (17/12/2026): cada pieza sobre la cama de la impresora, con su rejilla */
+.piezas{--cama:#E2EAE6;--rejilla:rgba(14,27,43,.065)}
+[data-tema="noche"] .piezas{--cama:#16304A;--rejilla:rgba(61,220,151,.085)}
+@media (prefers-color-scheme:dark){:root:not([data-tema]) .piezas{--cama:#16304A;--rejilla:rgba(61,220,151,.085)}}
+.pz-lista{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:40px 24px}
+.pz-lista li{min-width:0}
+.pz-cama{position:relative;border-radius:16px;background-color:var(--cama);background-image:linear-gradient(var(--rejilla) 1px,transparent 1px),linear-gradient(90deg,var(--rejilla) 1px,transparent 1px);background-size:22px 22px;background-position:center;border:1px solid var(--linea);overflow:hidden}
+.pz-cama img{display:block;width:100%;height:auto}
+.pz-muestra{position:absolute;left:12px;top:12px;font:600 .875rem/1 var(--g);padding:7px 11px;border-radius:999px;background:var(--superficie);color:var(--apagado);border:1px solid var(--linea)}
+.pz-lista h3{font-size:1.35rem;line-height:1.15;margin-top:16px}
+.pz-lista p{color:var(--apagado);margin-top:8px;font-size:1rem;max-width:46ch}
+.pz-lista .pz-mat b{font:700 .95rem var(--mono);color:var(--texto);letter-spacing:.02em}
+.pz-pedir{display:inline-flex;align-items:center;min-height:48px;color:var(--acento);font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px}
+.pz-pie{margin-top:44px;padding-top:30px;border-top:1px solid var(--linea);display:grid;gap:18px;align-items:center}
+.pz-pie p{color:var(--apagado);max-width:60ch}
+.pz-pie a.enl{display:inline;min-height:0;padding-block:12px;color:var(--acento);font-weight:700}
+@media (min-width:760px){.pz-lista{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:901px){.pz-pie{grid-template-columns:1fr auto;gap:40px}}
+/* Portada más corta (20/12/2026, tras preguntar a 100 dueños y 100 programadores): precio arriba, elige tu negocio y las piezas 3D aparte */
+.rail b{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.rail em{font:700 1.05rem/1 var(--mono);color:var(--acento);letter-spacing:0}
+.rail .principal em{font-size:1.35rem}
+.rail a:hover em{text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chips[hidden]{display:none}
+.chips button{min-height:48px;padding:0 18px;border-radius:999px;border:1.5px solid var(--linea);background:var(--superficie);color:var(--texto);font:600 1rem var(--g);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--menta);border-color:var(--menta);color:#06251A}
+.nicho-lista li{padding:16px;display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;align-items:start}
+.nicho-lista li::before{content:none}
+.nicho-lista li[hidden]{display:none}
+.nicho-lista .cap{display:block;border-radius:14px;overflow:hidden;border:4px solid #05101C;background:#05101C}
+.nicho-lista .cap img{display:block;width:100%;height:auto}
+.nicho-lista .cu{color:var(--texto)}
+.nicho-lista .btn-2{margin-top:14px}
+.nicho-lista .tb{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center}
+@media (min-width:760px){.nicho-lista.uno{grid-template-columns:minmax(0,820px)}.nicho-lista.uno li{grid-template-columns:250px minmax(0,1fr);gap:34px;padding:26px;align-items:center}.nicho-lista.uno h3{font-size:1.8rem}.nicho-lista.uno p{font-size:1.1rem}}
+@media (max-width:420px){.nicho-lista .btn-2{padding:12px 16px;width:100%}}
+.otro-neg .enl{display:inline;padding-block:12px}
+.bares .mas-grande{margin-top:26px;border-top:1px solid var(--linea)}
+.bares .mas-grande table{margin:0 0 18px}
+#como .mas-grande{margin-top:26px;border-top:1px solid var(--linea)}
+#como .video30{margin:6px auto 24px}
+.precios .wrap{grid-template-columns:minmax(0,760px)!important}
+.h3{font-size:1.35rem;line-height:1.15;letter-spacing:-.02em;margin:16px 0 0}
+.piezas .tarjetas{margin-top:48px}.piezas .tarjetas p{color:var(--apagado);margin-top:8px;max-width:60ch}
+</style>
+</head>
+<body>
+<a class="salta" href="#piezas-3d">Saltar al contenido</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marca" href="/" aria-label="Don Monty, inicio"><img src="/img/marca/don-monty-horizontal-oscuro-sin-lema.png" width="654" height="160" alt="Don Monty"></a>
+    <nav class="menu" aria-label="Secciones"><a href="/#negocios">Tu negocio</a><a href="/#bares">Bares</a><a href="/#precios">Precios</a><a href="/#contacto">Contacto</a></nav>
+    <button class="tema" type="button"><svg class="luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg><span class="tema-txt">Modo noche</span></button>
+  </div>
+</header>
+
+<main id="inicio">
+
+<section class="sec alt piezas" id="piezas-3d">
+  <div class="wrap">
+    <h1 style="font-size:clamp(2.1rem,6.4vw,3.4rem);margin-bottom:14px">Piezas en 3D para tu bar</h1>
+    <p class="lead">Con tu nombre o tu logo, para lo que más se pierde, se rompe o se mancha en un bar. Guardo el archivo de cada pieza: si un día te faltan, te hago más iguales.</p>
+    <ul class="pz-lista">
+      <li>
+        <div class="pz-cama"><span class="pz-muestra">Muestra</span><img src="img/3d/posavasos-foto-560.webp" srcset="img/3d/posavasos-foto-560.webp 560w, img/3d/posavasos-foto-900.webp 900w" sizes="(min-width: 760px) 33vw, 100vw" width="900" height="675" loading="lazy" decoding="async" alt="Muestra: dibujo en 3D de una pila de posavasos verdes con «TU BAR» y una caña de cerveza sobre un posavasos negro, en una mesa de madera."></div>
+        <h2 class="h3">Posavasos con tu logo</h2>
+        <p>En juegos de 6 u 8, con tu logo o tu nombre en relieve y en tus colores.</p>
+        <p class="pz-mat"><b>PETG</b>, que aguanta el agua y el sol de la terraza.</p>
+        <a class="pz-pedir" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20quiero%20presupuesto%20para%20posavasos%20con%20el%20logo%20de%20mi%20bar." target="_blank" rel="noopener noreferrer">Pedir presupuesto</a>
+      </li>
+      <li>
+        <div class="pz-cama"><span class="pz-muestra">Muestra</span><img src="img/3d/letrero-foto-560.webp" srcset="img/3d/letrero-foto-560.webp 560w, img/3d/letrero-foto-900.webp 900w" sizes="(min-width: 760px) 33vw, 100vw" width="900" height="675" loading="lazy" decoding="async" alt="Muestra: dibujo en 3D de un letrero con luz que dice «TU BAR», el número de mesa 12 y un cartel de aseos, en la barra de un bar con azulejos."></div>
+        <h2 class="h3">Letrero con luz, números de mesa y carteles</h2>
+        <p>El nombre de tu bar con luz detrás, los números de las mesas y los carteles de Aseos, Reservado o Cocina, todos con la misma letra.</p>
+        <p class="pz-mat"><b>PLA</b>, con luz LED por USB.</p>
+        <a class="pz-pedir" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20quiero%20presupuesto%20para%20un%20letrero%20con%20luz%2C%20n%C3%BAmeros%20de%20mesa%20o%20carteles%20para%20mi%20bar." target="_blank" rel="noopener noreferrer">Pedir presupuesto</a>
+      </li>
+      <li>
+        <div class="pz-cama"><span class="pz-muestra">Muestra</span><img src="img/3d/tacos-foto-560.webp" srcset="img/3d/tacos-foto-560.webp 560w, img/3d/tacos-foto-900.webp 900w" sizes="(min-width: 760px) 33vw, 100vw" width="900" height="675" loading="lazy" decoding="async" alt="Muestra: dibujo en 3D de las patas de una silla de terraza con tacos negros de goma, y dos tacos sueltos en el suelo."></div>
+        <h2 class="h3">Tacos para las sillas de la terraza</h2>
+        <p>A la medida de las patas de tus sillas y mesas, para que no rayen el suelo ni chirríen al arrastrarlas.</p>
+        <p class="pz-mat"><b>TPU</b>, una goma flexible.</p>
+        <a class="pz-pedir" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20quiero%20presupuesto%20para%20tacos%20de%20goma%20para%20las%20sillas%20de%20mi%20terraza." target="_blank" rel="noopener noreferrer">Pedir presupuesto</a>
+      </li>
+    </ul>
+    <div class="tarjetas" id="tarjetas">
+          <h2 class="h3">El QR, en tarjetas para tus mesas</h2>
+          <p>Tarjetas negras impresas en 3D: por delante, el QR de tu carta; por detrás, tu logo o el nombre del bar. Y una cajita para tenerlas en la barra.</p>
+          <div class="tj-fotos">
+            <figure><img src="img/tarjetas-sabores-logo.webp" width="480" height="640" alt="Cajita negra con tarjetas del bar Sabores y una tarjeta suelta con su logo, sobre una mesa de madera" loading="lazy" decoding="async"><figcaption>Las del bar Sabores, con su cajita.</figcaption></figure>
+            <figure><img src="img/tarjetas-sabores-qr.webp" width="480" height="640" alt="La cara de la tarjeta con el QR de la carta, dentro de la cajita" loading="lazy" decoding="async"><figcaption>La otra cara, con el QR de su carta.</figcaption></figure>
+            <figure class="ancha"><img src="img/tarjeta-qr-3d.webp" width="800" height="491" alt="Dibujo en 3D de la cajita y de una tarjeta con el QR y el texto «La carta, escanea el QR»" loading="lazy" decoding="async"><figcaption>Así es la tarjeta con el QR («La carta, escanea el QR»). Es un dibujo en 3D.</figcaption></figure>
+          </div>
+        </div>
+    <div class="pz-pie">
+      <p>Las tarjetas con el QR de tu carta también se hacen para el wifi o para pedir reseñas en Google. Te digo el precio antes de empezar, sin compromiso. Las imágenes son dibujos en 3D de muestra.</p>
+      <a class="btn-2" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20quiero%20presupuesto%20para%20piezas%20en%203D%20para%20mi%20bar." target="_blank" rel="noopener noreferrer">Pedir presupuesto por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Don Monty</b>. Páginas web, cartas digitales y Google Maps para tu negocio, en Sevilla y alrededores.</p>
+    <p>Esta web no usa cookies, no tiene anuncios y no avisa a nadie de que has entrado. Si eliges el modo noche, lo recuerda tu navegador y no sale de él.</p>
+    <p><a href="/aviso-legal.html">Aviso legal y privacidad</a> · <a href="/">Páginas web y Google Maps</a></p>
+  </div>
+</footer>
+
+<div class="barra" aria-label="Acción rápida"><a class="btn" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20quiero%20presupuesto%20para%20piezas%20en%203D." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.27-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>Pedir presupuesto</a><a class="btn llamar" href="tel:+34655350443" aria-label="Llamar al 655 350 443"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" width="20" height="20"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Llamar</a></div>
+
+</body>
+</html>

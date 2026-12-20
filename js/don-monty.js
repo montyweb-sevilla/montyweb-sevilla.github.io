@@ -25,7 +25,6 @@
     if (b) {
       var pinta = function () {
         var noche = d.getAttribute('data-tema') === 'noche';
-        b.setAttribute('aria-pressed', noche ? 'true' : 'false');
         b.querySelector('.tema-txt').textContent = noche ? 'Modo día' : 'Modo noche';
       };
       pinta();

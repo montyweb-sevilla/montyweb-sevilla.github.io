@@ -8,7 +8,6 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Talleres Biela</title>
 <link rel="canonical" href="https://donmonty.es/talleres-biela.html">
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Taller mecánico en La Rinconada: precios a la vista, presupuesto por WhatsApp y aviso de cuándo te toca la ITV.">
 <link rel="stylesheet" href="/fonts/barlowcondensed-barlow-a719ede422.css">
 <style>
@@ -19,6 +18,7 @@
   --hueso:#f3f2ee;
   --blanco:#ffffff;
   --naranja:#f0641a;
+  --naranja-osc:#b8430a;
   --naranja-2:#fde3d3;
   --acero:#666c74;
   --linea:#dddbd4;
@@ -181,7 +181,33 @@ dialog::backdrop{background:rgba(23,25,28,.6)}
 dialog .in{padding:24px;display:grid;gap:12px}
 dialog h3{font-size:1.8rem}
 dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;padding:12px 14px;border-radius:8px;margin:0}
+/* 20/12/2026: toques de 48 px y lo nuevo de la muestra */
+.btn,.chips button,.faq summary,header.top .marca{min-height:48px}
+.chips button{padding:11px 14px}
+.faq summary{display:flex;align-items:center}
+.faq details{padding:4px 18px}.faq details[open]{padding-bottom:16px}.faq details p{margin-top:0}
+.testigos{padding-bottom:0}
+.cuadro{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:22px;border-radius:14px;background:var(--asfalto);color:#fff}
+.luces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tg{display:grid;justify-items:center;align-content:center;gap:6px;min-height:104px;padding:10px 4px;border-radius:10px;border:2px solid #33383f;background:#0e1012;color:#6d747d;font:700 .92rem var(--texto);cursor:pointer;transition:color .15s,border-color .15s}
+.tg span{color:#d7dade}
+.tg.r:hover,.tg.r[aria-pressed="true"]{color:#ff4a3d}
+.tg.a:hover,.tg.a[aria-pressed="true"]{color:#ffb020}
+.tg[aria-pressed="true"]{border-color:currentColor}
+.tg[aria-pressed="true"] svg{filter:drop-shadow(0 0 7px currentColor)}
+.dice{display:grid;align-content:center;gap:10px;padding:18px;border-radius:10px;background:var(--asfalto-2);min-height:214px}
+.dice .vacio{color:#b4bac1}
+.dice .que{justify-self:start;padding:5px 12px;border-radius:6px;font-weight:700;font-size:.95rem;background:#ff4a3d;color:#1a0503}
+.dice .que.a{background:#ffb020;color:#1c1200}
+.dice h3{font-size:1.7rem}
+.dice p{color:#d7dade}
+@media (max-width:760px){.cuadro{grid-template-columns:1fr;padding:14px}}
+/* 20/12/2026: naranja más oscuro para la letra sobre fondo claro */
+.eti,.horario tr.hoy td{color:var(--naranja-osc)}
+.hero .eti,.itv .eti,footer .eti{color:var(--naranja)}
+.marca small{font-size:.82rem}.fila-p .pre small,.resumen b{font-size:.85rem}
 </style>
+<!--og--><meta property="og:type" content="website"><meta property="og:site_name" content="Don Monty"><meta property="og:title" content="Talleres Biela · web de muestra"><meta property="og:description" content="Taller mecánico en La Rinconada: precios a la vista, presupuesto por WhatsApp y aviso de cuándo te toca la ITV."><meta property="og:url" content="https://donmonty.es/talleres-biela.html"><meta property="og:image" content="https://donmonty.es/og/talleres-biela.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!--fin-og-->
 </head>
 <body>
 
@@ -203,7 +229,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
         <h1>El precio, <span>antes</span> de tocar tu coche</h1>
         <p class="lema">Mecánica de todas las marcas, neumáticos, frenos, aire acondicionado y revisión pre-ITV. Si encontramos algo más, te mandamos una foto por WhatsApp y decides tú.</p>
         <p class="estado" id="estado"><i></i><span>Abrimos de lunes a sábado</span></p>
-        <div class="acciones"><a class="btn btn-1" href="#presupuesto">¿Cuánto me sale?</a><a class="btn btn-2" href="#precios">Precios sin sorpresas</a></div>
+        <div class="acciones"><a class="btn btn-1" href="#presupuesto">¿Cuánto me sale?</a><a class="btn btn-2" href="#testigos">¿Qué luz es esta?</a></div>
         <div class="sello"><span><b>Todas las marcas</b></span><span><b>Coche de sustitución</b> en reparaciones largas</span></div>
       </div>
       <div class="foto">
@@ -212,6 +238,17 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
       </div>
     </div>
   </div>
+
+  <section class="testigos" id="testigos">
+    <div class="wrap">
+      <div class="cab"><div><p class="eti">¿Se te ha encendido una luz?</p><h2>Toca la que ves en tu cuadro</h2></div><p>Te decimos qué significa y si puedes seguir conduciendo.</p></div>
+      <div class="cuadro">
+        <div class="luces" role="group" aria-label="Testigos del salpicadero"><button type="button" class="tg r" data-tg="aceite" aria-pressed="false"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20h8l5 5h8l11-7 3 2-10 14H14V25"/><path d="M19 25v-6m-4 0h8"/><path d="M42 27c2 3 2 5 0 6-2-1-2-3 0-6z" fill="currentColor"/></svg><span>Aceite</span></button><button type="button" class="tg r" data-tg="temp" aria-pressed="false"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 28V9h6v19a6 6 0 1 1-6 0z"/><path d="M27 13h6m-6 6h6"/><path d="M5 40c3-3 5-3 8 0m22 0c3-3 5-3 8 0"/></svg><span>Temperatura</span></button><button type="button" class="tg r" data-tg="freno" aria-pressed="false"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="12"/><path d="M24 17v8m0 5v.5"/><path d="M9 12a19 19 0 0 0 0 24M39 12a19 19 0 0 1 0 24"/></svg><span>Frenos</span></button><button type="button" class="tg r" data-tg="bat" aria-pressed="false"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="15" width="36" height="23" rx="2"/><path d="M12 15v-5h6v5m12 0v-5h6v5M12 26h7m10 0h7m-3.500-3.500v7"/></svg><span>Batería</span></button><button type="button" class="tg a" data-tg="motor" aria-pressed="false"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18h6l3-4h9v4h4v5h4v-4h3v16h-3v-4h-4v5H21l-5-5h-4v-9z"/><path d="M6 20v12m0-6h6M20 10h14"/></svg><span>Motor</span></button><button type="button" class="tg a" data-tg="rueda" aria-pressed="false"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 38C7 30 7 18 13 10m21 28c7-8 7-20 1-28M12 38h24"/><path d="M24 15v12m0 5v.5"/></svg><span>Neumáticos</span></button></div>
+        <div class="dice" id="tg-dice" aria-live="polite"><p class="vacio">Elige una luz y aquí sale qué hacer.</p></div>
+      </div>
+      <p class="nota" style="margin-top:12px">Es orientativo: el dibujo cambia un poco de un coche a otro. Ante la duda, para y llámanos.</p>
+    </div>
+  </section>
 
   <section id="precios">
     <div class="wrap">
@@ -245,7 +282,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
           <div class="paso"><h3 id="t-p-detalle"><span>3</span>Algo más que debamos saber</h3><textarea id="p-detalle" aria-labelledby="t-p-detalle" placeholder="Ej.: hace un ruido al frenar desde hace una semana"></textarea></div>
           <div class="paso"><h3><span>4</span>¿Cuándo te viene bien traerlo?</h3><div class="chips" id="p-dias"></div></div>
           <div class="paso"><h3 id="t-p-nombre"><span>5</span>Tu nombre</h3><input id="p-nombre" aria-labelledby="t-p-nombre" type="text" placeholder="Nombre" autocomplete="name"></div>
-          <div class="resumen" aria-live="polite"><b>Nos llega esto por WhatsApp</b><span id="p-resumen"></span></div>
+          <div class="resumen"><b>Nos llega esto por WhatsApp</b><span id="p-resumen"></span></div>
           <button class="btn btn-1" type="button" id="p-enviar">Dime cuánto por WhatsApp</button>
         </div>
       </div>
@@ -263,6 +300,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
           <h2 style="font-size:clamp(2.2rem,5vw,3.2rem);margin:6px 0 16px">Pon la fecha de matriculación</h2>
           <label for="itv-fecha">Mes y año de matriculación</label>
           <input id="itv-fecha" type="month" value="2018-06" min="1980-01">
+          <p class="nota" id="itv-ej">Ejemplo con un coche de junio de 2018. Pon la fecha del tuyo.</p>
           <p class="nota">Cálculo orientativo para turismos de uso particular: la primera a los 4 años, cada 2 años hasta los 10 y después cada año. La fecha exacta viene en tu tarjeta ITV.</p>
         </div>
         <div class="res-itv" aria-live="polite">
@@ -296,7 +334,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
   <section style="padding-top:0">
     <div class="wrap">
       <div class="cab"><div><p class="eti">Opiniones en Google</p><h2>Lo que dicen los clientes</h2></div></div>
-      <div class="ops"><div class="op" style="grid-column:1/-1"><p style="font-size:1.25rem;font-weight:700;line-height:1.35">Aquí salen tus reseñas de Google, con tu nota de verdad.</p><p>Las que ya te han dejado tus clientes, tal cual. En esta muestra no ponemos ninguna: no inventamos opiniones.</p></div></div>
+      <div class="ops"><div class="op" style="grid-column:1/-1"><p style="font-size:1.25rem;font-weight:700;line-height:1.35">Aquí salen tus reseñas de Google, con tu nota de verdad.</p><p>Las que ya te han dejado tus clientes, tal cual.</p></div></div>
     </div>
   </section>
 
@@ -326,10 +364,11 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
   </section>
 </main>
 
+<!--cta--><aside class="la-mia" style="padding:34px 18px 38px;background:#0E1B2B;color:#F3F6FA;text-align:center;font-size:1.05rem;line-height:1.45"><p style="margin:0 auto 16px;max-width:34ch;color:inherit"><b style="color:inherit;font-size:1.3rem">¿Te gusta? Te hago la tuya.</b><br>Con el nombre de tu negocio, gratis para que la veas.</p><a href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20muestra%20de%20Talleres%20Biela%20y%20quiero%20una%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;background:#3DDC97;color:#06251A;font-weight:700;text-decoration:none">Quiero una así</a><p style="margin:10px 0 0"><a href="/" style="display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline">Ver más en donmonty.es</a></p></aside><!--fin-cta-->
 <footer>
   <div class="wrap">
     <div><b>Talleres Biela</b> · Calle del Motor, 7 · La Rinconada (Sevilla) · 955 00 00 00</div>
-    <div class="legal"><span>Aviso legal</span><span>Política de privacidad</span><span>Sin cookies de seguimiento</span></div>
+    <div class="legal"><span>Esta web no usa cookies de seguimiento</span></div>
     <div>Web de muestra diseñada por <b>Monty</b> (<a href="/aviso-legal.html">aviso legal y privacidad</a>). Hacemos webs para talleres, clínicas, academias y comercios.</div>
   </div>
 </footer>
@@ -340,7 +379,7 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
   <a class="btn btn-2" href="#donde">Llegar</a>
 </div></div>
 
-<dialog id="aviso"><div class="in"><h3>Así funcionaría</h3><p id="aviso-p"></p><pre id="aviso-msg" hidden></pre><button class="btn btn-1" type="button" id="aviso-ok">¡Vale!</button></div></dialog>
+<dialog id="aviso" aria-labelledby="aviso-t"><div class="in"><h3 id="aviso-t">Así funcionaría</h3><p id="aviso-p"></p><pre id="aviso-msg" hidden></pre><button class="btn btn-1" type="button" id="aviso-ok">¡Vale!</button></div></dialog>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AutoRepair","name":"Talleres Biela","priceRange":"€€","telephone":"+34 955 00 00 00","address":{"@type":"PostalAddress","streetAddress":"Calle del Motor, 7","postalCode":"41309","addressLocality":"La Rinconada","addressRegion":"Sevilla","addressCountry":"ES"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"19:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"13:00"}]}
@@ -360,42 +399,62 @@ dialog pre{white-space:pre-wrap;font:inherit;background:#e7f6ee;color:#1d5338;pa
   [1,2,3,4,5,6,0].forEach(function(d){var tr=document.createElement("tr");if(d===D)tr.className="hoy";tr.innerHTML="<td>"+NOM[d]+(d===D?" (hoy)":"")+"</td><td>"+(HORARIO[d].length?HORARIO[d].join(" y ").replace(/-/g," – "):"Cerrado")+"</td>";tb.appendChild(tr)});
   var est=document.getElementById("estado"),txt=est.querySelector("span"),cierra=null,prox=null;
   HORARIO[D].forEach(function(r){var a=r.split("-");if(M>=aMin(a[0])&&M<aMin(a[1]))cierra=a[1];if(!prox&&M<aMin(a[0]))prox=a[0]});
-  if(cierra)txt.textContent="Abierto ahora · hasta las "+cierra;else{est.classList.add("cerrado");txt.textContent=prox?"Hoy abrimos a las "+prox:(D===6||D===0?"Cerrado ahora · el lunes abrimos a las 8:00":"Cerrado ahora · mañana abrimos a las 8:00")}
+  function sig(){for(var i=1;i<8;i++){var h=HORARIO[(D+i)%7];if(h.length)return " · "+(i===1?"mañana abrimos":"abrimos el "+NOM[(D+i)%7].toLowerCase())+" a las "+h[0].split("-")[0].replace(/^0/,"")}return ""}
+  if(cierra)txt.textContent="Abierto ahora · hasta las "+cierra;else{est.classList.add("cerrado");txt.textContent=prox?"Hoy abrimos a las "+prox:"Cerrado ahora"+sig()}
 
   // presupuesto
   var QUE=["Revisión y aceite","Frenos","Neumáticos","Testigo encendido","Ruido raro","Aire acondicionado","Pre-ITV","Batería","Otra cosa"];
   var qc=document.getElementById("p-que"),sel={"Revisión y aceite":true};
   QUE.forEach(function(q){var b=document.createElement("button");b.type="button";b.textContent=q;b.setAttribute("aria-pressed",String(!!sel[q]));b.addEventListener("click",function(){sel[q]=!sel[q];b.setAttribute("aria-pressed",String(sel[q]));pinta()});qc.appendChild(b)});
   var dc=document.getElementById("p-dias"),dia=null,base=new Date(),n=0,i=1;
-  while(n<6&&i<15){var f=new Date(base.getTime()+i*864e5),wd=f.getDay();if(HORARIO[wd].length){(function(f,wd){var b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed","false");b.innerHTML=(i===1?"Mañana":CORTO[wd])+"<span>"+f.getDate()+"/"+(f.getMonth()+1)+"</span>";b.addEventListener("click",function(){dia=f;dc.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});pinta()});dc.appendChild(b)})(f,wd);n++}i++}
+  while(n<6&&i<15){var f=new Date(base.getTime()+i*864e5),wd=f.getDay();if(HORARIO[wd].length&&["25/12","1/1","6/1"].indexOf(f.getDate()+"/"+(f.getMonth()+1))<0){(function(f,wd){var b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed","false");b.innerHTML=(i===1?"Mañana":CORTO[wd])+"<span>"+f.getDate()+"/"+(f.getMonth()+1)+"</span>";b.addEventListener("click",function(){dia=f;dc.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});pinta()});dc.appendChild(b)})(f,wd);n++}i++}
   function msg(){
     var nm=document.getElementById("p-nombre").value.trim()||"(tu nombre)";
     var coche=document.getElementById("p-coche").value.trim()||"(marca, modelo y año)";
     var q=QUE.filter(function(x){return sel[x]}).map(function(x){return x.toLowerCase()}).join(", ")||"(qué necesitas)";
     var det=document.getElementById("p-detalle").value.trim();
     var d=dia?dia.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}):"(elige día)";
-    return "Hola, soy "+nm+". Tengo un "+coche+" y necesito: "+q+"."+(det?" "+det+".":"")+" Podría llevarlo el "+d+". ¿Me dais precio? Gracias."}
+    return "Hola, soy "+nm+". Tengo un "+coche+" y necesito: "+q+"."+(det?" "+det+".":"")+(dc.querySelector("button")?" Podría llevarlo el "+d+". ¿Me dais precio?":" ¿Me dais precio y me decís cuándo puedo llevarlo?")+" Gracias."}
   function pinta(){document.getElementById("p-resumen").textContent=msg()}
   ["p-nombre","p-coche","p-detalle"].forEach(function(id){document.getElementById(id).addEventListener("input",pinta)});
-  dc.querySelector("button").click();
+  var b1=dc.querySelector("button");if(b1)b1.click();else{dc.parentNode.hidden=true;pinta()}
+
+  // testigos del salpicadero
+  var TG={
+    aceite:["r","Para el coche","Falta presión de aceite","Para en cuanto puedas hacerlo con seguridad y apaga el motor. Si sigues, se puede romper. Llámanos y te decimos cómo traerlo."],
+    temp:["r","Para el coche","El motor se está calentando demasiado","Para, apaga el motor y espera a que se enfríe. No abras el tapón del líquido en caliente: quema. Después, llámanos."],
+    freno:["r","No sigas","Puede faltar líquido de frenos","Mira primero si tienes puesto el freno de mano. Si lo quitas y la luz sigue, no conduzcas y llámanos."],
+    bat:["r","Ven directo al taller","La batería no está cargando","El coche se puede parar en cualquier momento. Apaga la radio y el aire, y ven sin hacer más paradas."],
+    motor:["a","Puedes venir despacio","Hay un fallo en el motor o en los gases","Si la luz está fija, conduce suave y tráelo pronto: lo leemos con la máquina. Si parpadea, para y llámanos."],
+    rueda:["a","Míralo hoy","Una rueda tiene poca presión","Mira si hay alguna baja y ponle aire en frío, con la presión que pone en la puerta. Si vuelve a salir, puede haber un pinchazo."]};
+  document.querySelectorAll(".tg").forEach(function(b){b.addEventListener("click",function(){
+    var t=TG[b.getAttribute("data-tg")],n=b.querySelector("span").textContent,c=document.getElementById("tg-dice");
+    document.querySelectorAll(".tg").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});
+    c.innerHTML='<b class="que '+t[0]+'">'+t[1]+"</b><h3>"+t[2]+"</h3><p>"+t[3]+'</p><button class="btn btn-1" type="button">Pedir que me lo miréis</button>';
+    c.querySelector("button").addEventListener("click",function(){
+      QUE.forEach(function(q){sel[q]=q==="Testigo encendido"});
+      qc.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(!!sel[x.textContent]))});
+      document.getElementById("p-detalle").value="Se me ha encendido la luz de "+n.toLowerCase();pinta();
+      document.getElementById("presupuesto").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})})})});
 
   // ITV
   var fi=document.getElementById("itv-fecha");
   function itv(){
-    var v=fi.value.split("-");if(v.length<2){return}
+    var v=fi.value.split("-");if(v.length<2){document.getElementById("itv-res").textContent="Pon la fecha";document.getElementById("itv-ex").textContent="El mes y el año en que se matriculó.";return}
     var mat=(+v[0])*12+(+v[1]-1),edades=[4,6,8,10],k;
     for(k=11;k<80;k++)edades.push(k);
     var prox=null;for(k=0;k<edades.length;k++){var t=mat+edades[k]*12;if(t>=HOY_MES){prox={t:t,e:edades[k]};break}}
     var res=document.getElementById("itv-res"),ex=document.getElementById("itv-ex");
-    if(!prox||mat>HOY_MES){res.textContent="Revisa la fecha";ex.textContent="Pon el mes y el año en que se matriculó el coche.";return}
+    if(mat>HOY_MES){res.textContent="Revisa la fecha";ex.textContent="Esa fecha todavía no ha llegado.";return}
+    if(!prox){res.textContent="Revisa la fecha";ex.textContent="Pon el mes y el año en que se matriculó el coche.";return}
     var anyos=Math.floor((HOY_MES-mat)/12);
     res.textContent=prox.t===HOY_MES?"Este mes":MESES[prox.t%12]+" de "+Math.floor(prox.t/12);
-    if(prox.e===4&&anyos<4)ex.textContent="Tu coche tiene "+(anyos===1?"1 año":anyos+" años")+": la primera ITV es a los 4 años.";
+    if(prox.e===4&&anyos<4)ex.textContent=(anyos===0?"Tu coche es nuevo":"Tu coche tiene "+(anyos===1?"1 año":anyos+" años"))+": la primera ITV es a los 4 años.";
     else if(prox.e<=10)ex.textContent="Tiene "+anyos+" años: hasta los 10, la ITV es cada 2 años.";
     else ex.textContent="Tiene "+anyos+" años: a partir de los 10, la ITV es cada año.";
     ex.textContent+=" Te hacemos la pre-ITV gratis con cualquier servicio.";
   }
-  fi.addEventListener("input",itv);fi.addEventListener("change",itv);itv();
+  fi.addEventListener("input",function(){document.getElementById("itv-ej").hidden=true});fi.addEventListener("input",itv);fi.addEventListener("change",itv);itv();
 
   var dlg=document.getElementById("aviso");
   function aviso(t,m){document.getElementById("aviso-p").textContent=t;var pre=document.getElementById("aviso-msg");pre.hidden=!m;pre.textContent=m||"";if(dlg.showModal)dlg.showModal()}

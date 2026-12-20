@@ -15,7 +15,7 @@
    En esta demostración el pedido NO se manda a ningún número: se enseña cómo le llegaría al bar. */
 :root{
   --crema:#fbf4e6; --crema-2:#f4e7cc; --papel:#fffdf8; --tinta:#2b1d12; --tinta-2:#6b5848;
-  --tostado:#c5762b; --tostado-2:#a35d1c; --aceituna:#5f7136; --linea:#e7d8bb; --wa:#1f8f4e;
+  --tostado:#a35d1c; --tostado-2:#8a4c14; --aceituna:#5f7136; --linea:#e7d8bb; --wa:#187a42;
   --rotulo:"Fraunces", Georgia, serif; --texto:"Work Sans", "Segoe UI", system-ui, sans-serif;
 }
 *{box-sizing:border-box}
@@ -124,7 +124,15 @@ footer{margin:22px 0 10px;font-size:.82rem;color:var(--tinta-2);text-align:cente
 footer a{color:var(--tostado-2);font-weight:600}
 @media (min-width:700px){h1{font-size:2.5rem}.plato svg{width:60%}}
 /* toques de 48 px en el móvil (reglas de móvil, 15/12/2026) */.seg button{min-height:48px;font-size:1rem}.btn{min-height:48px}footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+/* 20/12/2026: los más pedidos de un toque y la barra solo cuando hay algo */
+#op-rap{display:grid;gap:8px}
+.cant button{width:44px;height:44px;font-size:1.2rem}.op .p{font-size:.92rem}.op .t{font-size:1rem}.que,.cuenta .precio small,.nota-demo,.aviso-max{font-size:.9rem}
+.rap{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:56px;padding:10px 14px;text-align:left;background:var(--crema);border:2px solid transparent;border-radius:14px;font:inherit;color:inherit;cursor:pointer}
+.rap:active{transform:scale(.98)}.rap b{white-space:nowrap}
+.btn.falta{opacity:.7}
+.barra{transition:transform .2s}.barra.escondida{transform:translateY(110%);visibility:hidden}
 </style>
+<!--og--><meta property="og:type" content="website"><meta property="og:site_name" content="Don Monty"><meta property="og:title" content="La Telera · web de muestra"><meta property="og:description" content="Demostración de Monty: el cliente monta su bocadillo o desayuno, el precio se suma solo y el pedido le llega al bar por WhatsApp, sin servidor."><meta property="og:url" content="https://donmonty.es/monta-tu-pedido.html"><meta property="og:image" content="https://donmonty.es/og/monta-tu-pedido.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!--fin-og-->
 </head>
 <body>
 <div class="demo">Demostración de <b>Monty</b>. «La Telera» es un bar inventado: los precios son de ejemplo y el pedido <b>no le llega a nadie</b>.</div>
@@ -160,8 +168,14 @@ footer a{color:var(--tostado-2);font-weight:600}
     <button class="btn" type="button" id="siempre-b">¡Ponme lo de siempre!</button>
   </div>
 
+  <section class="paso rapidos" aria-labelledby="t-rap">
+    <h2 id="t-rap">Los que más se piden</h2>
+    <p class="ayuda">Un toque y va a tu pedido.</p>
+    <div id="op-rap"></div>
+  </section>
+
   <section class="paso" aria-labelledby="t-pan">
-    <h2 id="t-pan"><span class="n">1</span>¿En qué pan te lo hacemos?</h2>
+    <h2 id="t-pan"><span class="n">1</span>O móntalo tú: ¿en qué pan?</h2>
     <p class="ayuda">Todos los días de horno, de aquí al lado.</p>
     <div class="opciones" id="op-pan"></div>
   </section>
@@ -178,7 +192,7 @@ footer a{color:var(--tostado-2);font-weight:600}
     <p class="ayuda">Con el bocadillo, el café sale 20 céntimos más barato.</p>
     <div class="opciones" id="op-beb"></div>
     <div class="acciones">
-      <button class="btn btn-ancho" type="button" id="anadir" disabled>Elige primero el pan</button>
+      <button class="btn btn-ancho" type="button" id="anadir">Elige primero el pan</button>
     </div>
   </section>
   </div>
@@ -212,7 +226,9 @@ footer a{color:var(--tostado-2);font-weight:600}
     </div>
     <p class="nota-demo">En una web de verdad, este botón abre WhatsApp con el pedido ya escrito para el número del bar. El bar contesta «¡marchando!» y listo. Sin aplicaciones, sin comisiones y sin servidor.</p>
   </section>
-
+</div>
+<!--cta--><aside class="la-mia" style="padding:34px 18px 38px;background:#0E1B2B;color:#F3F6FA;text-align:center;font-size:1.05rem;line-height:1.45"><p style="margin:0 auto 16px;max-width:34ch;color:inherit"><b style="color:inherit;font-size:1.3rem">¿Te gusta? Te hago la tuya.</b><br>Con tus bocadillos y tus precios, gratis para que la veas.</p><a href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20muestra%20de%20pedidos%20de%20La%20Telera%20y%20quiero%20una%20as%C3%AD%20para%20mi%20bar." target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;background:#3DDC97;color:#06251A;font-weight:700;text-decoration:none">Quiero una así</a><p style="margin:10px 0 0"><a href="/" style="display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline">Ver más en donmonty.es</a></p></aside><!--fin-cta-->
+<div class="wrap">
   <footer>
     Demostración hecha por <a href="index.html">Monty</a>. Se puede hacer igual con pizzas, hamburguesas o desayunos.<br>
     <a href="/#carta">Ver la carta digital con QR</a> · <a href="/#ejemplos">Ver más muestras</a>
@@ -368,7 +384,7 @@ footer a{color:var(--tostado-2);font-weight:600}
     var it={pan:actual.pan,rell:actual.rell,beb:actual.beb};
     $("que").textContent=actual.pan?nombreDe(it):"Todavía nada";
     $("precio-actual").textContent=eur(precioDe(it));
-    var b=$("anadir"); b.disabled=!actual.pan;
+    var b=$("anadir"); b.classList.toggle("falta",!actual.pan);
     b.textContent=actual.pan?"¡Marchando! Añádelo al pedido · "+eur(precioDe(it)):"Elige primero el pan";
     marca();
   }
@@ -389,6 +405,14 @@ footer a{color:var(--tostado-2);font-weight:600}
     pinta(nueva);
   })});
   BEBIDAS.forEach(function(o){boton($("op-beb"),o,o.p?eur(o.p-DESCUENTO_BEBIDA)+" con el bocadillo":"Solo el bocadillo",o.c||"#e9e0cf").addEventListener("click",function(){actual.beb=o.id;pinta()})});
+  // los más pedidos: un toque y al pedido (precios de ejemplo)
+  var RAPIDOS=[{pan:"mollete",rell:["aceite","tomate","jamon"],beb:"cafe"},{pan:"viena",rell:["aceite","tomate"],beb:"cafe"},{pan:"mollete",rell:["lomo"],beb:"cortado"},{pan:"pitufo",rell:["tortilla"],beb:"zumo"}];
+  RAPIDOS.forEach(function(r){
+    var b=document.createElement("button");b.type="button";b.className="rap";b.innerHTML="<span></span><b></b>";
+    b.firstChild.textContent=nombreDe(r);b.lastChild.textContent=eur(precioDe(r));
+    b.addEventListener("click",function(){anade(r);pintaPedido();aviso("¡Apuntado!")});
+    $("op-rap").appendChild(b);
+  });
   function marca(){
     document.querySelectorAll("#op-pan .op").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.id===actual.pan))});
     var lleno=actual.rell.length>=MAX_RELLENOS;
@@ -405,7 +429,7 @@ footer a{color:var(--tostado-2);font-weight:600}
     pedido.push({pan:it.pan,rell:it.rell.slice(),beb:it.beb,n:1});
   }
   $("anadir").addEventListener("click",function(){
-    if(!actual.pan) return;
+    if(!actual.pan){$("t-pan").scrollIntoView({behavior:"smooth"});aviso("Falta elegir el pan");return}
     anade(actual);
     actual={pan:null,rell:[],beb:"nada"}; pinta(); pintaPedido();
     aviso("¡Apuntado! ¿Otro, o lo mandamos?");
@@ -435,10 +459,12 @@ footer a{color:var(--tostado-2);font-weight:600}
     var hay=pedido.length>0, r=$("barra-r");
     r.innerHTML=(m?'<span class="ok"></span>':(hay?(cosas()===1?"1 cosa en tu pedido":cosas()+" cosas en tu pedido"):"Tu pedido está vacío"))+"<b>"+eur(total())+"</b>";
     if(m) r.querySelector(".ok").textContent=m;
+    document.querySelector(".barra").classList.toggle("escondida",!hay&&!m);
   }
   // horas para recoger: lo antes posible y cada media hora hasta el cierre
   (function(){
-    var s=$("hora"), o=document.createElement("option"); o.textContent="Lo antes posible (10 min)"; s.appendChild(o);
+    var s=$("hora"), o=document.createElement("option"); o.textContent="Lo antes posible (10 min)";
+    var a=new Date(), m=a.getHours()*60+a.getMinutes(); if(m>=450&&m<770) s.appendChild(o); // fuera de horario, solo las horas de mañana
     for(var h=7.5;h<=12.5;h+=0.5){var op=document.createElement("option");op.textContent="A las "+Math.floor(h)+":"+(h%1?"30":"00");s.appendChild(op)}
   })();
   document.querySelectorAll("[data-donde]").forEach(function(b){b.addEventListener("click",function(){

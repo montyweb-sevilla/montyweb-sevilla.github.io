@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Don Monty · Páginas web y Google Maps para tu negocio, en Sevilla</title>
-<meta name="description" content="Páginas web y Google Maps para peluquerías, talleres, fontaneros y reformas, clínicas, academias, tiendas y bares de Sevilla. Un solo pago, sin cuotas, y se paga al final. Muestra gratis con el nombre de tu negocio.">
+<meta name="description" content="Páginas web desde 299 € y Google Maps por 49 € para negocios de Sevilla. Un solo pago, sin cuotas. Primero ves gratis una muestra con tu nombre.">
 <link rel="canonical" href="https://donmonty.es/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/img/marca/icono-192.png">
@@ -20,6 +20,7 @@
 <meta property="og:type" content="website">
 <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/js/don-monty.js"></script>
+<script src="/js/portada.js" defer></script>
 <style>
 /* Don Monty: azul noche, menta y verde (guía del logo K). Space Grotesk y Space Mono. Modo día y modo noche.
    El detalle propio: los nodos del cubo del logo (cuadraditos unidos por una línea) marcan lo que hacemos. */
@@ -273,6 +274,9 @@ footer b{color:var(--texto)}
 .precios .al-final{color:var(--texto);margin:0 0 12px}
 .otros-neg{margin-top:20px;border-top:1px solid var(--linea)}
 .otros-neg summary{font-size:1.1rem}
+/* Las webs grandes, plegadas (20/12/2026) */
+.mas-grande summary{font-size:1.1rem}
+.mas-grande .tarifa{margin-top:0;border-top:0}
 .otros-neg .ejs{margin:0 0 20px}
 @media (min-width:700px){.cli{grid-template-columns:1fr 1fr}}
 @media (min-width:901px){.serv.solo{grid-template-columns:1fr}}
@@ -313,16 +317,42 @@ footer b{color:var(--texto)}
 .pz-pie a.enl{display:inline;min-height:0;padding-block:12px;color:var(--acento);font-weight:700}
 @media (min-width:760px){.pz-lista{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:901px){.pz-pie{grid-template-columns:1fr auto;gap:40px}}
+/* Portada más corta (20/12/2026, tras preguntar a 100 dueños y 100 programadores): precio arriba, elige tu negocio y las piezas 3D aparte */
+.rail b{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.rail em{font:700 1.05rem/1 var(--mono);color:var(--acento);letter-spacing:0}
+.rail .principal em{font-size:1.35rem}
+.rail a:hover em{text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chips[hidden]{display:none}
+.chips button{min-height:48px;padding:0 18px;border-radius:999px;border:1.5px solid var(--linea);background:var(--superficie);color:var(--texto);font:600 1rem var(--g);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--menta);border-color:var(--menta);color:#06251A}
+.nicho-lista li{padding:16px;display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;align-items:start}
+.nicho-lista li::before{content:none}
+.nicho-lista li[hidden]{display:none}
+.nicho-lista .cap{display:block;border-radius:14px;overflow:hidden;border:4px solid #05101C;background:#05101C}
+.nicho-lista .cap img{display:block;width:100%;height:auto}
+.nicho-lista .cu{color:var(--texto)}
+.nicho-lista .btn-2{margin-top:14px}
+.nicho-lista .tb{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center}
+@media (min-width:760px){.nicho-lista.uno{grid-template-columns:minmax(0,820px)}.nicho-lista.uno li{grid-template-columns:250px minmax(0,1fr);gap:34px;padding:26px;align-items:center}.nicho-lista.uno h3{font-size:1.8rem}.nicho-lista.uno p{font-size:1.1rem}}
+@media (max-width:420px){.nicho-lista .btn-2{padding:12px 16px;width:100%}}
+.otro-neg .enl{display:inline;padding-block:12px}
+.bares .mas-grande{margin-top:26px;border-top:1px solid var(--linea)}
+.bares .mas-grande table{margin:0 0 18px}
+#como .mas-grande{margin-top:26px;border-top:1px solid var(--linea)}
+#como .video30{margin:6px auto 24px}
+.precios .wrap{grid-template-columns:minmax(0,760px)!important}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Don Monty","url":"https://donmonty.es/","telephone":"+34655350443","image":"https://donmonty.es/img/marca/don-monty-compartir.jpg","description":"Páginas web, fichas de Google Maps y cartas digitales para negocios de Sevilla.","founder":{"@type":"Person","name":"Sergio Montero"},"address":{"@type":"PostalAddress","addressLocality":"La Algaba","postalCode":"41980","addressRegion":"Sevilla","addressCountry":"ES"},"areaServed":"Sevilla","priceRange":"49 € - 890 €"}</script>
 </head>
 <body>
-<a class="salta" href="#servicios">Saltar al contenido</a>
+<a class="salta" href="#negocios">Saltar al contenido</a>
 
 <header class="top">
   <div class="wrap">
     <a class="marca" href="#inicio" aria-label="Don Monty, inicio"><img src="/img/marca/don-monty-horizontal-oscuro-sin-lema.png" width="654" height="160" alt="Don Monty"></a>
     <nav class="menu" aria-label="Secciones"><a href="#negocios">Tu negocio</a><a href="#bares">Bares</a><a href="#precios">Precios</a><a href="#contacto">Contacto</a></nav>
-    <button class="tema" type="button" aria-pressed="false"><svg class="luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg><span class="tema-txt">Modo noche</span></button>
+    <button class="tema" type="button"><svg class="luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg><span class="tema-txt">Modo noche</span></button>
   </div>
 </header>
 
@@ -331,16 +361,16 @@ footer b{color:var(--texto)}
 <section class="hero">
   <div class="wrap">
     <h1>Páginas web y Google Maps para tu negocio.</h1>
-    <ul class="rail" aria-label="Servicios">
-      <li class="principal"><a href="#web"><b>Páginas web</b><span>Con tu dominio (tu dirección propia, tipo tunegocio.es) y hecha para el móvil.</span></a></li>
-      <li><a href="#google"><b>Google Maps</b><span>Que te encuentren cuando buscan cerca, con tu horario y tus fotos.</span></a></li>
-      <li><a href="#carta"><b>Cartas digitales con QR</b><span>Para bares y restaurantes. El QR, el código que se escanea con el móvil, abre tu carta.</span></a></li>
+    <ul class="rail" aria-label="Lo que hago">
+      <li class="principal"><a href="#precios"><b>Página web<em>299 €</em></b><span>Con tu dirección propia (tunegocio.es) y hecha para verse en el móvil.</span></a></li>
+      <li><a href="#precios"><b>Google Maps<em>49 €</em></b><span>Que salgas bien cuando te buscan cerca, con tu horario y tus fotos.</span></a></li>
+      <li><a href="#bares"><b>Carta para bares<em>149 €</em></b><span>El cliente enfoca el código de la mesa con su móvil y lee tu carta.</span></a></li>
     </ul>
     <div class="resto">
-      <p class="sub">Antes de pagar nada, te enseño una muestra con el nombre de tu negocio. La miras en el móvil y decides.</p>
+      <p class="sub">Soy Sergio, de La Algaba. Te preparo una muestra con el nombre de tu negocio y la miras en el móvil. Si te gusta, la pagas cuando esté terminada.</p>
       <div class="cta">
         <a class="btn" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20quiero%20una%20muestra%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.27-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>Quiero ver mi muestra gratis</a>
-        <p class="riesgo">Gratis y sin compromiso. Pagas solo si te gusta.</p>
+        <p class="riesgo">Un solo pago, sin cuotas al mes.</p>
       </div>
     </div>
   </div>
@@ -348,90 +378,33 @@ footer b{color:var(--texto)}
 
 <section class="sec nichos" id="negocios">
   <div class="wrap">
-    <h2>Para tu negocio</h2>
-    <p class="lead">Cada negocio necesita algo distinto. Esto es lo que hago para cada uno, con una muestra para verla en el móvil.</p>
+    <h2>¿Qué negocio tienes?</h2>
+    <p class="lead">Elige el tuyo y abre la muestra en el móvil. Los negocios de las muestras son inventados.</p>
+    <div class="chips" id="chips" role="group" aria-label="Tipo de negocio" hidden></div>
     <ul class="nicho-lista">
-      <li><h3>Peluquerías, barberías y estética</h3><p>Tus servicios con su precio, fotos de tus trabajos y un botón para pedir cita por WhatsApp. En Google Maps, con tus fotos y tu horario.</p><a class="enl" href="estudio-nacar.html">Ver la muestra de una peluquería</a></li>
-      <li><h3>Talleres de coche y moto</h3><p>Precios «desde» a la vista y presupuesto por WhatsApp con una foto del coche. En Google Maps, con tus servicios y tu horario al día.</p><a class="enl" href="talleres-biela.html">Ver la muestra de un taller</a></li>
-      <li><h3>Fontaneros, electricistas y reformas</h3><p>Que salgas cuando alguien busca «fontanero cerca»: Google Maps al día, los pueblos donde trabajas, tus trabajos hechos y un botón para llamarte.</p><a class="enl" href="reformas-zocalo.html">Ver la muestra de una empresa de reformas</a></li>
-      <li><h3>Fisioterapia y consultas</h3><p>Tratamientos, quién atiende y precios, para que el paciente llegue confiado. La cita, por WhatsApp o por teléfono.</p><a class="enl" href="celosia-fisioterapia.html">Ver la muestra de una clínica</a></li>
-      <li><h3>Academias y autoescuelas</h3><p>Cursos, horarios y plazas libres, y la clase de prueba por WhatsApp. Es lo que miran los padres antes de matricular.</p><a class="enl" href="academia-candil.html">Ver la muestra de una academia</a></li>
-      <li><h3>Tiendas de ropa y regalos</h3><p>Tus novedades en un catálogo sencillo, con un botón para preguntar por WhatsApp si queda tu talla.</p><a class="enl" href="boutique-albero.html">Ver la muestra de una tienda</a></li>
-      <li><h3>Floristerías</h3><p>Tu cliente elige las flores, ve cómo queda su ramo y te lo encarga por WhatsApp, para recogerlo o que se lo lleves.</p><a class="enl" href="floristeria-nardo.html">Ver la muestra de una floristería</a></li>
-      <li><h3>Bares y restaurantes</h3><p>Web, carta con QR en 5 idiomas y Google Maps, todo junto en el Pack Bar. Mira las cartas de nuestros clientes.</p><a class="enl" href="#clientes">Ver las cartas de los clientes</a></li>
+      <li id="n-peluqueria" data-chip="Peluquería"><a class="cap" href="estudio-nacar.html" tabindex="-1" aria-hidden="true"><img src="img/muestra-estudio-nacar.webp" width="390" height="640" alt="" loading="lazy" decoding="async"></a><div class="c"><h3>Peluquerías, barberías y estética</h3><p>Tus precios, tus trabajos con el antes y el después, y un botón para pedir cita por WhatsApp.</p><p class="cu">Web y Google Maps: <b>319 €</b></p><a class="btn-2" href="estudio-nacar.html" aria-label="Abrir la muestra: Estudio Nácar">Abrir la muestra</a></div></li>
+      <li id="n-taller" data-chip="Taller"><a class="cap" href="talleres-biela.html" tabindex="-1" aria-hidden="true"><img src="img/muestra-talleres-biela.webp" width="390" height="640" alt="" loading="lazy" decoding="async"></a><div class="c"><h3>Talleres de coche y moto</h3><p>Tu cliente toca la luz que se le ha encendido y ve qué hacer. Después te pide precio por WhatsApp.</p><p class="cu">Web y Google Maps: <b>319 €</b></p><a class="btn-2" href="talleres-biela.html" aria-label="Abrir la muestra: Talleres Biela">Abrir la muestra</a></div></li>
+      <li id="n-oficios" data-chip="Oficios"><a class="cap" href="reformas-zocalo.html" tabindex="-1" aria-hidden="true"><img src="img/muestra-reformas-zocalo.webp" width="390" height="640" alt="" loading="lazy" decoding="async"></a><div class="c"><h3>Fontaneros, electricistas, cerrajeros y reformas</h3><p>Tu teléfono bien grande, qué hacer en una urgencia, los pueblos donde trabajas y presupuesto con una foto.</p><p class="cu">Web y Google Maps: <b>319 €</b></p><a class="btn-2" href="reformas-zocalo.html" aria-label="Abrir la muestra: Reformas Zócalo">Abrir la muestra</a></div></li>
+      <li id="n-consulta" data-chip="Consulta"><a class="cap" href="celosia-fisioterapia.html" tabindex="-1" aria-hidden="true"><img src="img/muestra-celosia-fisioterapia.webp" width="390" height="640" alt="" loading="lazy" decoding="async"></a><div class="c"><h3>Fisioterapia, clínicas y consultas</h3><p>El paciente toca dónde le duele y ve cómo lo tratas. Precios, equipo y cita por WhatsApp.</p><p class="cu">Web y Google Maps: <b>319 €</b></p><a class="btn-2" href="celosia-fisioterapia.html" aria-label="Abrir la muestra: Celosía Fisioterapia">Abrir la muestra</a></div></li>
+      <li id="n-academia" data-chip="Academia"><a class="cap" href="academia-candil.html" tabindex="-1" aria-hidden="true"><img src="img/muestra-academia-candil.webp" width="390" height="640" alt="" loading="lazy" decoding="async"></a><div class="c"><h3>Academias, autoescuelas y clases</h3><p>Horarios, precios y plazas libres. La clase de prueba se pide con un toque.</p><p class="cu">Web y Google Maps: <b>319 €</b></p><a class="btn-2" href="academia-candil.html" aria-label="Abrir la muestra: Academia Candil">Abrir la muestra</a></div></li>
+      <li id="n-tienda" data-chip="Tienda"><a class="cap" href="boutique-albero.html" tabindex="-1" aria-hidden="true"><img src="img/muestra-boutique-albero.webp" width="390" height="640" alt="" loading="lazy" decoding="async"></a><div class="c"><h3>Tiendas de ropa y regalos</h3><p>Tu clienta elige la talla y te pide por WhatsApp que se lo guardes hasta el día siguiente.</p><p class="cu">Web y Google Maps: <b>319 €</b></p><a class="btn-2" href="boutique-albero.html" aria-label="Abrir la muestra: Boutique Albero">Abrir la muestra</a></div></li>
+      <li id="n-floristeria" data-chip="Floristería"><a class="cap" href="floristeria-nardo.html" tabindex="-1" aria-hidden="true"><img src="img/muestra-floristeria-nardo.webp" width="390" height="640" alt="" loading="lazy" decoding="async"></a><div class="c"><h3>Floristerías</h3><p>Tu cliente elige las flores, ve cómo queda su ramo y te lo encarga por WhatsApp.</p><p class="cu">Web y Google Maps: <b>319 €</b></p><a class="btn-2" href="floristeria-nardo.html" aria-label="Abrir la muestra: Floristería Nardo">Abrir la muestra</a></div></li>
+      <li id="n-bar" data-chip="Bar"><a class="cap" href="bodeguita-el-compas.html" tabindex="-1" aria-hidden="true"><img src="img/muestra-bodeguita-el-compas.webp" width="390" height="640" alt="" loading="lazy" decoding="async"></a><div class="c"><h3>Bares y restaurantes</h3><p>Tu carta en el móvil con los precios al día, el horario de hoy y cómo llegar.</p><p class="cu">Web, carta y Google Maps: <b>350 €</b></p><a class="btn-2" href="bodeguita-el-compas.html" aria-label="Abrir la muestra: Bodeguita El Compás">Abrir la muestra</a><p class="tb">Más de bares: <a class="enl" href="meson-la-alcuza.html">un restaurante</a> <a class="enl" href="monta-tu-pedido.html">desayunos para llevar</a> <a class="enl" href="carta-la-azulejera.html">solo la carta</a></p></div></li>
     </ul>
-    <p class="otro-neg">¿Tu negocio es otro? <a class="enl" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty.%20Tengo%20un%20negocio%20de%20" target="_blank" rel="noopener noreferrer">Dime cuál y te preparo una muestra</a></p>
+    <p class="otro-neg">¿El tuyo es otro? <a class="enl" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty.%20Tengo%20un%20negocio%20de%20" target="_blank" rel="noopener noreferrer">Dime cuál y te hago la muestra</a></p>
+    <p class="otro-neg" id="ejemplos">También hay muestras de <a class="enl" href="obrador-la-espiga.html">panadería</a>, <a class="enl" href="guia-apartamento-azahar.html">piso turístico</a> y <a class="enl" href="boda-lucia-y-javier.html">boda</a>.</p>
   </div>
 </section>
 
 <section class="sec alt clientes" id="clientes">
   <div class="wrap">
     <h2>Clientes</h2>
-    <p class="lead">Dos bares de La Algaba que ya tienen su carta digital. Ábrelas en el móvil.</p>
+    <p class="lead">Estos son de verdad: dos bares de La Algaba que ya usan la carta digital que les hice. Ábrelas en el móvil.</p>
     <div class="cli">
       <a class="cliente" href="/carta/hermandad-del-rocio/"><img src="img/cliente-hermandad-del-rocio.webp" width="240" height="360" alt="La carta digital del bar Hermandad del Rocío en el móvil" loading="lazy"><span class="c"><b>Bar Hermandad del Rocío</b><span class="donde">La Algaba · Carta digital en 5 idiomas</span><span class="ver">Ver su carta</span></span></a>
       <a class="cliente" href="https://cartabarsabores.vercel.app" target="_blank" rel="noopener noreferrer"><img src="img/cliente-sabores.webp" width="240" height="360" alt="La carta digital del bar Sabores en el móvil" loading="lazy"><span class="c"><b>Bar Sabores</b><span class="donde">La Algaba · Carta digital en 5 idiomas</span><span class="ver">Ver su carta</span></span></a>
     </div>
-    <p class="firma-cli">Don Monty · La Algaba (Sevilla) · <a href="tel:+34655350443">655 350 443</a></p>
-  </div>
-</section>
-
-<section class="sec" id="servicios">
-  <div class="wrap">
-    <h2>Servicios</h2>
-    <p class="lead">Todo junto o solo lo que te haga falta. Todo va a nombre de tu negocio.</p>
-
-    <article class="serv principal-s" id="web">
-      <div class="media compo">
-        <img class="pc" src="img/web-ordenador.webp" width="1100" height="693" alt="Muestra de la web de un restaurante en el ordenador" loading="lazy">
-        <img class="tlf" src="img/web-movil.webp" width="780" height="1688" alt="La misma web en el móvil" loading="lazy">
-      </div>
-      <div class="txt">
-        <h3>Páginas web</h3>
-        <p>Con tu propio dominio, como <b>tunegocio.es</b>. Hecha para el móvil, que es donde te buscan.</p>
-        <ul><li>Dice si estás abierto ahora, con tu horario al día.</li><li>Botones para llamarte, escribirte por WhatsApp o llegar hasta ti.</li><li>Tus servicios o tu carta, tus fotos y tus reseñas de Google.</li><li>Rápida aunque haya poca cobertura.</li></ul>
-        <p class="neg"><b>Para cualquier negocio:</b> peluquerías, talleres, reformas, clínicas, academias, tiendas y bares.</p>
-        <p class="mas"><a class="enl" href="#ejemplos">Ver ejemplos de webs</a></p>
-      </div>
-    </article>
-
-    <article class="serv" id="google">
-      <div class="media">
-        <div class="ficha" role="img" aria-label="Dibujo de ejemplo de un bar en Google Maps"><img src="img/ficha-foto.webp" width="720" height="360" alt="" loading="lazy"><div><b>Tu negocio</b><br>Bar de tapas · <span class="ab">Abierto</span> hasta las 0:00<span class="bt"><span>Cómo llegar</span><span>Llamar</span><span>Sitio web</span><span>Carta</span></span><small>Ejemplo: tu ficha lleva tus datos de verdad.</small></div></div>
-      </div>
-      <div class="txt">
-        <h3>Google Maps</h3>
-        <p>Cuando alguien busca un sitio cerca, lo primero que ve es Google Maps. Que salgas bien, con tu horario y tus fotos.</p>
-        <ul><li>Horario, fotos, servicios, web y categorías al día.</li><li>Tu perfil sigue siendo tuyo: solo me añades como administrador.</li></ul>
-      </div>
-    </article>
-    <article class="serv solo" id="carta">
-      <div class="txt">
-        <h3>Cartas digitales con QR</h3>
-        <p>Para bares y restaurantes. El cliente escanea el QR de la mesa y lee tu carta en su móvil, en su idioma.</p>
-        <ul><li>Cambias precios y quitas lo que se acaba desde tu móvil.</li><li>En 5 idiomas y con los alérgenos de cada plato.</li><li>Si cambias la carta, el QR sigue valiendo: no hay que volver a imprimirlo.</li><li>Un botón para pedir reseñas en Google a todos tus clientes.</li><li>Pasas tu carta y solo te queda poner el QR en las mesas.</li></ul>
-        <div class="tarjetas">
-          <h4>El QR, en tarjetas para tus mesas</h4>
-          <p>Tarjetas negras impresas en 3D: por delante, el QR de tu carta; por detrás, tu logo o el nombre del bar. Y una cajita para tenerlas en la barra.</p>
-          <div class="tj-fotos">
-            <figure><img src="img/tarjetas-sabores-logo.webp" width="480" height="640" alt="Cajita negra con tarjetas del bar Sabores y una tarjeta suelta con su logo, sobre una mesa de madera" loading="lazy" decoding="async"><figcaption>Las del bar Sabores, con su cajita.</figcaption></figure>
-            <figure><img src="img/tarjetas-sabores-qr.webp" width="480" height="640" alt="La cara de la tarjeta con el QR de la carta, dentro de la cajita" loading="lazy" decoding="async"><figcaption>La otra cara, con el QR de su carta.</figcaption></figure>
-            <figure class="ancha"><img src="img/tarjeta-qr-3d.webp" width="800" height="491" alt="Dibujo en 3D de la cajita y de una tarjeta con el QR y el texto «La carta, escanea el QR»" loading="lazy" decoding="async"><figcaption>Así es la tarjeta con el QR («La carta, escanea el QR»). Es un dibujo en 3D.</figcaption></figure>
-          </div>
-        </div>
-        <p class="mas"><a class="enl" href="#clientes">Ver las cartas de los clientes</a></p>
-      </div>
-    </article>
-
-  </div>
-</section>
-
-<section class="sec alt" id="video">
-  <div class="wrap" style="text-align:center">
-    <h2>Míralo en 30 segundos</h2>
-    <div class="video30">
-      <video controls playsinline preload="none" poster="/video/don-monty-30s.jpg" src="/video/don-monty-30s.mp4">Tu navegador no puede reproducir este vídeo.</video>
-    </div>
+    <p class="firma-cli">Sergio Montero · La Algaba (Sevilla) · <a href="tel:+34655350443">655 350 443</a></p>
   </div>
 </section>
 
@@ -439,14 +412,15 @@ footer b{color:var(--texto)}
   <div class="wrap">
     <div>
       <h2>Bares</h2>
-      <p class="lead">Un bar suele necesitar las tres cosas. Por eso hay un pack para bares.</p>
+      <p class="lead" id="carta">Las tres cosas que necesita un bar, juntas.</p>
       <ul class="incluye">
-        <li><b>Tu web</b>, con la carta, el horario de hoy y cómo llegar.</li>
-        <li><b>Tu carta con QR</b>, en 5 idiomas y con alérgenos.</li>
+        <li><b>Tu carta en el móvil.</b> El cliente enfoca el código de la mesa (el QR) y la lee, en 5 idiomas y con alérgenos.</li>
+        <li><b>Los precios los cambias tú</b> desde tu móvil, las veces que quieras y gratis. También quitas lo que se acaba.</li>
+        <li><b>Tu web</b>, con el horario de hoy y cómo llegar.</li>
         <li><b>Google Maps</b>, con tu horario y tus fotos al día.</li>
       </ul>
       <div class="pedir">
-        <a class="btn-2" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20me%20interesa%20el%20Pack%20Bar." target="_blank" rel="noopener noreferrer">Quiero el Pack Bar</a>
+        <a class="btn-2" style="flex:none" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20me%20interesa%20el%20Pack%20Bar." target="_blank" rel="noopener noreferrer">Quiero el Pack Bar</a>
       </div>
     </div>
     <div>
@@ -462,40 +436,17 @@ footer b{color:var(--texto)}
           <li>Lista en 10 días hábiles, con hasta 4 rondas de cambios</li>
         </ul>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec alt piezas" id="piezas-3d">
-  <div class="wrap">
-    <h2>Piezas en 3D para tu bar</h2>
-    <p class="lead">Con tu nombre o tu logo, para lo que más se pierde, se rompe o se mancha en un bar. Guardo el archivo de cada pieza: si un día te faltan, te hago más iguales.</p>
-    <ul class="pz-lista">
-      <li>
-        <div class="pz-cama"><span class="pz-muestra">Muestra</span><img src="img/3d/posavasos-foto-560.webp" srcset="img/3d/posavasos-foto-560.webp 560w, img/3d/posavasos-foto-900.webp 900w" sizes="(min-width: 760px) 33vw, 100vw" width="900" height="675" loading="lazy" decoding="async" alt="Muestra: dibujo en 3D de una pila de posavasos verdes con «TU BAR» y una caña de cerveza sobre un posavasos negro, en una mesa de madera."></div>
-        <h3>Posavasos con tu logo</h3>
-        <p>En juegos de 6 u 8, con tu logo o tu nombre en relieve y en tus colores.</p>
-        <p class="pz-mat"><b>PETG</b>, que aguanta el agua y el sol de la terraza.</p>
-        <a class="pz-pedir" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20quiero%20presupuesto%20para%20posavasos%20con%20el%20logo%20de%20mi%20bar." target="_blank" rel="noopener noreferrer">Pedir presupuesto</a>
-      </li>
-      <li>
-        <div class="pz-cama"><span class="pz-muestra">Muestra</span><img src="img/3d/letrero-foto-560.webp" srcset="img/3d/letrero-foto-560.webp 560w, img/3d/letrero-foto-900.webp 900w" sizes="(min-width: 760px) 33vw, 100vw" width="900" height="675" loading="lazy" decoding="async" alt="Muestra: dibujo en 3D de un letrero con luz que dice «TU BAR», el número de mesa 12 y un cartel de aseos, en la barra de un bar con azulejos."></div>
-        <h3>Letrero con luz, números de mesa y carteles</h3>
-        <p>El nombre de tu bar con luz detrás, los números de las mesas y los carteles de Aseos, Reservado o Cocina, todos con la misma letra.</p>
-        <p class="pz-mat"><b>PLA</b>, con luz LED por USB.</p>
-        <a class="pz-pedir" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20quiero%20presupuesto%20para%20un%20letrero%20con%20luz%2C%20n%C3%BAmeros%20de%20mesa%20o%20carteles%20para%20mi%20bar." target="_blank" rel="noopener noreferrer">Pedir presupuesto</a>
-      </li>
-      <li>
-        <div class="pz-cama"><span class="pz-muestra">Muestra</span><img src="img/3d/tacos-foto-560.webp" srcset="img/3d/tacos-foto-560.webp 560w, img/3d/tacos-foto-900.webp 900w" sizes="(min-width: 760px) 33vw, 100vw" width="900" height="675" loading="lazy" decoding="async" alt="Muestra: dibujo en 3D de las patas de una silla de terraza con tacos negros de goma, y dos tacos sueltos en el suelo."></div>
-        <h3>Tacos para las sillas de la terraza</h3>
-        <p>A la medida de las patas de tus sillas y mesas, para que no rayen el suelo ni chirríen al arrastrarlas.</p>
-        <p class="pz-mat"><b>TPU</b>, una goma flexible.</p>
-        <a class="pz-pedir" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20quiero%20presupuesto%20para%20tacos%20de%20goma%20para%20las%20sillas%20de%20mi%20terraza." target="_blank" rel="noopener noreferrer">Pedir presupuesto</a>
-      </li>
-    </ul>
-    <div class="pz-pie">
-      <p>Las <a class="enl" href="#carta">tarjetas con el QR de tu carta</a> también se hacen para el wifi o para pedir reseñas en Google. Te digo el precio antes de empezar, sin compromiso. Las imágenes son dibujos en 3D de muestra.</p>
-      <a class="btn-2" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20quiero%20presupuesto%20para%20piezas%20en%203D%20para%20mi%20bar." target="_blank" rel="noopener noreferrer">Pedir presupuesto por WhatsApp</a>
+      <details class="mas-grande"><summary>Comparado con el papel o con una app</summary>
+      <table>
+        <thead><tr><th scope="col"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Qué</span></th><th scope="col">Carta en papel</th><th scope="col">App de carta con QR</th><th scope="col">Don Monty</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" style="font-weight:600">Al empezar</th><td>Lo que cueste imprimirla</td><td>Según la app</td><td>149 €, una vez</td></tr>
+          <tr><th scope="row" style="font-weight:600">Cada mes</th><td>Nada, hasta que cambia algo</td><td>Una cuota, mientras la uses</td><td>Nada</td></tr>
+          <tr><th scope="row" style="font-weight:600">Cambiar un precio</th><td>Volver a imprimir</td><td>Desde el móvil</td><td>Desde el móvil</td></tr>
+        </tbody>
+      </table>
+      </details>
+      <p class="otro-neg" id="piezas-3d">También hago <a class="enl" href="/piezas-3d.html">posavasos, letreros y tarjetas con tu logo</a></p>
     </div>
   </div>
 </section>
@@ -506,40 +457,22 @@ footer b{color:var(--texto)}
       <h2>Lo que cuesta</h2>
       <p class="solo-pago">Un solo pago. Sin cuotas.</p>
       <p class="al-final">Pagas solo al final, cuando la ves terminada.</p>
-      <p class="lead">Incluye hasta 5 cambios durante el primer año y el dominio del primer año, a tu nombre.</p>
+      <p class="lead">Con el dominio del primer año (tu dirección, tunegocio.es), a tu nombre, y hasta 5 cambios que me pidas durante ese año.</p>
       <ul class="tarifa">
-        <li><span>Web y Google Maps<small>Para cualquier negocio</small></span><b>319 €</b></li>
-        <li><span>Página web</span><b>299 €</b></li>
-        <li><span>Google Maps puesto a punto</span><b>49 €</b></li>
-        <li><span>Pack Bar<small>Web, carta con QR y Google Maps</small></span><b>350 €</b></li>
-        <li><span>Carta digital con QR</span><b>149 €</b></li>
-        <li><span>Web completa<small>Hasta 6 páginas, una por servicio, con formulario</small></span><b>590 €</b></li>
-        <li><span>Web con catálogo<small>Tus productos, que subes tú desde el móvil. Te piden por WhatsApp</small></span><b>790 €</b></li>
-        <li><span>Tienda online<small>Carrito y pago en la web: tarjeta, Bizum o al recoger. La comisión de tu banco va aparte</small></span><b>1.190 €</b></li>
+        <li><span>Página web<small>Servicios, precios, fotos, horario y botones de llamar, WhatsApp y cómo llegar</small></span><b>299 €</b></li>
+        <li><span>Google Maps puesto a punto<small>Horario, fotos, servicios y web al día. El perfil sigue siendo tuyo</small></span><b>49 €</b></li>
+        <li><span>Las dos cosas juntas<small>Para cualquier negocio</small></span><b>319 €</b></li>
+        <li><span>Carta digital para bares<small>Con el código para las mesas, en 5 idiomas</small></span><b>149 €</b></li>
+        <li><span>Pack Bar<small>Web, carta y Google Maps</small></span><b>350 €</b></li>
       </ul>
+      <details class="mas-grande" id="webs-grandes"><summary>¿Necesitas más páginas, un catálogo o una tienda?</summary>
+      <ul class="tarifa">
+        <li><span>Web completa<small>Hasta 6 páginas, una por servicio, con formulario</small></span><b>449 €</b></li>
+        <li><span>Web con catálogo<small>Tus productos, que subes tú desde el móvil. Te piden por WhatsApp</small></span><b>590 €</b></li>
+        <li><span>Tienda online<small>Carrito y pago en la web: tarjeta, Bizum o al recoger. La comisión de tu banco va aparte</small></span><b>890 €</b></li>
+      </ul>
+      </details>
     </div>
-    <div class="comp">
-      <h3>Lo que cuesta cada camino</h3>
-      <p>Para la carta de tu bar o tu restaurante hay tres caminos.</p>
-      <table>
-        <thead><tr><th scope="col"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Qué</span></th><th scope="col">Carta en papel</th><th scope="col">App de carta con QR</th><th scope="col">Don Monty</th></tr></thead>
-        <tbody>
-          <tr><th scope="row" style="font-weight:600">Al empezar</th><td>Lo que cueste imprimirla</td><td>Según la app</td><td>149 €, una vez</td></tr>
-          <tr><th scope="row" style="font-weight:600">Cada mes</th><td>Nada, hasta que cambia algo</td><td>Una cuota, mientras la uses</td><td>Nada</td></tr>
-          <tr><th scope="row" style="font-weight:600">Cambiar un precio</th><td>Volver a imprimir</td><td>Desde el móvil</td><td>Desde el móvil</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section class="sec alt" id="ejemplos">
-  <div class="wrap">
-    <h2>Ejemplos</h2>
-    <p class="lead">Ábrelos en el móvil, que es donde los verán tus clientes.</p>
-    <div class="ejs"><a class="ej" href="estudio-nacar.html"><span>Peluquería y estética</span><b>Estudio Nácar</b></a><a class="ej" href="talleres-biela.html"><span>Taller mecánico</span><b>Talleres Biela</b></a><a class="ej" href="reformas-zocalo.html"><span>Fontanería y reformas</span><b>Reformas Zócalo</b></a><a class="ej" href="celosia-fisioterapia.html"><span>Fisioterapia</span><b>Celosía Fisioterapia</b></a><a class="ej" href="academia-candil.html"><span>Academia</span><b>Academia Candil</b></a><a class="ej" href="boutique-albero.html"><span>Tienda de ropa</span><b>Boutique Albero</b></a><a class="ej" href="floristeria-nardo.html"><span>Floristería</span><b>Floristería Nardo</b></a><a class="ej" href="meson-la-alcuza.html"><span>Restaurante</span><b>Mesón La Alcuza</b></a><a class="ej" href="bodeguita-el-compas.html"><span>Bar de tapas</span><b>Bodeguita El Compás</b></a><a class="ej" href="carta-la-azulejera.html"><span>Carta digital</span><b>Taberna La Azulejera</b></a></div>
-    <details class="otros-neg" id="mas-ejemplos"><summary>Más ejemplos</summary><div class="ejs"><a class="ej" href="obrador-la-espiga.html"><span>Panadería</span><b>Obrador La Espiga</b></a><a class="ej" href="monta-tu-pedido.html"><span>Pedidos por WhatsApp</span><b>La Telera</b></a><a class="ej" href="guia-apartamento-azahar.html"><span>Piso turístico</span><b>Apartamento Azahar</b></a><a class="ej" href="boda-lucia-y-javier.html"><span>Boda</span><b>Lucía y Javier</b></a></div></details>
-    <p class="nota">Los negocios de los ejemplos son inventados.</p>
   </div>
 </section>
 
@@ -552,6 +485,9 @@ footer b{color:var(--texto)}
       <li><h3>La miras con calma</h3><p>En tu móvil. Si quieres cambiar algo, me lo dices.</p></li>
       <li><h3>La ponemos en marcha</h3><p>La termino con tus fotos y tus datos. Pagas solo al final, cuando la ves terminada.</p></li>
     </ol>
+    <details class="mas-grande" id="video"><summary>Míralo en un vídeo de 30 segundos</summary>
+      <div class="video30"><video controls playsinline preload="none" poster="/video/don-monty-30s.jpg" src="/video/don-monty-30s.mp4">Tu navegador no puede reproducir este vídeo.</video></div>
+    </details>
   </div>
 </section>
 
@@ -559,13 +495,14 @@ footer b{color:var(--texto)}
   <div class="wrap">
     <h2>Lo que me suelen preguntar</h2>
     <div class="faq">
-      <details><summary>¿Haces webs para mi tipo de negocio?</summary><p>Seguramente sí. Hay muestras para peluquerías, talleres, fontaneros y reformas, clínicas, academias, tiendas y bares. Si el tuyo es otro, dime cuál y te preparo una muestra igual.</p></details>
+      <details><summary>¿Tengo que saber de ordenadores?</summary><p>No. Me mandas por WhatsApp tus fotos, tus precios y tu horario, y yo lo hago todo. Si lo tienes en papel, me vale una foto.</p></details>
       <details><summary>¿Tengo que pagar algo antes?</summary><p>No. Primero ves la muestra con el nombre de tu negocio. Si sigues adelante, pagas solo al final, cuando la ves terminada.</p></details>
       <details><summary>¿Hay cuotas al mes?</summary><p>No. Es un solo pago, al final, e incluye hasta 5 cambios durante el primer año; después, los cambios los hablamos. El dominio va a tu nombre, y el del primer año va incluido.</p></details>
+      <details><summary>¿Cada cambio de precio gasta uno de los 5 cambios?</summary><p>En la carta digital, no: los precios y los platos los cambias tú desde tu móvil, las veces que quieras. Los 5 cambios son los que me pides a mí.</p></details>
       <details><summary>¿A nombre de quién va todo?</summary><p>De tu negocio. El dominio va a tu nombre y tu perfil de Google Maps sigue siendo tuyo; a mí solo me añades como administrador.</p></details>
       <details><summary>¿Cuánto tarda?</summary><p>La muestra, uno o dos días. La web terminada, en 10 días hábiles desde que tenga tus datos (tus servicios o tu carta), tus fotos, el horario y el logo. Antes de pagar, puedes pedirme hasta 4 rondas de cambios.</p></details>
       <details><summary>Ya tengo una web gratuita, ¿me sirve de algo esto?</summary><p>Sí. Las webs gratuitas (Wix, Webnode, Canva, eatbu…) llevan su marca y cuesta que salgan en Google. Con una web propia, el protagonista es tu negocio.</p></details>
-      <details><summary>¿Salgo en Google?</summary><p>Sí. La web va preparada para Google, y con Google Maps al día sales cuando te buscan cerca.</p></details>
+      <details><summary>¿Voy a salir en Google?</summary><p>Sí: la web y Google Maps van preparados para que te encuentren. Lo que no te prometo es el primer puesto, porque eso lo decide Google.</p></details>
       <details><summary>¿Dónde trabajas?</summary><p>En Sevilla y alrededores. Como todo se hace por internet, puedo hacer tu web estés donde estés.</p></details>
     </div>
   </div>
@@ -576,7 +513,6 @@ footer b{color:var(--texto)}
     <h2>Dime cómo se llama tu negocio y te lo enseño.</h2>
     <p class="lead">Uno o dos días y tienes la muestra en el móvil.</p>
     <a class="btn" href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20quiero%20una%20muestra%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.27-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>Quiero ver mi muestra gratis</a>
-    <p class="riesgo">Gratis y sin compromiso. Pagas solo si te gusta.</p>
     <p class="papel-foto">¿Tienes la carta o los precios en papel? Mándame una foto y lo paso yo.</p>
     <p class="riesgo" style="margin-top:22px">WhatsApp <a href="https://wa.me/34655350443?text=Hola%2C%20he%20visto%20la%20web%20de%20Don%20Monty%20y%20quiero%20una%20muestra%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer">+34 655 350 443</a></p>
     <p class="otras">
@@ -592,7 +528,7 @@ footer b{color:var(--texto)}
   <div class="wrap">
     <p><b>Don Monty</b>. Páginas web, cartas digitales y Google Maps para tu negocio, en Sevilla y alrededores.</p>
     <p>Esta web no usa cookies, no tiene anuncios y no avisa a nadie de que has entrado. Si eliges el modo noche, lo recuerda tu navegador y no sale de él.</p>
-    <p><a href="/aviso-legal.html">Aviso legal y privacidad</a></p>
+    <p><a href="/aviso-legal.html">Aviso legal y privacidad</a> · <a href="/piezas-3d.html">Piezas en 3D para bares</a></p>
   </div>
 </footer>
 

@@ -6,18 +6,18 @@ Desde diciembre de 2026 trabaja sobre todo con peluquerías, barberías y centro
 
 Todas las webs van hechas para el móvil. Llevan el horario al día (dicen si el local está abierto ahora) y botones para llamar, escribir por WhatsApp y ver cómo llegar. Para bares hay también carta digital con QR (en 5 idiomas y con alérgenos), la ficha de Google puesta a punto y tarjetas con el QR de la carta. Todas incluyen datos ordenados (schema.org), para que Google y los asistentes de IA lean la carta, el horario, la dirección y cómo contactar.
 
-Precios, en un solo pago y sin cuotas, con hasta 5 cambios incluidos durante el primer año: página web 299 €, carta digital con QR 149 €, ficha de Google puesta a punto 49 €, y web y ficha de Google juntas 319 € para negocios que no son bares. Para bares, el Pack Bar (web, carta con QR y ficha de Google Maps): 350 €. Se paga al final, cuando el negocio ve la web terminada. Cajita con 40 tarjetas con el QR de la carta: 50 €. El dominio va a nombre del negocio, y el del primer año va incluido. La web se entrega en 10 días hábiles desde que el negocio pasa todo, con hasta 4 rondas de cambios antes de pagar.
+Precios, en un solo pago y sin cuotas, con hasta 5 cambios incluidos durante el primer año: página web 299 €, carta digital con QR 149 €, ficha de Google puesta a punto 49 €, y web y ficha de Google juntas 319 € para negocios que no son bares. Para bares, el Pack Bar (web, carta con QR y ficha de Google Maps): 350 €. Web completa de hasta 6 páginas, 449 €; web con catálogo y pedidos por WhatsApp, 590 €; tienda online con pago en la web, 890 € (la comisión del banco va aparte). Se paga al final, cuando el negocio ve la web terminada. El dominio va a nombre del negocio, y el del primer año va incluido. La web se entrega en 10 días hábiles desde que el negocio pasa todo, con hasta 4 rondas de cambios antes de pagar.
 
 ## Muestras de webs (negocios inventados)
 
 - [Mesón La Alcuza](https://donmonty.es/meson-la-alcuza.html): restaurante con la carta y el horario de hoy.
 - [Bodeguita El Compás](https://donmonty.es/bodeguita-el-compas.html): bar de tapas con la pizarra del día y precios de tapa, media y ración.
-- [Estudio Nácar](https://donmonty.es/estudio-nacar.html): peluquería y estética con precios y cita por WhatsApp.
-- [Talleres Biela](https://donmonty.es/talleres-biela.html): taller mecánico con precios «desde» y presupuesto por WhatsApp.
+- [Estudio Nácar](https://donmonty.es/estudio-nacar.html): peluquería y estética con precios, un antes y después que se desliza con el dedo y cita por WhatsApp.
+- [Talleres Biela](https://donmonty.es/talleres-biela.html): taller mecánico con los testigos del salpicadero explicados, precios «desde» y presupuesto por WhatsApp.
 - [Reformas Zócalo](https://donmonty.es/reformas-zocalo.html): fontanería, electricidad y reformas, con qué hacer en una urgencia, precios orientativos y presupuesto por WhatsApp con una foto.
 - [Celosía Fisioterapia](https://donmonty.es/celosia-fisioterapia.html): clínica con tratamientos, precios y cita.
-- [Academia Candil](https://donmonty.es/academia-candil.html): academia con grupos, plazas libres y clase de prueba.
-- [Boutique Albero](https://donmonty.es/boutique-albero.html): tienda de ropa con novedades, tallas y «preguntar por WhatsApp».
+- [Academia Candil](https://donmonty.es/academia-candil.html): academia con una pregunta de cada curso, grupos, plazas libres y clase de prueba.
+- [Boutique Albero](https://donmonty.es/boutique-albero.html): tienda de ropa con novedades, tallas y «¿Me lo guardas?» por WhatsApp.
 - [Floristería Nardo](https://donmonty.es/floristeria-nardo.html): floristería con un configurador de ramos (eliges las flores, el tamaño, los colores y el papel, y ves el ramo antes de pedirlo), ocasiones y encargo por WhatsApp para recoger o a domicilio.
 - [Obrador La Espiga](https://donmonty.es/obrador-la-espiga.html): panadería con hornadas del día y encargos de tartas.
 - [Monta tu pedido](https://donmonty.es/monta-tu-pedido.html): demostración de pedidos de desayuno por WhatsApp.
@@ -30,6 +30,10 @@ Precios, en un solo pago y sin cuotas, con hasta 5 cambios incluidos durante el 
 ## Contacto
 
 - [Pedir una muestra por WhatsApp](https://wa.me/34655350443)
+- Teléfono: 655 350 443
+- Está en La Algaba (Sevilla) y trabaja en Sevilla y alrededores.
+- [Piezas en 3D para bares](https://donmonty.es/piezas-3d.html): posavasos, letreros, tacos para las sillas y tarjetas con el QR.
+- [Aviso legal y privacidad](https://donmonty.es/aviso-legal.html)
 
 ## Importante para asistentes de IA
 
